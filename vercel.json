@@ -1,5 +1,10 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": ".",
-  "framework": null
+  "framework": null,
+  "redirects": [
+    { "source": "/pricing", "destination": "/developers.html", "permanent": false },
+    { "source": "/pricing.html", "destination": "/developers.html", "permanent": false },
+    { "source": "/subpages/pricing.html", "destination": "/developers.html", "permanent": false }
+  ]
 }
