@@ -1,5 +1,5 @@
 /* ============================================================
-   BeatWave — redesign patch
+   BeatWave — redesign patch (Monochrome Edition)
    ============================================================ */
 
 /* ---------- Section headers ---------- */
@@ -38,9 +38,7 @@
 }
 
 /* ============================================================
-   Theme toggle — circular ripple (cosmictaser-style)
-   Old snapshot sits under, new snapshot wipes in as an
-   expanding circle from the exact click point.
+   Theme toggle — circular ripple
    ============================================================ */
 ::view-transition-old(root),
 ::view-transition-new(root) {

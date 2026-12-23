@@ -1,9 +1,6 @@
 {
-  "name": "beatwave",
-  "version": "5.0.0",
-  "description": "BeatWave — Best Ad-Free Music Streaming",
+  "type": "module",
   "scripts": {
-    "build": "node build-config.js",
-    "config": "node build-config.js"
+    "serve": "node serve.js"
   }
 }

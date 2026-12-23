@@ -1,11 +1,11 @@
 /* ============================================================
-   BeatWave × OpenTune — landing art direction
+   BeatWave × OpenTune — landing art direction (Monochrome Edition)
    ============================================================
    Loaded LAST on index.html (after landing.css and
    landing-redesign-patch.css). Pure restyle layer:
 
    · Archivo variable type — condensed heavy display headings
-   · Painted section grounds: .t-tint (violet) / .t-night / .t-light
+   · Painted section grounds: .t-tint (neutral) / .t-night / .t-light
    · Hero: copy left, stage right, ink install block
    · Ticker marquee, border-row features, split FAQ,
      giant condensed outro wordmark, flat pill buttons
@@ -20,12 +20,12 @@
    1. Tokens
    ============================================================ */
 :root {
-    /* BeatWave violet at "cover-art" strength — the single loud color */
-    --tint: #7d68ff;
-    --ot-ink: #0d0919;      /* near-black used on the violet ground     */
-    --ot-ink-soft: #1a1440;
-    --ot-snow: #f4f4f9;     /* light ground, dark theme                 */
-    --ot-night: #0c0a16;    /* dark ground                              */
+    /* BeatWave neutral at "cover-art" strength — the single accent */
+    --tint: #ffffff;
+    --ot-ink: #000000;      /* near-black used on the neutral ground     */
+    --ot-ink-soft: #1a1a1a;
+    --ot-snow: #f4f4f4;     /* light ground, dark theme                 */
+    --ot-night: #000000;    /* dark ground                              */
 
     /* One typeface does everything — wdth 62–125, wght 100–900 */
     --font: 'Archivo', 'Helvetica Neue', Arial, ui-sans-serif, system-ui, sans-serif;
@@ -40,7 +40,7 @@
 }
 
 html, body { background: var(--ot-night); }
-html.light-theme, body.light-theme { background: #fafbfe; }
+html.light-theme, body.light-theme { background: #fafafa; }
 
 /* overflow-x: hidden on body/#app-dynamic-render turns them into
    scroll containers (overflow-y computes to auto) and silently
@@ -63,12 +63,6 @@ h3, h4 { font-weight: 750; letter-spacing: -0.008em; line-height: 1.22; }
 
 /* ============================================================
    2. Painted grounds
-   ------------------------------------------------------------
-   Sections are centered boxes (.container), so each ground
-   paints through a full-bleed ::before — container-scoped
-   sections still read as edge-to-edge bands. The ::before is
-   z-index -1 inside the section's stacking context, which keeps
-   it above the body background but below the section content.
    ============================================================ */
 .t-tint, .t-night, .t-light {
     position: relative;
@@ -93,55 +87,53 @@ h3, h4 { font-weight: 750; letter-spacing: -0.008em; line-height: 1.22; }
 .t-light::before { background: var(--ot-snow); }
 
 html.light-theme .t-night::before,
-body.light-theme .t-night::before { background: #fafbfe; }
+body.light-theme .t-night::before { background: #fafafa; }
 html.light-theme .t-light::before,
-body.light-theme .t-light::before { background: #eef0f6; }
+body.light-theme .t-light::before { background: #efeff0; }
 
-/* ---- Violet ground: ink type, identical in both themes ---- */
+/* ---- Neutral ground: ink type, identical in both themes ---- */
 .t-tint,
 .crate-section {
-    --text-hi: #0d0919;
-    --text-mid: #150f34;
-    --text-lo: #1e1747;
-    --line: rgba(13, 9, 25, 0.20);
-    --line-soft: rgba(13, 9, 25, 0.13);
-    --line-hi: rgba(13, 9, 25, 0.34);
-    --bg-card: rgba(13, 9, 25, 0.06);
-    --bg-card-hover: rgba(13, 9, 25, 0.10);
-    --bg-inset: rgba(13, 9, 25, 0.05);
-    --bg-raised: rgba(13, 9, 25, 0.04);
-    --accent-soft: rgba(13, 9, 25, 0.10);
-    --accent-line: rgba(13, 9, 25, 0.32);
-    --violet: #3a26a8;
-    --violet-soft: #2d1c7a;
-    --cyan-soft: #14384a;
-    --shadow-accent: 0 16px 40px -18px rgba(13, 9, 25, 0.6);
+    --text-hi: #000000;
+    --text-mid: #262626;
+    --text-lo: #404040;
+    --line: rgba(0, 0, 0, 0.20);
+    --line-soft: rgba(0, 0, 0, 0.12);
+    --line-hi: rgba(0, 0, 0, 0.34);
+    --bg-card: rgba(0, 0, 0, 0.06);
+    --bg-card-hover: rgba(0, 0, 0, 0.10);
+    --bg-inset: rgba(0, 0, 0, 0.05);
+    --bg-raised: rgba(0, 0, 0, 0.04);
+    --accent-soft: rgba(0, 0, 0, 0.10);
+    --accent-line: rgba(0, 0, 0, 0.32);
+    --violet: #333333;
+    --violet-soft: #555555;
+    --cyan-soft: #444444;
+    --shadow-accent: 0 16px 40px -18px rgba(0, 0, 0, 0.6);
     --inset-hair: inset 0 1px 0 rgba(255, 255, 255, 0.22);
     color: var(--text-hi);
 }
 
-/* ---- Snow ground (and night-ground flipped to day in light mode) ----
-   Every glass/line/text token is re-based to ink so the existing
-   card components restyle automatically. ---- */
+/* ---- Snow ground (and night-ground flipped to day in light mode) ---- */
 .t-light,
 html.light-theme .t-night,
 body.light-theme .t-night {
-    --text-hi: #130f28;
-    --text-mid: #474169;
-    --text-lo: #6a648d;
-    --line: rgba(13, 9, 25, 0.12);
-    --line-soft: rgba(13, 9, 25, 0.07);
-    --line-hi: rgba(13, 9, 25, 0.26);
-    --bg-card: rgba(13, 9, 25, 0.04);
-    --bg-card-hover: rgba(13, 9, 25, 0.065);
-    --bg-inset: rgba(13, 9, 25, 0.03);
+    --text-hi: #000000;
+    --text-mid: #404040;
+    --text-lo: #707070;
+    --line: rgba(0, 0, 0, 0.12);
+    --line-soft: rgba(0, 0, 0, 0.06);
+    --line-hi: rgba(0, 0, 0, 0.26);
+    --bg-card: rgba(0, 0, 0, 0.04);
+    --bg-card-hover: rgba(0, 0, 0, 0.065);
+    --bg-inset: rgba(0, 0, 0, 0.03);
     --bg-raised: #ffffff;
-    --accent-soft: rgba(109, 77, 251, 0.10);
-    --accent-line: rgba(109, 77, 251, 0.38);
-    --violet: #6d4dfb;
-    --violet-soft: #6d4dfb;
-    --cyan-soft: #0b7f9b;
-    --shadow-accent: 0 14px 36px -16px rgba(109, 77, 251, 0.45);
+    --accent-soft: rgba(0, 0, 0, 0.10);
+    --accent-line: rgba(0, 0, 0, 0.38);
+    --violet: #333333;
+    --violet-soft: #333333;
+    --cyan-soft: #444444;
+    --shadow-accent: 0 14px 36px -16px rgba(0, 0, 0, 0.25);
     --inset-hair: inset 0 1px 0 rgba(255, 255, 255, 0.85);
     color: var(--text-hi);
 }
@@ -220,18 +212,18 @@ footer.t-night {
    4. Nav — tint at rest → frosted tint (raised) → solid (past hero)
    ============================================================ */
 nav:not(.mobile-dock) {
-    --text-hi: #0d0919;
-    --text-mid: #171040;
-    --text-lo: #2a2155;
-    --line: rgba(13, 9, 25, 0.16);
-    --line-soft: rgba(13, 9, 25, 0.10);
-    --line-hi: rgba(13, 9, 25, 0.30);
-    --bg-card: rgba(13, 9, 25, 0.07);
-    --bg-card-hover: rgba(13, 9, 25, 0.13);
-    --accent-soft: rgba(13, 9, 25, 0.10);
-    --accent-line: rgba(13, 9, 25, 0.32);
-    --violet-soft: #2d1c7a;
-    --cyan-soft: #1a1440;
+    --text-hi: #000000;
+    --text-mid: #262626;
+    --text-lo: #404040;
+    --line: rgba(0, 0, 0, 0.16);
+    --line-soft: rgba(0, 0, 0, 0.10);
+    --line-hi: rgba(0, 0, 0, 0.30);
+    --bg-card: rgba(0, 0, 0, 0.07);
+    --bg-card-hover: rgba(0, 0, 0, 0.13);
+    --accent-soft: rgba(0, 0, 0, 0.10);
+    --accent-line: rgba(0, 0, 0, 0.32);
+    --violet-soft: #333333;
+    --cyan-soft: #262626;
     --inset-hair: inset 0 1px 0 rgba(255, 255, 255, 0.22);
     background: var(--tint);
     border-bottom-color: transparent;
@@ -240,12 +232,12 @@ nav:not(.mobile-dock) {
     color: var(--text-hi);
 }
 nav:not(.mobile-dock).raised {
-    background: rgba(125, 104, 255, 0.94);
+    background: rgba(255, 255, 255, 0.94);
     -webkit-backdrop-filter: blur(16px) saturate(150%);
     backdrop-filter: blur(16px) saturate(150%);
 }
 nav:not(.mobile-dock).solid {
-    --text-hi: #f4f3fb;
+    --text-hi: #ffffff;
     --text-mid: #b5b1cb;
     --text-lo: #8d88ad;
     --line: rgba(255, 255, 255, 0.12);
@@ -253,12 +245,12 @@ nav:not(.mobile-dock).solid {
     --line-hi: rgba(255, 255, 255, 0.26);
     --bg-card: rgba(255, 255, 255, 0.06);
     --bg-card-hover: rgba(255, 255, 255, 0.10);
-    --accent-soft: rgba(125, 104, 255, 0.18);
-    --accent-line: rgba(125, 104, 255, 0.45);
-    --violet-soft: #a78bfa;
-    --cyan-soft: #67e8f9;
+    --accent-soft: rgba(255, 255, 255, 0.18);
+    --accent-line: rgba(255, 255, 255, 0.45);
+    --violet-soft: #cccccc;
+    --cyan-soft: #cccccc;
     --inset-hair: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-    background: rgba(9, 8, 18, 0.88);
+    background: rgba(0, 0, 0, 0.88);
     border-bottom-color: rgba(255, 255, 255, 0.07);
     -webkit-backdrop-filter: blur(16px) saturate(160%);
     backdrop-filter: blur(16px) saturate(160%);
@@ -266,21 +258,21 @@ nav:not(.mobile-dock).solid {
 }
 html.light-theme nav:not(.mobile-dock).solid,
 body.light-theme nav:not(.mobile-dock).solid {
-    --text-hi: #141026;
-    --text-mid: #4a4468;
-    --text-lo: #6b6590;
-    --line: rgba(13, 9, 25, 0.12);
-    --line-soft: rgba(13, 9, 25, 0.07);
-    --line-hi: rgba(13, 9, 25, 0.26);
-    --bg-card: rgba(13, 9, 25, 0.05);
-    --bg-card-hover: rgba(13, 9, 25, 0.08);
-    --accent-soft: rgba(109, 77, 251, 0.10);
-    --accent-line: rgba(109, 77, 251, 0.38);
-    --violet-soft: #6d4dfb;
-    --cyan-soft: #0b7f9b;
+    --text-hi: #000000;
+    --text-mid: #404040;
+    --text-lo: #707070;
+    --line: rgba(0, 0, 0, 0.12);
+    --line-soft: rgba(0, 0, 0, 0.07);
+    --line-hi: rgba(0, 0, 0, 0.26);
+    --bg-card: rgba(0, 0, 0, 0.05);
+    --bg-card-hover: rgba(0, 0, 0, 0.08);
+    --accent-soft: rgba(0, 0, 0, 0.10);
+    --accent-line: rgba(0, 0, 0, 0.38);
+    --violet-soft: #333333;
+    --cyan-soft: #444444;
     --inset-hair: inset 0 1px 0 rgba(255, 255, 255, 0.85);
-    background: rgba(250, 251, 255, 0.9);
-    border-bottom-color: rgba(13, 9, 25, 0.09);
+    background: rgba(255, 255, 255, 0.9);
+    border-bottom-color: rgba(0, 0, 0, 0.09);
     color: var(--text-hi);
 }
 
@@ -292,8 +284,7 @@ nav:not(.mobile-dock) .nav-links-desktop a.nav-sync:hover {
     background: var(--bg-card);
 }
 
-/* Web Player CTA — ink pill on tint / tint pill on dark.
-   Beats the .nav-cta !important gradient rules. */
+/* Web Player CTA — ink pill on tint / tint pill on dark. */
 nav:not(.mobile-dock) .nav-cta {
     background: var(--ot-ink) !important;
     color: var(--tint) !important;
@@ -307,11 +298,11 @@ nav:not(.mobile-dock).solid .nav-cta {
 }
 html.light-theme nav:not(.mobile-dock).solid .nav-cta,
 body.light-theme nav:not(.mobile-dock).solid .nav-cta {
-    background: var(--violet-deep) !important;
+    background: #000000 !important;
     color: #ffffff !important;
 }
 
-/* Readline — flat violet progress line, no glow */
+/* Readline — flat neutral progress line, no glow */
 #scroll-tracker {
     background: var(--violet-deep);
     box-shadow: none;
@@ -403,7 +394,7 @@ body.light-theme nav:not(.mobile-dock).solid .nav-cta {
 }
 .t-tint .scramble-title::before {
     background: var(--ot-ink);
-    box-shadow: 0 0 8px rgba(13, 9, 25, 0.5);
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.5);
 }
 
 /* Stage paint */
@@ -415,7 +406,7 @@ body.light-theme nav:not(.mobile-dock).solid .nav-cta {
         transparent 72%);
 }
 .hero.t-tint .hero-eq span {
-    background: linear-gradient(to top, rgba(13, 9, 25, 0.92), rgba(13, 9, 25, 0.38));
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.92), rgba(0, 0, 0, 0.38));
 }
 
 /* CTAs — flat ink pill + outlined pills (OpenTune btn-ink / btn-line) */
@@ -424,16 +415,16 @@ body.light-theme nav:not(.mobile-dock).solid .nav-cta {
     color: var(--tint);
     font-weight: 650;
     letter-spacing: 0.005em;
-    box-shadow: 0 18px 44px -18px rgba(13, 9, 25, 0.75), var(--inset-hair);
+    box-shadow: 0 18px 44px -18px rgba(0, 0, 0, 0.75), var(--inset-hair);
 }
 .t-tint .btn-chroma-download:hover {
     background: var(--ot-ink-soft);
-    box-shadow: 0 24px 54px -16px rgba(13, 9, 25, 0.85), var(--inset-hair);
+    box-shadow: 0 24px 54px -16px rgba(0, 0, 0, 0.85), var(--inset-hair);
 }
 .t-tint .btn-github,
 .t-tint .btn-discord {
     background: transparent;
-    border: 1.5px solid rgba(13, 9, 25, 0.34);
+    border: 1.5px solid rgba(0, 0, 0, 0.34);
     box-shadow: none;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
@@ -442,8 +433,8 @@ body.light-theme nav:not(.mobile-dock).solid .nav-cta {
 }
 .t-tint .btn-github:hover,
 .t-tint .btn-discord:hover {
-    background: rgba(13, 9, 25, 0.07);
-    border-color: rgba(13, 9, 25, 0.7);
+    background: rgba(0, 0, 0, 0.07);
+    border-color: rgba(0, 0, 0, 0.7);
     box-shadow: none;
 }
 
@@ -456,21 +447,21 @@ body.light-theme nav:not(.mobile-dock).solid .nav-cta {
     gap: clamp(16px, 2vw, 22px);
     max-width: 780px;
     text-align: left;
-    box-shadow: 0 30px 60px -30px rgba(13, 9, 25, 0.8);
+    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8);
     color: var(--text-hi);
-    --text-hi: #f5f3ff;
-    --text-mid: #c4bfe2;
-    --text-lo: #9791bc;
+    --text-hi: #ffffff;
+    --text-mid: #cccccc;
+    --text-lo: #999999;
     --line: rgba(255, 255, 255, 0.13);
     --line-soft: rgba(255, 255, 255, 0.08);
     --line-hi: rgba(255, 255, 255, 0.26);
     --bg-card: rgba(255, 255, 255, 0.05);
     --bg-card-hover: rgba(255, 255, 255, 0.08);
     --bg-inset: rgba(255, 255, 255, 0.055);
-    --accent-soft: rgba(125, 104, 255, 0.18);
-    --accent-line: rgba(125, 104, 255, 0.45);
-    --violet-soft: #a78bfa;
-    --cyan-soft: #67e8f9;
+    --accent-soft: rgba(255, 255, 255, 0.18);
+    --accent-line: rgba(255, 255, 255, 0.45);
+    --violet-soft: #cccccc;
+    --cyan-soft: #cccccc;
     --inset-hair: inset 0 1px 0 rgba(255, 255, 255, 0.07);
 }
 .t-tint #download-container-context .dl-stat-block {
@@ -513,9 +504,9 @@ body.light-theme nav:not(.mobile-dock).solid .nav-cta {
 }
 html.light-theme .ticker,
 body.light-theme .ticker {
-    background: #fafbfe;
-    border-top-color: rgba(13, 9, 25, 0.10);
-    border-bottom-color: rgba(13, 9, 25, 0.10);
+    background: #fafafa;
+    border-top-color: rgba(0, 0, 0, 0.10);
+    border-bottom-color: rgba(0, 0, 0, 0.10);
 }
 .ticker-track {
     display: flex;
@@ -664,9 +655,9 @@ body.light-theme .ticker {
     box-shadow: none;
 }
 .bento-cta:hover {
-    background: #8f7cff;
+    background: #cccccc;
     filter: none;
-    box-shadow: 0 14px 30px -14px rgba(125, 104, 255, 0.8);
+    box-shadow: 0 14px 30px -14px rgba(255, 255, 255, 0.3);
 }
 
 /* ============================================================
@@ -774,13 +765,13 @@ body.light-theme .ticker {
     box-shadow: none;
 }
 .donate-btn:hover {
-    background: #8f7cff;
+    background: #cccccc;
     filter: none;
-    box-shadow: 0 14px 30px -14px rgba(125, 104, 255, 0.7);
+    box-shadow: 0 14px 30px -14px rgba(255, 255, 255, 0.3);
 }
 
 /* ============================================================
-   12. Walkthrough — giant step numerals on the violet ground
+   12. Walkthrough — giant step numerals on the neutral ground
    ============================================================ */
 .walkthrough-section > .section-title { margin-bottom: clamp(30px, 4vw, 52px); }
 .walkthrough-box {
@@ -795,10 +786,10 @@ body.light-theme .ticker {
 .step-row {
     gap: clamp(20px, 3vw, 36px);
     padding: clamp(22px, 3vw, 30px) 0;
-    border-top: 2px solid rgba(13, 9, 25, 0.4);
+    border-top: 2px solid rgba(0, 0, 0, 0.4);
 }
-.step-row + .step-row { border-top: 2px solid rgba(13, 9, 25, 0.4); }
-.step-row:last-child { border-bottom: 2px solid rgba(13, 9, 25, 0.4); }
+.step-row + .step-row { border-top: 2px solid rgba(0, 0, 0, 0.4); }
+.step-row:last-child { border-bottom: 2px solid rgba(0, 0, 0, 0.4); }
 .step-num {
     width: auto;
     height: auto;
@@ -806,7 +797,7 @@ body.light-theme .ticker {
     border: 0;
     border-radius: 0;
     background: none;
-    color: rgba(13, 9, 25, 0.5);
+    color: rgba(0, 0, 0, 0.5);
     font-family: var(--font);
     font-stretch: 62%;
     font-weight: 800;
@@ -945,10 +936,6 @@ footer.t-night > p { margin: 0; font-size: 0.8rem; color: var(--text-lo); }
 
 /* ============================================================
    17. Pinned screenshot rail — scroll-locked horizontal strip
-   ------------------------------------------------------------
-   Default state is a swipe rail (also the no-JS / tiny-travel
-   fallback). JS adds .pinned to the hub, gives it the scroll
-   runway and drives rail translateX from its own progress.
    ============================================================ */
 :target { scroll-margin-top: calc(var(--ot-nav-h, 72px) + 12px); }
 
@@ -993,7 +980,7 @@ footer.t-night > p { margin: 0; font-size: 0.8rem; color: var(--text-lo); }
     width: auto;
     border-radius: 22px;
     border: 1px solid var(--line);
-    box-shadow: 0 34px 64px -34px rgba(13, 9, 25, 0.5);
+    box-shadow: 0 34px 64px -34px rgba(0, 0, 0, 0.5);
     background: var(--bg-raised);
 }
 .gallery-section .rail-item figcaption {
@@ -1083,8 +1070,8 @@ footer.t-night > p { margin: 0; font-size: 0.8rem; color: var(--text-lo); }
     border-radius: var(--r-xl, 24px);
     overflow: hidden;
     background:
-        radial-gradient(130% 150% at 88% -25%, rgba(125, 104, 255, 0.42), transparent 58%),
-        linear-gradient(165deg, #17113a 0%, #0b0916 72%);
+        radial-gradient(130% 150% at 88% -25%, rgba(255, 255, 255, 0.12), transparent 58%),
+        linear-gradient(165deg, #1a1a1a 0%, #0a0a0a 72%);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
 }
 .well.lyr::after {
@@ -1139,15 +1126,11 @@ footer.t-night > p { margin: 0; font-size: 0.8rem; color: var(--text-lo); }
 
 /* ============================================================
    19. Artwork colour chapter — 320vh pinned cover deck
-   ------------------------------------------------------------
-   The section paints itself with --wash (registered so it can
-   transition); JS swaps the wash + deck classes per scroll step.
-   Shares the violet-ground ink tokens with .t-tint.
    ============================================================ */
 @property --wash {
     syntax: '<color>';
     inherits: true;
-    initial-value: #7d68ff;
+    initial-value: #ffffff;
 }
 
 .crate-section {
@@ -1214,13 +1197,13 @@ footer.t-night > p { margin: 0; font-size: 0.8rem; color: var(--text-lo); }
 .crate-steps li.on {
     opacity: 1;
     transform: translateX(6px);
-    background: linear-gradient(90deg, color-mix(in srgb, var(--wash, #7d68ff) 14%, transparent), transparent 70%);
+    background: linear-gradient(90deg, color-mix(in srgb, var(--wash, #ffffff) 14%, transparent), transparent 70%);
     border-radius: 8px;
     margin-inline: -10px;
     padding-inline: 10px;
 }
 .crate-steps li.on .sw {
-    box-shadow: 0 0 0 1px rgba(13, 9, 25, 0.2), 0 0 12px 2px var(--wash, #7d68ff);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.2), 0 0 12px 2px var(--wash, #ffffff);
     transform: scale(1.25);
     transition: transform 0.4s ease, box-shadow 0.4s ease;
 }
@@ -1231,7 +1214,7 @@ footer.t-night > p { margin: 0; font-size: 0.8rem; color: var(--text-lo); }
     height: 12px;
     border-radius: 4px;
     background: var(--sw);
-    box-shadow: 0 0 0 1px rgba(13, 9, 25, 0.2);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.2);
 }
 .crate-steps .stxt { display: grid; gap: 1px; }
 .crate-steps b { font-size: 0.95rem; font-weight: 750; letter-spacing: -0.005em; }
@@ -1251,7 +1234,7 @@ footer.t-night > p { margin: 0; font-size: 0.8rem; color: var(--text-lo); }
     opacity: 0;
     z-index: 1;
     transform: translate(11%, 8%) scale(0.94) rotate(3.5deg);
-    box-shadow: 0 36px 72px -30px rgba(13, 9, 25, 0.65);
+    box-shadow: 0 36px 72px -30px rgba(0, 0, 0, 0.65);
     transition: transform 0.75s var(--ease-out), opacity 0.55s ease;
 }
 .cardx:nth-child(3) { transform: translate(17%, 13%) scale(0.89) rotate(6.5deg); }
@@ -1264,11 +1247,11 @@ footer.t-night > p { margin: 0; font-size: 0.8rem; color: var(--text-lo); }
     inset: auto 0 0 0;
     height: 42%;
     z-index: 2;
-    background: linear-gradient(to top, rgba(8, 6, 16, 0.78), rgba(8, 6, 16, 0));
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0));
     pointer-events: none;
 }
 .cardx.past { opacity: 0; transform: translate(-8%, -7%) scale(0.95) rotate(-4deg); }
-.cardx.on { opacity: 1; z-index: 5; transform: none; box-shadow: 0 40px 90px -20px color-mix(in srgb, var(--wash, #7d68ff) 55%, transparent), 0 0 0 1px color-mix(in srgb, var(--wash, #7d68ff) 30%, transparent); }
+.cardx.on { opacity: 1; z-index: 5; transform: none; box-shadow: 0 40px 90px -20px color-mix(in srgb, var(--wash, #ffffff) 55%, transparent), 0 0 0 1px color-mix(in srgb, var(--wash, #ffffff) 30%, transparent); }
 
 /* Cover layers: gradient fallback (z0) → artwork (z1) → scrim (z2) → text (z3) */
 .cover {
@@ -1328,34 +1311,33 @@ footer.t-night > p { margin: 0; font-size: 0.8rem; color: var(--text-lo); }
 }
 .cover--rose {
     background:
-        radial-gradient(115% 90% at 30% 15%, #ff8a9b, transparent 55%),
-        linear-gradient(165deg, #d2536b 0%, #47101f 92%);
+        radial-gradient(115% 90% at 30% 15%, #888888, transparent 55%),
+        linear-gradient(165deg, #555555 0%, #1a1a1a 92%);
 }
 .cover--violet {
     background:
-        radial-gradient(120% 95% at 22% 12%, rgba(164, 141, 255, 0.9), transparent 55%),
-        linear-gradient(160deg, #4a30d6 0%, #160f4a 92%);
+        radial-gradient(120% 95% at 22% 12%, rgba(200, 200, 200, 0.9), transparent 55%),
+        linear-gradient(160deg, #444444 0%, #1a1a1a 92%);
 }
 .cover--cyan {
     background:
         repeating-linear-gradient(112deg, rgba(255, 255, 255, 0.10) 0 2px, transparent 2px 15px),
-        linear-gradient(165deg, #1fb6d8 0%, #0a3b52 92%);
+        linear-gradient(165deg, #555555 0%, #1a1a1a 92%);
 }
 .cover--pink {
     background:
         repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.15) 0 3px, transparent 3px 8px),
-        linear-gradient(150deg, #ff5f92 0%, #6d0f3c 95%);
+        linear-gradient(150deg, #666666 0%, #1a1a1a 95%);
 }
 .cover--amber {
     background:
-        radial-gradient(95% 70% at 68% 18%, #ffd794, transparent 52%),
-        linear-gradient(198deg, #f0a13c 0%, #7d3410 95%);
+        radial-gradient(95% 70% at 68% 18%, #aaaaaa, transparent 52%),
+        linear-gradient(198deg, #777777 0%, #1a1a1a 95%);
 }
 
 /* ============================================================
    22. Phone preview — single device, crossfading screens
    ============================================================ */
-/* Scroll-locked track: the phone stays pinned while the section scrolls */
 .gallery-section {
     min-height: 520vh;
 }
@@ -1379,9 +1361,9 @@ footer.t-night > p { margin: 0; font-size: 0.8rem; color: var(--text-lo); }
     margin-inline: auto;
     border-radius: 44px;
     padding: 12px;
-    background: linear-gradient(165deg, #2a2a30 0%, #0a0a0c 55%, #1a1a20 100%);
+    background: linear-gradient(165deg, #2a2a2a 0%, #0a0a0a 55%, #1a1a1a 100%);
     box-shadow:
-        0 50px 90px -30px rgba(13, 9, 25, 0.75),
+        0 50px 90px -30px rgba(0, 0, 0, 0.75),
         0 0 0 1px rgba(255, 255, 255, 0.06) inset,
         0 0 0 1px rgba(0, 0, 0, 0.4);
     transform-style: preserve-3d;
@@ -1390,7 +1372,7 @@ footer.t-night > p { margin: 0; font-size: 0.8rem; color: var(--text-lo); }
 }
 .phone:hover {
     box-shadow:
-        0 60px 110px -30px rgba(13, 9, 25, 0.85),
+        0 60px 110px -30px rgba(0, 0, 0, 0.85),
         0 0 0 1px rgba(255, 255, 255, 0.1) inset;
 }
 .phone-screen {
@@ -1422,7 +1404,7 @@ footer.t-night > p { margin: 0; font-size: 0.8rem; color: var(--text-lo); }
     transform: translateX(-50%);
     width: 38%;
     height: 26px;
-    background: #0a0a0c;
+    background: #0a0a0a;
     border-radius: 0 0 18px 18px;
     z-index: 3;
     box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.04);
@@ -1478,7 +1460,7 @@ footer.t-night > p { margin: 0; font-size: 0.8rem; color: var(--text-lo); }
     align-items: center;
     justify-content: center;
     border: 1px solid var(--line);
-    background: var(--bg-2);
+    background: var(--bg-raised);
     color: var(--text-hi);
     border-radius: 999px;
     cursor: pointer;
@@ -1486,7 +1468,7 @@ footer.t-night > p { margin: 0; font-size: 0.8rem; color: var(--text-lo); }
 }
 .phone-arrow:hover {
     transform: translateY(-2px);
-    background: var(--bg-3);
+    background: var(--bg-card);
     border-color: var(--line-hi);
 }
 .phone-arrow:active { transform: translateY(0); }
@@ -1513,7 +1495,7 @@ footer.t-night > p { margin: 0; font-size: 0.8rem; color: var(--text-lo); }
     .well.lyr { min-height: clamp(240px, 46vw, 320px); }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 900x) {
     .crate-section { height: 350vh; }
     .crate-grid { grid-template-columns: minmax(0, 1fr); gap: clamp(22px, 4vw, 34px); }
     .stack {
@@ -1556,10 +1538,6 @@ footer.t-night > p { margin: 0; font-size: 0.8rem; color: var(--text-lo); }
 
 /* ============================================================
    21. Feature reduced motion
-   ------------------------------------------------------------
-   The rail keeps its scroll-driven position (it only moves as
-   far as you scroll — no autonomous motion); the chapter
-   unpins into a static composition; the demo fills line one.
    ============================================================ */
 @media (prefers-reduced-motion: reduce) {
     .k-line, .cardx, .crate-steps li, .pill { transition: none !important; }

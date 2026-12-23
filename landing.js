@@ -483,7 +483,7 @@ function setupAdminModalHandlers() {
         }
         adminDb.ref('featuredCatalog').push({
             videoId: vId, title: title, artist: artist,
-            artUrl: artUrl || 'beatwave%20new%20new.png'
+            artUrl: artUrl || 'assets/images/beatwave%20new%20new.png'
         }).then(() => {
             ['admin-music-videoid', 'admin-music-title', 'admin-music-artist', 'admin-music-arturl']
                 .forEach(id => document.getElementById(id).value = '');
@@ -1540,11 +1540,11 @@ function animateParticlesOnce() {
     if (!root || !phone || !section) return;
 
     const SHOTS = [
-        { src: 'beatwave%20home-portrait.png', name: 'Home', desc: 'Your library, up front' },
-        { src: 'beatwave%20search-portrait.png', name: 'Search', desc: 'Results as you type' },
-        { src: 'beatwave%20album-portrait.png', name: 'Albums', desc: 'Sleeves in full' },
-        { src: 'beatwave%20player-portrait.png', name: 'Player', desc: 'Out of the way' },
-        { src: 'beatwave%20abt-portrait.png', name: 'About', desc: 'The story, in-app' }
+        { src: 'assets/images/beatwave%20home-portrait.png', name: 'Home', desc: 'Your library, up front' },
+        { src: 'assets/images/beatwave%20search-portrait.png', name: 'Search', desc: 'Results as you type' },
+        { src: 'assets/images/beatwave%20album-portrait.png', name: 'Albums', desc: 'Sleeves in full' },
+        { src: 'assets/images/beatwave%20player-portrait.png', name: 'Player', desc: 'Out of the way' },
+        { src: 'assets/images/beatwave%20abt-portrait.png', name: 'About', desc: 'The story, in-app' }
     ];
 
     const shots = Array.prototype.slice.call(phone.querySelectorAll('.phone-shot'));

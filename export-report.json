@@ -1,0 +1,13 @@
+{
+  "source": "https://sherbet.framer.website/",
+  "platform": "framer",
+  "captureMode": "html-with-runtime",
+  "generatedAt": "2026-12-23T11:47:50.134Z",
+  "assets": 175,
+  "failedAssets": [],
+  "subpages": 13,
+  "visualValidation": "not-run",
+  "limitations": [
+    "Server-side accounts, payments, search and form processing are not exported."
+  ]
+}

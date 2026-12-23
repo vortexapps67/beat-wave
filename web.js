@@ -499,7 +499,7 @@ function setupAdminModalHandlers() {
             videoId: vId,
             title: title,
             artist: artist,
-            artUrl: artUrl || 'beatwave%20new%20new.png'
+            artUrl: artUrl || 'assets/images/beatwave%20new%20new.png'
         }).then(() => {
             document.getElementById('admin-music-videoid').value = '';
             document.getElementById('admin-music-title').value = '';
