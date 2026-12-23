@@ -12,9 +12,9 @@
 
   var DEFAULT_CONFIG = {
     tickerEnabled: true,
-    tickerText: 'BeatWave v5.0 is live on GitHub Releases — 100% free, zero ads, zero tracking · Support: beatwave@gmail.com',
-    tickerLink: 'https://github.com/vortexapps67/BeatWave/releases',
-    releaseUrl: 'https://github.com/vortexapps67/BeatWave/releases',
+    tickerText: 'BeatWave v6.1.1 (Android) & v2.0 (PC) are live on GitHub Releases — 100% free, zero ads, zero tracking · Support: beatwave@gmail.com',
+    tickerLink: 'https://github.com/vortexapps67/BeatWave/releases/latest',
+    releaseUrl: 'https://github.com/vortexapps67/BeatWave/releases/latest',
     releaseText: 'GitHub Releases',
     releaseSubtext: 'Download on',
     repoUrl: 'https://github.com/vortexapps67/BeatWave/',
@@ -533,6 +533,7 @@
     injectFooterAdminLink(openModal);
     injectCookieBanner();
     syncGitHubDownloads();
+    syncGitHubLatestRelease();
     initUniversalLenis();
     setTimeout(initUniversalLenis, 500);
     setTimeout(function () { injectDevelopersSection(); injectFooterAdminLink(openModal); }, 800);
@@ -670,6 +671,59 @@
         setTimeout(function () { applyDownloadCount(total); }, 1000);
         setTimeout(function () { applyDownloadCount(total); }, 2500);
       }
+    }).catch(function () {});
+  }
+
+  function applyLatestRelease(info) {
+    if (!info || !info.androidTag) return;
+    var tag = info.androidTag;
+    var pcTag = info.pcTag || '';
+    var titleText = 'Android ' + tag + (pcTag ? ' · PC ' + pcTag : '');
+
+    var nodes = document.querySelectorAll('p, span, div');
+    nodes.forEach(function (el) {
+      if (el.children.length !== 0) return;
+      var txt = (el.textContent || '').trim();
+      if (el.dataset.bwVer === 'num' || txt === '5.0' || txt === 'v6.1.1') {
+        el.textContent = tag;
+        el.dataset.bwVer = 'num';
+        el.title = titleText;
+      }
+      if (txt === 'Latest release v5.0' || txt === 'Latest release') {
+        el.textContent = 'Latest release (Android)';
+        el.title = titleText;
+      }
+    });
+  }
+
+  function syncGitHubLatestRelease() {
+    var CACHE_KEY = 'beatwave-gh-latest-v1';
+    var TTL = 10 * 60 * 1000;
+    try {
+      var cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+      if (cached && cached.androidTag) {
+        applyLatestRelease(cached);
+        if (Date.now() - (cached.ts || 0) < TTL) return;
+      }
+    } catch (_) {}
+
+    Promise.all([
+      fetch('https://api.github.com/repos/vortexapps67/BeatWave/releases/latest').then(function (r) { return r.ok ? r.json() : null; }),
+      fetch('https://api.github.com/repos/vortexapps67/beatwavepc/releases/latest').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+    ]).then(function (res) {
+      var android = res[0];
+      var pc = res[1];
+      if (!android || !android.tag_name) return;
+      var info = {
+        androidTag: String(android.tag_name).trim(),
+        androidUrl: android.html_url || 'https://github.com/vortexapps67/BeatWave/releases/latest',
+        pcTag: pc && pc.tag_name ? String(pc.tag_name).trim() : '',
+        ts: Date.now()
+      };
+      try { localStorage.setItem(CACHE_KEY, JSON.stringify(info)); } catch (_) {}
+      applyLatestRelease(info);
+      setTimeout(function () { applyLatestRelease(info); }, 1000);
+      setTimeout(function () { applyLatestRelease(info); }, 2500);
     }).catch(function () {});
   }
 

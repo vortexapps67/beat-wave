@@ -12581,7 +12581,7 @@ function gf() {
                                             style: {
                                               "--framer-text-color": `var(--token-nxnU_Afz2)`,
                                             },
-                                            children: `5.0`,
+                                            children: `v6.1.1`,
                                           }),
                                         }),
                                       }),
