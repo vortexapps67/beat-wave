@@ -532,6 +532,7 @@
     injectDevelopersSection();
     injectFooterAdminLink(openModal);
     injectCookieBanner();
+    syncGitHubDownloads();
     initUniversalLenis();
     setTimeout(initUniversalLenis, 500);
     setTimeout(function () { injectDevelopersSection(); injectFooterAdminLink(openModal); }, 800);
@@ -598,6 +599,78 @@
         closeModal();
       }
     });
+  }
+
+  function formatCompact(n) {
+    if (n >= 1000000) return (n / 1000000).toFixed(1).replace(/\.0$/, '') + 'M+';
+    if (n >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, '') + 'K+';
+    return String(n);
+  }
+
+  function applyDownloadCount(total) {
+    if (!total || total <= 0) return;
+    var formatted = total.toLocaleString('en-US');
+    var compact = formatCompact(total);
+
+    // Update homepage stat counter matching "235+" / "Android APK downloads" / "GitHub downloads"
+    var nodes = document.querySelectorAll('p, span, div');
+    nodes.forEach(function (el) {
+      if (el.children.length !== 0) return;
+      var txt = (el.textContent || '').trim();
+      if (el.dataset.bwDl === 'num' || txt === '235+' || txt === '235' || txt === '44.4K+' || txt === '44,398') {
+        el.textContent = formatted;
+        el.dataset.bwDl = 'num';
+        el.title = formatted + ' total GitHub release downloads (Android + PC)';
+      }
+      if (txt === 'Android APK downloads') {
+        el.textContent = 'GitHub downloads (Android + PC)';
+      }
+    });
+
+    // Also update developers.html stat if present
+    var vxDl = document.getElementById('vx-downloads-count');
+    if (vxDl) {
+      vxDl.textContent = compact;
+      vxDl.title = formatted + ' total GitHub release downloads (Android + PC)';
+    }
+  }
+
+  function syncGitHubDownloads() {
+    var CACHE_KEY = 'beatwave-gh-downloads-v1';
+    var TTL = 10 * 60 * 1000; // 10 minutes
+    try {
+      var cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+      if (cached && cached.total > 0) {
+        applyDownloadCount(cached.total);
+        if (Date.now() - (cached.ts || 0) < TTL) return;
+      }
+    } catch (_) {}
+
+    var repos = ['vortexapps67/BeatWave', 'vortexapps67/beatwavepc'];
+    Promise.all(repos.map(function (repo) {
+      return fetch('https://api.github.com/repos/' + repo + '/releases?per_page=100')
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (releases) {
+          var sum = 0;
+          if (Array.isArray(releases)) {
+            releases.forEach(function (rel) {
+              (rel.assets || []).forEach(function (a) {
+                sum += Number(a.download_count || 0);
+              });
+            });
+          }
+          return sum;
+        });
+    })).then(function (counts) {
+      var total = counts.reduce(function (a, b) { return a + b; }, 0);
+      if (total > 0) {
+        try { localStorage.setItem(CACHE_KEY, JSON.stringify({ total: total, ts: Date.now() })); } catch (_) {}
+        applyDownloadCount(total);
+        // Re-apply after Framer animations/hydration ticks
+        setTimeout(function () { applyDownloadCount(total); }, 1000);
+        setTimeout(function () { applyDownloadCount(total); }, 2500);
+      }
+    }).catch(function () {});
   }
 
   function initUniversalLenis() {
