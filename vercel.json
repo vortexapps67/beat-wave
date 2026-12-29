@@ -5,6 +5,51 @@
   "redirects": [
     { "source": "/pricing", "destination": "/developers.html", "permanent": false },
     { "source": "/pricing.html", "destination": "/developers.html", "permanent": false },
-    { "source": "/subpages/pricing.html", "destination": "/developers.html", "permanent": false }
+    { "source": "/privacy", "destination": "/privacy-policy.html", "permanent": false },
+    { "source": "/privacy.html", "destination": "/privacy-policy.html", "permanent": false },
+    { "source": "/terms", "destination": "/terms.html", "permanent": false },
+    { "source": "/developers", "destination": "/developers.html", "permanent": false },
+    { "source": "/download", "destination": "/download.html", "permanent": false },
+    { "source": "/features", "destination": "/features.html", "permanent": false },
+    { "source": "/updates", "destination": "/updates.html", "permanent": false },
+    { "source": "/help", "destination": "/help.html", "permanent": false }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)\\.html",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" }
+      ]
+    },
+    {
+      "source": "/",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" }
+      ]
+    },
+    {
+      "source": "/config\\.(js|json)",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-store" }
+      ]
+    },
+    {
+      "source": "/(.*)\\.(png|jpg|jpeg|webp|svg|ico|woff2)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }
+      ]
+    },
+    {
+      "source": "/beatwave3d/(.*)\\.(js|css)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=86400" }
+      ]
+    }
   ]
 }

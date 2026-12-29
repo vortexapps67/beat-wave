@@ -1,0 +1,268 @@
+/* ============================================================
+   BeatWave shared accessibility & preference layer
+   Loaded last on every page. Works with side-prefs.js to expose
+   an in-page Performance Mode toggle and respects OS settings.
+   ============================================================ */
+
+/* ---- Skip link (first focusable element on every page) ---- */
+.bw-skip {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 2147483647;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #0b0b0f;
+  font: 700 15px/1.2 "Inter", system-ui, -apple-system, sans-serif;
+  text-decoration: none;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  transform: translateY(-200%);
+  transition: transform 0.15s ease;
+}
+.bw-skip:focus,
+.bw-skip:focus-visible {
+  transform: translateY(0);
+  outline: 3px solid #7dd3fc;
+  outline-offset: 3px;
+}
+
+/* ---- Visible keyboard focus everywhere ---- */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid #7dd3fc !important;
+  outline-offset: 3px !important;
+}
+a:focus-visible img {
+  outline: 3px solid #7dd3fc;
+  outline-offset: 3px;
+}
+
+/* ---- Landing: platform cards now use <p> so the page has one h1.
+       Keep the Framer value typography after the tag change. ---- */
+.bw-free-label {
+  margin: 0;
+  font-family: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
+  font-size: clamp(34px, 5vw, 64px);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.048em;
+}
+
+/* ---- Performance Mode toggle (injected by site-prefs.js) ---- */
+.bw-perf-toggle {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 9998;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(12, 12, 16, 0.86);
+  color: #f5f5f7;
+  font: 600 12.5px/1.2 "Inter", system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.bw-perf-toggle:hover {
+  background: rgba(28, 28, 36, 0.95);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+.bw-perf-toggle[aria-pressed="true"] {
+  background: #f5f5f7;
+  color: #0b0b0f;
+  border-color: #f5f5f7;
+}
+.bw-perf-toggle .bw-perf-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #34d399;
+}
+.bw-perf-toggle[aria-pressed="true"] .bw-perf-dot {
+  background: #6d4dfb;
+}
+@media (max-width: 640px) {
+  .bw-perf-toggle {
+    left: 10px;
+    bottom: 10px;
+    padding: 8px 11px;
+    font-size: 11.5px;
+  }
+}
+
+/* ---- OS reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---- In-page Performance Mode ---- */
+html[data-perf="on"] {
+  scroll-behavior: auto !important;
+}
+html[data-perf="on"] *,
+html[data-perf="on"] *::before,
+html[data-perf="on"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+html[data-perf="on"] canvas,
+html[data-perf="on"] #video-background-container,
+html[data-perf="on"] #cursor-glow,
+html[data-perf="on"] #particle-canvas,
+html[data-perf="on"] .bw-aurora,
+html[data-perf="on"] .bw-grid,
+html[data-perf="on"] #bw-scroll-progress {
+  display: none !important;
+}
+
+/* ---- Reduced transparency ---- */
+@media (prefers-reduced-transparency: reduce) {
+  *,
+  *::before,
+  *::after {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .bw-perf-toggle,
+  header,
+  footer {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
+/* ---- High contrast ---- */
+@media (prefers-contrast: more) {
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline-width: 4px !important;
+  }
+  .bw-perf-toggle {
+    background: #000000;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+  }
+  .bw-perf-toggle[aria-pressed="true"] {
+    background: #ffffff;
+    color: #000000;
+  }
+  .bw-skip {
+    background: #000000;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+  }
+}
+
+/* ---- Forced colors (Windows High Contrast) ---- */
+@media (forced-colors: active) {
+  *,
+  *::before,
+  *::after {
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  summary,
+  [tabindex] {
+    forced-color-adjust: auto;
+  }
+  button,
+  .bw-perf-toggle,
+  input,
+  select,
+  textarea {
+    border: 1px solid ButtonText !important;
+  }
+  .bw-perf-toggle[aria-pressed="true"] {
+    background: Highlight !important;
+    color: HighlightText !important;
+  }
+  .bw-skip:focus,
+  .bw-skip:focus-visible {
+    background: Highlight !important;
+    color: HighlightText !important;
+    outline: 2px solid Highlight !important;
+  }
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid Highlight !important;
+    outline-offset: 2px !important;
+  }
+}
+
+/* ---- Touch devices: skip hover-only affordances ---- */
+@media (hover: none) {
+  .bw-perf-toggle:hover {
+    background: rgba(12, 12, 16, 0.86);
+    border-color: rgba(255, 255, 255, 0.22);
+  }
+  .bw-perf-toggle[aria-pressed="true"]:hover {
+    background: #f5f5f7;
+    border-color: #f5f5f7;
+  }
+}
+
+/* ---- Print ---- */
+@media print {
+  .bw-perf-toggle,
+  .bw-skip,
+  #bw-scroll-progress,
+  #bw-cookie-banner,
+  #bw-live-section .bw-lvs-refresh,
+  #video-background-container,
+  .bw-aurora,
+  .bw-grid,
+  #particle-canvas,
+  #cursor-glow,
+  #scroll-tracker {
+    display: none !important;
+  }
+  html,
+  body {
+    background: #ffffff !important;
+  }
+  .bw-doc,
+  .bw-doc body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+  .bw-doc a {
+    color: #111111 !important;
+    text-decoration: underline !important;
+  }
+  .bw-doc header,
+  .bw-doc footer,
+  .bw-doc .card,
+  .bw-doc section {
+    background: #ffffff !important;
+    color: #111111 !important;
+    border-color: #cccccc !important;
+    box-shadow: none !important;
+  }
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+    word-break: break-all;
+  }
+}

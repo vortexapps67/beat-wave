@@ -3,53 +3,59 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BeatWave Sync | Real-Time Collaborative Music Session</title>
+    <title>BeatWave — Sync</title>
     <meta name="description" content="Join a live BeatWave Sync room. Listen together in real time, collaborate on the queue, and chat with friends in the BeatWave Android app or Web Player.">
-    <meta name="keywords" content="BeatWave Sync, listen together, collaborative music player, real time music sync, stream together, vortex apps">
-    <meta name="author" content="Vortex Apps">
-    <meta name="robots" content="index, follow">
+    <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://beatwave.de5.net/sync.html">
-
-    <!-- Open Graph SEO -->
+    <!-- Open Graph / Twitter -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Join my BeatWave Sync Session 🎧">
-    <meta property="og:description" content="Listen together in real time on BeatWave. Join on Android or the Web Player with zero ads.">
-    <meta property="og:image" content="assets/images/og%20img.png">
+    <meta property="og:site_name" content="BeatWave">
+    <meta property="og:url" content="https://beatwave.de5.net/sync.html">
+    <meta property="og:title" content="BeatWave Sync | Real-Time Collaborative Music Session">
+    <meta property="og:description" content="Join a live BeatWave Sync room. Listen together in real time, collaborate on the queue, and chat with friends in the BeatWave Android app or Web Player.">
+    <meta property="og:image" content="https://beatwave.de5.net/assets/images/beatwave-og.jpg">
+    <meta property="og:image:width" content="1344">
+    <meta property="og:image:height" content="756">
+    <meta property="og:image:alt" content="BeatWave — free, ad-free music streaming on Android, PC and the web">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="assets/images/og%20img.png">
+    <meta name="twitter:title" content="BeatWave Sync | Real-Time Collaborative Music Session">
+    <meta name="twitter:description" content="Join a live BeatWave Sync room. Listen together in real time, collaborate on the queue, and chat with friends in the BeatWave Android app or Web Player.">
+    <meta name="twitter:image" content="https://beatwave.de5.net/assets/images/beatwave-og.jpg">
+    <meta name="twitter:image:alt" content="BeatWave — free, ad-free music streaming on Android, PC and the web">
+    <meta name="theme-color" content="#050507">
+    <meta name="color-scheme" content="dark">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": "https://beatwave.de5.net/sync.html#page",
+      "url": "https://beatwave.de5.net/sync.html",
+      "name": "BeatWave Sync | Real-Time Collaborative Music Session",
+      "description": "Join a live BeatWave Sync room. Listen together in real time, collaborate on the queue, and chat with friends in the BeatWave Android app or Web Player.",
+      "isPartOf": {
+        "@id": "https://beatwave.de5.net/#website",
+        "@type": "WebSite",
+        "name": "BeatWave",
+        "url": "https://beatwave.de5.net/"
+      },
+      "about": {
+        "@type": "SoftwareApplication",
+        "name": "BeatWave",
+        "url": "https://beatwave.de5.net/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "VortexApps",
+        "url": "https://vortexapps.vercel.app"
+      }
+    }
+    </script>
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="assets/images/beatwave%20new%20new.png">
     <link rel="apple-touch-icon" href="assets/images/beatwave%20new%20new.png">
 
     <!-- Stylesheets & CDNs -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        // Map Tailwind's legacy cyan/emerald ramps onto the BeatWave accent.
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        cyan: {
-                            50: '#f3f1ff', 100: '#e9e5ff', 200: '#d5ccff', 300: '#b7a6ff',
-                            400: '#a78bfa', 500: '#7c5cff', 600: '#6d4dfb', 700: '#5b3ff0',
-                            800: '#4b32c4', 900: '#3a2798', 950: '#221656'
-                        },
-                        emerald: {
-                            50: '#ecfeff', 100: '#cffafe', 200: '#a5f3fc', 300: '#67e8f9',
-                            400: '#22d3ee', 500: '#0ea5c9', 600: '#0891b2', 700: '#0e7490',
-                            800: '#155e75', 900: '#164e63', 950: '#083344'
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Instrument Sans', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-                        display: ['Instrument Serif', 'Georgia', 'serif'],
-                        mono: ['JetBrains Mono', 'ui-monospace', 'monospace']
-                    }
-                }
-            }
-        };
-    </script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -197,8 +203,18 @@
             pointer-events: auto;
         }
     </style>
+    <link rel="stylesheet" href="tw.css?v=1">
+    <link rel="stylesheet" href="site-a11y.css?v=1">
+    <script src="site-prefs.js?v=1" defer></script>
+
+<link rel="stylesheet" href="beatwave3d/page-transitions.css?v=1">
+<script src="beatwave3d/page-transitions.js?v=4" defer></script>
+<link rel="stylesheet" href="beatwave3d/site-shell.css?v=4">
+<script src="beatwave3d/site-shell.js?v=4" defer></script>
+  <script src="./beatwave3d/firestore-sync.js?v=1" defer></script>
 </head>
 <body class="p-4 sm:p-6 md:p-8">
+    <a class="bw-skip" href="#main">Skip to content</a>
 
     <div class="bw-aurora"></div>
     <div class="bw-grid"></div>
@@ -224,7 +240,7 @@
     </header>
 
     <!-- Main Content Container -->
-    <main class="relative z-10 max-w-2xl mx-auto w-full my-auto py-8">
+    <main id="main" tabindex="-1" class="relative z-10 max-w-2xl mx-auto w-full my-auto py-8">
         <div class="glass-card rounded-3xl p-6 sm:p-10 text-center relative overflow-hidden">
             
             <!-- Live Indicator Badge -->

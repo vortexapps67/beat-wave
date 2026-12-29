@@ -2,11 +2,12 @@ User-agent: *
 Allow: /
 Disallow: /data/
 Disallow: /node_modules/
+Disallow: /console.html
+Disallow: /config.js
+Disallow: /config.json
 
-# Priority crawl paths
-Sitemap: https://beatwave.beatlabs.dev/sitemap.xml
+Sitemap: https://beatwave.de5.net/sitemap.xml
 
-# Allow AI crawlers
 User-agent: GPTBot
 Allow: /
 

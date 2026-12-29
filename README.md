@@ -1,269 +1,162 @@
-<div align="center">
-  <img src="assets/Echo-new.png" alt="Echo Music Logo" width="120"/>
+# BeatWave
 
-  <h1>BeatWave</h1>
+A free, open-source (GPL-3.0), ad-free music player from [VortexApps](https://vortexapps.vercel.app) for Android, Windows PC and the web. BeatWave streams from YouTube Music without ads, requires no account, and keeps preferences and downloads on your device.
 
-  <p><b>A modern Android music app with ad-free streaming, synced lyrics, offline playback, and an intuitive user experience.</b></p>
-  
-  <p>
-    <a href="https://github.com/beatlabs790/beatwavet/releases" style="text-decoration:none;"><img src="." alt="GitHub Release"></a>
-    <a href="https://github.com/iad1tya/beatlabs790/beatwave" style="text-decoration:none;"><img src="." alt="GitHub Stars"></a>
-  </p>
-  <p>
-    </a>
-    <a href="https://discord.gg/spbuDTePSR" style="text-decoration:none;"><img src="https://img.shields.io/badge/Discord-Join-5865F2?style=flat-square&logo=discord&logoColor=white" alt="Discord"></a>
-  </p>
-  <p>
-  </p>
-  <table style="margin: 0 auto; border-collapse: collapse; border: none;">
-    <tr>
-      <td align="center" style="padding: 15px; border: none;">
-        <a href="https://beatwave.de5.net"><img src="assets/download.png" alt="Download" width="150" style="border-radius: 12px; box-shadow: 0 8px 16px rgba(0,0,0,0.2);"/></a>
-      </td>
-      <td /></a>
-      </td>
-    </tr>
-  </table>
-</div>
+[![Latest release](https://img.shields.io/github/v/release/vortexapps67/BeatWave?style=flat-square&label=release&color=7c5cff)](https://github.com/vortexapps67/BeatWave/releases/latest)
+[![GitHub stars](https://img.shields.io/github/stars/vortexapps67/BeatWave?style=flat-square&color=67e8f9)](https://github.com/vortexapps67/BeatWave/stargazers)
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue?style=flat-square)](https://www.gnu.org/licenses/gpl-3.0.html)
+[![Discord](https://img.shields.io/badge/Discord-join-5865F2?style=flat-square&logo=discord&logoColor=white)](https://discord.gg/spbuDTePSR)
 
----
+## Platforms
 
-## Overview
+| Platform | Current version | Where |
+| --- | --- | --- |
+| Android | v6.1.1 (APK, 63.30 MB, 18 Oct 2026) | [GitHub Releases](https://github.com/vortexapps67/BeatWave/releases/latest) · [Download page](https://beatwave.beatlabs.dev/subpages/download.html) |
+| Windows PC | v2.0.0 (zip, 31.31 MB, 22 Aug 2026) | [beatwavepc releases](https://github.com/vortexapps67/beatwavepc/releases/latest) · [beatwavepc.vercel.app](https://beatwavepc.vercel.app) |
+| Web | Always current | [beatwave.beatlabs.dev/web.html](https://beatwave.beatlabs.dev/web.html) |
 
-BeatWave delivers a seamless, premium listening experience by leveraging YouTube Music's vast library — without the ads. It adds powerful extras including offline downloads, real-time synchronized lyrics, and environment-aware music recognition.
-
----
-
-## Table of Contents
-
-- [Overview](#overview)
-- [Screenshots](#screenshots)
-- [Features](#features)
-- [Installation & Setup](#installation--setup)
-- [Translations](#translations)
-- [Community & Support](#community--support)
-- [Support the Project](#support-the-project)
-- [Contributors](#contributors)
-- [Special Thanks](#special-thanks)
-
----
-
-## Screenshots
-
-<div align="center">
-  <table style="margin: 0 auto; border-collapse: collapse;">
-    <tr>
-      <td align="center" style="padding: 15px; border: none;">
-        <b>Home Screen</b><br><br>
-        <img src="Screenshots/sc_1.png" alt="Home Screen" width="220" style="border-radius: 12px; box-shadow: 0 8px 16px rgba(0,0,0,0.2);"/>
-      </td>
-      <td align="center" style="padding: 15px; border: none;">
-        <b>Music Player</b><br><br>
-        <img src="Screenshots/sc_2.png" alt="Music Player" width="220" style="border-radius: 12px; box-shadow: 0 8px 16px rgba(0,0,0,0.2);"/>
-      </td>
-      <td align="center" style="padding: 15px; border: none;">
-        <b>Synchronized Lyrics</b><br><br>
-        <img src="Screenshots/sc_3.png" alt="Synchronized Lyrics" width="220" style="border-radius: 12px; box-shadow: 0 8px 16px rgba(0,0,0,0.2);"/>
-      </td>
-    </tr>
-    <tr>
-      <td align="center" style="padding: 15px; border: none;">
-        <b>Search & Explore</b><br><br>
-        <img src="Screenshots/sc_4.png" alt="Search & Explore" width="220" style="border-radius: 12px; box-shadow: 0 8px 16px rgba(0,0,0,0.2);"/>
-      </td>
-      <td align="center" style="padding: 15px; border: none;">
-        <b>Music Library</b><br><br>
-        <img src="Screenshots/sc_5.png" alt="Music Library" width="220" style="border-radius: 12px; box-shadow: 0 8px 16px rgba(0,0,0,0.2);"/>
-      </td>
-      <td align="center" style="padding: 15px; border: none;">
-        <b>BeatWave Find (Recognition)</b><br><br>
-        <img src="Screenshots/sc_6.png" alt="BeatWave Find" width="220" style="border-radius: 12px; box-shadow: 0 8px 16px rgba(0,0,0,0.2);"/>
-      </td>
-    </tr>
-  </table>
-</div>
-
----
+This repository holds the website, the web player and the Android app sources. BeatWave PC lives in [vortexapps67/beatwavepc](https://github.com/vortexapps67/beatwavepc).
 
 ## Features
 
-### What's New
+**Streaming and playback**
 
-> - **Lossless Music Hub** — Stream and contribute 16-bit/24-bit FLAC files directly to the BeatWave Music ecosystem.
-> - **Data Saver Mode (Beta)** — Automatically reduces data usage during playback for limited connections.
-> - **Settings Search Index** — Quickly find and navigate to any settings option instantly.
-> - **Redesigned UI** — Cleaner, faster, and more intuitive interface from the ground up.
-> - **Import from Spotify** — Bring your playlists and tracks over with ease.
-> - **Listen Together** — Sync music in real time, similar to Spotify Jam.
-> - **Podcast Support** — Listen to podcasts alongside your music library.
-> - **Local Media Support** — Play music files stored directly on your device.
-> - **Dynamic Island Support** — Enhanced playback notifications on supported Android devices.
+- Ad-free streaming from YouTube Music, with no account
+- Lossless 16-bit and 24-bit FLAC, MP3 and WAV local playback
+- Download manager with Offline Mode for tracks, albums and playlists (Android)
+- Gapless playback and crossfade
+- Background playback, notification controls and Dynamic Island-style status on supported devices
+- Switch between audio-only and video playback
+- Data Saver mode (Beta)
 
-<br>
+**Discovery**
 
-<details>
-<summary><b>Streaming & Playback</b></summary>
-<br>
+- Search, Charts, Podcasts, Moods and Genres
+- Smart recommendations and AI Hub queue suggestions
+- BeatWave Find: identify a song playing around you
+- Import playlists from Spotify (Android)
+- Listen Together sessions on Android and cast rooms with QR codes, room codes and chat in the web player
 
-- **Ad-Free** — Stream without any interruptions.
-- **Lossless Audio** — Support for 16-bit and 24-bit high fidelity FLAC audio.
-- **Data Saver Mode** — Reduce data consumption when streaming on cellular networks.
-- **Seamless Playback** — Switch effortlessly between audio-only and video modes.
-- **Background Playback** — Listen while using other apps or with the screen off.
-- **Offline Mode** — Download tracks, albums, and playlists via a dedicated download manager.
-- **Crossfade** — Smooth transitions between tracks.
-- **Canvas Animations** — Visual animations while playing music.
+**Lyrics and personalisation**
 
-</details>
+- Word-by-word synced lyrics with several animations
+- Lyrics+ provider and built-in AI translation
+- Settings search, UI density scale, high refresh rate support
+- Hide player thumbnail, crop album art, hide video songs and Shorts
+- Pause on mute, resume on Bluetooth reconnect, set a song as ringtone
+- Share songs through Odesli
 
-<details>
-<summary><b>Discovery & BeatWave Find</b></summary>
-<br>
+**Not supported:** there is no iOS/iPadOS app and no macOS or Linux desktop app — use the web player in a browser there. Offline downloads and local file playback are Android-only; the PC and web players need an internet connection. BeatWave is not on Google Play or the App Store.
 
-- **BeatWave Find** — Identify songs playing around you using advanced audio recognition.
-- **Ai Hub** — An intelligent, on-device engine that analyzes your listening momentum and auto-injects perfectly aligned tracks into your queue.
-- **Smart Recommendations** — Personalized suggestions based on your listening history.
-- **Comprehensive Browsing** — Explore Charts, Podcasts, Moods, and Genres.
+## Installation
 
-</details>
+### Android
 
-<details>
-<summary><b>Lyrics</b></summary>
-<br>
+1. Download `beatwave-v6.1.1-gms.apk` from [GitHub Releases](https://github.com/vortexapps67/BeatWave/releases/latest) or the [download page](https://beatwave.beatlabs.dev/subpages/download.html). The checksum is listed on the download page.
+2. Allow your browser or file manager to install unknown apps when Android asks.
+3. Open the APK, confirm the install and allow notifications for playback controls.
+4. Requires Android 8.0 (API 26) or newer.
 
-- **Multiple Lyric Animations** — Choose from various lyric display styles.
-- **Word-by-Word Lyrics** — Precise per-word synchronization.
-- **Lyrics+** — New lyrics provider for improved accuracy and coverage.
-- **AI Translation** — Built-in Google Translate integration for lyrics in any language.
+Updates install over the existing app. The GMS build includes Google Cast support; a FOSS build (without Google Play Services) can be compiled from source.
 
-</details>
+### Windows PC
 
-<details>
-<summary><b>Integrations</b></summary>
-<br>
+Download the latest zip from [beatwavepc releases](https://github.com/vortexapps67/beatwavepc/releases/latest), verify its SHA-256 checksum (listed on the [download page](https://beatwave.beatlabs.dev/subpages/download.html)), extract it to a folder you can write to and run BeatWave. SmartScreen may ask for confirmation because the build is not code-signed.
 
-- **Music Sharing via Odesli** — Share songs as Song.link for cross-platform listening.
-- **Set as Ringtone** — Directly set any song as your device ringtone.
+### Web player
 
-</details>
+Open [beatwave.beatlabs.dev/web.html](https://beatwave.beatlabs.dev/web.html) in a current browser. Nothing to install.
 
-<details>
-<summary><b>Smart Playback</b></summary>
-<br>
+## Building from source
 
-- **Pause on Mute** — Auto-pause when your device is muted.
-- **Resume on Bluetooth** — Playback resumes when headphones or earbuds reconnect.
+### Android app
 
-</details>
+```bash
+git clone https://github.com/vortexapps67/BeatWave.git
+cd BeatWave
+echo "sdk.dir=/path/to/your/android/sdk" > local.properties
+```
 
-<details>
-<summary><b>Customization</b></summary>
-<br>
+BeatWave has two build variants: **FOSS** (no Google Play Services) and **GMS** (with Cast support).
 
-- **UI Density Scale** — Adjust interface spacing to your preference.
-- **High Refresh Rate Support** — Smoother UI and animations on supported displays.
-- **Hide Player Thumbnail** — Keep the player minimal without album art.
-- **Crop Album Art** — Adjust album art display to fit your style.
-- **Hide Video Songs** — Filter out video content from your feed.
-- **Hide YouTube Shorts** — Keep Shorts out of your music browsing.
+```bash
+./gradlew assembleUniversalFossDebug
+./gradlew assembleUniversalGmsDebug
+```
 
-</details>
+See the Android repository README and `docs/` folder for build variants, release builds and signing notes: [vortexapps67/BeatWave](https://github.com/vortexapps67/BeatWave).
 
----
+### Website and web player
 
-## Installation & Setup
+The static pages (`index.html`, `web.html`, `sync.html`, legal and help pages) need no build step. To preview locally:
 
-### Android Installation
+```bash
+npm run serve
+```
 
-Download the latest pre-compiled APK from the [Releases Page](https://github.com/beatlabs790/beatwave/releases/latest).
+`config.js` is generated at build time from environment variables — it is not committed. On Vercel the build command is `npm run build` (`node build-config.js`), which reads `FIREBASE_CONFIGS` or the individual `FIREBASE_*` keys and an optional `ADMIN_PASSWORD`. Copy `.env.example` to `.env` for local builds. `build-config.js` hashes `ADMIN_PASSWORD` with SHA-256 and writes only the hash into `config.js` for the on-site settings dashboard; the plaintext never reaches the browser.
 
-<details>
-<summary><b>Building from Source</b></summary>
-<br>
+`tw.css` is compiled from `tailwind.config.js` and `tailwind.input.css` for `web.html` and `sync.html`:
 
-1. **Clone the Repository**
-   ```bash
-   git clone https://github.com/beatlabs790/beatwave.git
-   cd beatwave
-   ```
+```bash
+npx tailwindcss@3.4.17 -c tailwind.config.js -i ./tailwind.input.css -o ./tw.css --minify
+```
 
-2. **Configure Android SDK**
-   Create a `local.properties` file:
-   ```bash
-   beatwave "sdk.dir=/path/to/your/android/sdk" > local.properties
-   ```
-   *(For detailed paths on Windows/macOS/Linux, refer to [SETUP.md](SETUP.md))*
+## Security
 
-3. **Firebase Configuration (Optional)**
-   Firebase is required for analytics and crash reporting. See the instructions in [SETUP.md](SETUP.md#3-configure-firebase-optional) for adding your `google-services.json`.
+The settings dashboard in `beatwave-admin.js` unlocks in the browser by comparing the SHA-256 of the passcode with `adminPasswordHash` from `config.js`. That keeps the passcode out of the shipped code, but it does **not** protect the database: the dashboard writes to Firebase Realtime Database with the public web config, so anyone who knows the database URL can write directly unless rules reject anonymous writes. Real access control must be enforced in Firebase:
 
-4. **Build the Application**
-   beatwave Music has two build variants: **FOSS** (without Google Play Services / Cast) and **GMS** (with Cast support).
-   
-   - To build the **FOSS** Universal Debug variant:
-     ```bash
-     ./gradlew assembleUniversalFossDebug
-     ```
-   - To build the **GMS** Universal Debug variant:
-     ```bash
-     ./gradlew assembleUniversalGmsDebug
-     ```
-   *(For optimized ARM64 builds, release builds, or other options, refer to [SETUP.md](SETUP.md))*
+- Restrict writes to the configuration keys (`announcementActive`, `announcement`, `tickerLink`, `downloadText`, `downloadLink`, `releaseSubtext`, `repoUrl`, `pcUrl`, `pcRepoUrl`, `supportEmail`) to authenticated admin users (`auth != null`), or move writes to a serverless function that verifies the admin credential.
+- Keep read access limited to the keys the site actually displays. Rules along these lines (not deployed by this repository):
 
-</details>
+```json
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "announcementActive": { ".read": true, ".write": "auth != null" },
+    "announcement": { ".read": true, ".write": "auth != null" },
+    "tickerLink": { ".read": true, ".write": "auth != null" },
+    "downloadText": { ".read": true, ".write": "auth != null" },
+    "downloadLink": { ".read": true, ".write": "auth != null" },
+    "releaseSubtext": { ".read": true, ".write": "auth != null" },
+    "repoUrl": { ".read": true, ".write": "auth != null" },
+    "pcUrl": { ".read": true, ".write": "auth != null" },
+    "pcRepoUrl": { ".read": true, ".write": "auth != null" },
+    "supportEmail": { ".read": true, ".write": "auth != null" }
+  }
+}
+```
 
----
+- Rotate the Firebase web API keys and any previously exposed admin password; API keys and the old passcode were public in earlier commits or client code.
 
-## Community & Support
+## Privacy
 
-Join the community for updates, discussions, and help.
+BeatWave needs no account and runs no ads, analytics or tracking. Preferences, web-player storage and Android downloads stay on the device. See the [Privacy Policy](https://beatwave.beatlabs.dev/privacy-policy.html) and [Terms & Conditions](https://beatwave.beatlabs.dev/terms.html).
 
-<div align="center">
-  <table style="margin: 0 auto; border-collapse: collapse; border: none;">
-    <tr>
-      <td align="center" style="padding: 15px; border: none;">
-        <a href="https://discord.gg/spbuDTePSR" style="text-decoration:none;"><img src="assets/discord.png" alt="Discord Logo" width="140" style="border-radius: 12px; box-shadow: 0 8px 16px rgba(0,0,0,0.2);"/></a>
-      </td>
-  </table>
-</div>
+## Community and support
 
----
+- Discord: [discord.gg/spbuDTePSR](https://discord.gg/spbuDTePSR)
+- Issues: [github.com/vortexapps67/BeatWave/issues](https://github.com/vortexapps67/BeatWave/issues)
+- Help centre: [beatwave.beatlabs.dev/subpages/help.html](https://beatwave.beatlabs.dev/subpages/help.html)
+- Email: [beatwave@gmail.com](mailto:beatwave@gmail.com)
+- Developers: [beatwave.beatlabs.dev/developers.html](https://beatwave.beatlabs.dev/developers.html) — VortexApps, Patna, India: Akshansh Sinha and Aarav Sharma
+- Support the project: [vortexapps.vercel.app](https://vortexapps.vercel.app) · [Instagram @vortex.apps](https://instagram.com/vortex.apps)
 
-## Support the Project
+## Special thanks
 
-If BeatWave has been useful to you, consider supporting its development.
-
-<div align="center">
-  <table style="margin: 0 auto; border-collapse: collapse; border: none;">
-    <tr>
-      <td align="center" style="padding: 15px; border: none;">
-      </td>
-      <td align="center" style="padding: 15px; border: none;">
-        <a href="https://support-akshansh.vercel.app" style="text-decoration:none;"><img src="assets/upi.svg" alt="UPI Logo" width="100" style="border-radius: 12px; box-shadow: 0 8px 16px rgba(0,0,0,0.2);"/></a>
-      </td>
-    </tr>
-  </table>
-</div>
-
-<br>
----
-
-## Special Thanks
-
-BeatWave stands on the shoulders of several excellent open-source projects. Sincere thanks to:
+BeatWave stands on the shoulders of several open-source projects:
 
 | Project | Description |
-| :--- | :--- |
-| **[Metrolist](https://github.com/MetrolistGroup/Metrolist)** & **[Vivi Music](https://github.com/vivizzz007/vivi-music)** | Foundational inspiration and architecture reference |
-| **[ArchiveTune](https://github.com/koiverse/ArchiveTune)** | Material You UI inspiration |
-| **[Better Lyrics](https://better-lyrics.boidu.dev/)** | Lyrics enhancement and synchronization |
-| **[SimpMusic](https://github.com/maxrave-dev/SimpMusic)** | Lyrics implementation reference |
-| **[Music Recognizer](https://github.com/aleksey-saenko/MusicRecognizer)** | Audio recognition (BeatWave Find) |
-| **[Flow](https://github.com/a-edev/Flow)** | AI queue generation engine (Ai Hub) |
-| **[zemer-cipher](https://github.com/ZemerTeam/zemer-cipher)** | YouTube cipher deobfuscation and PoToken generation |
+| --- | --- |
+| [Metrolist](https://github.com/MetrolistGroup/Metrolist) & [Vivi Music](https://github.com/vivizzz007/vivi-music) | Foundational inspiration and architecture reference |
+| [ArchiveTune](https://github.com/koiverse/ArchiveTune) | Material You UI inspiration |
+| [Better Lyrics](https://better-lyrics.boidu.dev/) | Lyrics enhancement and synchronisation |
+| [SimpMusic](https://github.com/maxrave-dev/SimpMusic) | Lyrics implementation reference |
+| [Music Recognizer](https://github.com/aleksey-saenko/MusicRecognizer) | Audio recognition (BeatWave Find) |
+| [Flow](https://github.com/a-edev/Flow) | AI queue generation engine (AI Hub) |
+| [zemer-cipher](https://github.com/ZemerTeam/zemer-cipher) | YouTube cipher deobfuscation and PoToken generation |
 
----
+## License
 
-<div align="center">
-  <p>Licensed under <a href="LICENSE">GPL-3.0</a></p>
-</div>
+Licensed under [GPL-3.0](https://www.gnu.org/licenses/gpl-3.0.html).

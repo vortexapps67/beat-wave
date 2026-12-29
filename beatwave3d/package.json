@@ -1,0 +1,14 @@
+{
+  "name": "beatwave-3d-redesign-engine",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --minify --legal-comments=none --format=iife --target=es2020 --outfile=bundle.js",
+    "build:dev": "esbuild src/developers.js --bundle --minify --legal-comments=none --format=iife --target=es2020 --outfile=developers-bundle.js",
+    "build:sub": "esbuild src/subpage.js --bundle --minify --legal-comments=none --format=iife --target=es2020 --outfile=subpage-bundle.js",
+    "build:all": "npm run build && npm run build:dev && npm run build:sub"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0",
+    "three": "0.170.0"
+  }
+}

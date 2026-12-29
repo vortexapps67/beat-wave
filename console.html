@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>BeatWave — Console</title>
+  <link rel="icon" type="image/png" href="./assets/images/beatwave-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./beatwave3d/admin.css?v=1">
+</head>
+<body>
+  <section id="gate" class="gate" aria-label="Console sign in">
+    <form id="login-form" class="gate-box" autocomplete="on">
+      <div class="gate-head">
+        <img src="./assets/images/beatwave-logo.png" alt="BeatWave">
+        <h1>BeatWave Console</h1>
+      </div>
+      <p class="gate-sub">Sign in with your Firebase Authentication admin account.</p>
+      <div class="field" style="margin-bottom: 12px;">
+        <label for="email-input">Admin email</label>
+        <input id="email-input" type="email" placeholder="you@example.com" required autocomplete="username">
+      </div>
+      <div class="field">
+        <label for="pw-input">Password</label>
+        <input id="pw-input" type="password" placeholder="Enter password" required autocomplete="current-password">
+      </div>
+      <button id="login-btn" type="submit" class="btn btn-primary btn-block" style="margin-top: 14px;">Sign in</button>
+      <p id="gate-error" class="gate-error" role="alert"></p>
+    </form>
+  </section>
+
+  <div id="app" class="app" hidden>
+    <header class="topbar">
+      <div class="topbar-left">
+        <img src="./assets/images/beatwave-logo.png" alt="">
+        <span class="topbar-title">BeatWave Console</span>
+        <span id="db-status" class="status-pill warn">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="db-status-text">Checking database…</span>
+        </span>
+      </div>
+      <div class="topbar-actions">
+        <a class="btn" href="./index.html">View site</a>
+        <button id="export-btn" type="button" class="btn">Export JSON</button>
+        <button id="save-btn" type="button" class="btn btn-primary">Save &amp; sync</button>
+        <button id="logout-btn" type="button" class="btn">Sign out</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <div id="db-callout" class="db-callout" hidden>
+        <strong>Local preview mode:</strong> Add your Firebase project keys (<code>FIREBASE_API_KEY</code>, <code>FIREBASE_PROJECT_ID</code>) in <code>.env</code> and run <code>node build-config.js</code> to enable Firebase Auth &amp; Cloud Firestore.
+      </div>
+
+      <section class="panel" aria-labelledby="h-identity">
+        <div class="panel-head">
+          <h2 id="h-identity">Identity &amp; contact</h2>
+          <p class="panel-note">Synced across footer, developers page, and mailto links.</p>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="f-email">Contact email</label>
+            <input id="f-email" type="email" placeholder="beatwave@gmail.com">
+          </div>
+          <div class="field">
+            <label for="f-studio-url">Studio website</label>
+            <input id="f-studio-url" type="url" placeholder="https://vortexapps.vercel.app">
+          </div>
+          <div class="field">
+            <label for="f-discord-url">Discord invite</label>
+            <input id="f-discord-url" type="url" placeholder="https://discord.gg/spbuDTePSR">
+          </div>
+          <div class="field">
+            <label for="f-support-url">Support / donate URL</label>
+            <input id="f-support-url" type="url" placeholder="https://support-akshansh.vercel.app">
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="h-ticker">
+        <div class="panel-head">
+          <h2 id="h-ticker">Announcement ticker</h2>
+          <p class="panel-note">Shown at the top of public pages when enabled.</p>
+        </div>
+        <div class="toggle-row">
+          <span>Show announcement ticker</span>
+          <input id="f-ticker-on" type="checkbox">
+        </div>
+        <div class="grid-2">
+          <div class="field span-2">
+            <label for="f-ticker-text">Ticker message</label>
+            <textarea id="f-ticker-text" placeholder="BeatWave v6.1.1 (Android) &amp; v2.0 (PC) are live on GitHub Releases"></textarea>
+          </div>
+          <div class="field span-2">
+            <label for="f-ticker-link">Ticker destination URL</label>
+            <input id="f-ticker-link" type="url" placeholder="https://github.com/vortexapps67/BeatWave/releases/latest">
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="h-links">
+        <div class="panel-head">
+          <h2 id="h-links">GitHub &amp; downloads</h2>
+          <p class="panel-note">Updates every download button and repo link dynamically.</p>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="f-repo-url">Android GitHub repo</label>
+            <input id="f-repo-url" type="url" placeholder="https://github.com/vortexapps67/BeatWave/">
+          </div>
+          <div class="field">
+            <label for="f-release-url">Android releases URL</label>
+            <input id="f-release-url" type="url" placeholder="https://github.com/vortexapps67/BeatWave/releases/latest">
+          </div>
+          <div class="field">
+            <label for="f-release-text">Release button label</label>
+            <input id="f-release-text" type="text" placeholder="GitHub Releases">
+          </div>
+          <div class="field">
+            <label for="f-release-sub">Release button subtext</label>
+            <input id="f-release-sub" type="text" placeholder="Download on">
+          </div>
+          <div class="field">
+            <label for="f-pc-url">PC download URL</label>
+            <input id="f-pc-url" type="url" placeholder="https://beatwavepc.vercel.app">
+          </div>
+          <div class="field">
+            <label for="f-pc-repo">PC GitHub repo</label>
+            <input id="f-pc-repo" type="url" placeholder="https://github.com/vortexapps67/beatwavepc">
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="h-team">
+        <div class="panel-head">
+          <h2 id="h-team">Developers &amp; team roster</h2>
+          <button id="add-member-btn" type="button" class="btn">Add member</button>
+        </div>
+        <div id="team-rows" class="team-rows"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./config.js?v=5"></script>
+  <script src="./beatwave3d/admin.js?v=5"></script>
+</body>
+</html>

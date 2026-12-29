@@ -1,0 +1,93 @@
+/* ============================================================
+   BeatWave — particle wordmark under the footer
+   A full-bleed canvas band that renders BEATWAVE as particles.
+   Sits after the sticky footer (order 1003) and slides over it
+   as the final page moment.
+   ============================================================ */
+
+#bw-wordmark {
+    position: relative;
+    z-index: 2;
+    order: 1003;
+    flex: 0 0 auto;
+    align-self: stretch;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #050507;
+    color: #f5f5f7;
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+    contain: layout paint;
+}
+
+#bw-wordmark .bw-wm-stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: clamp(124px, 23.5vw, 336px);
+    cursor: default;
+    touch-action: pan-y;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* Soft bloom behind the letters so the dots feel lit. */
+#bw-wordmark .bw-wm-stage::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(58% 72% at 50% 54%, rgba(255, 255, 255, 0.055), transparent 72%);
+    pointer-events: none;
+}
+
+#bw-wordmark .bw-wm-canvas {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+#bw-wordmark .bw-wm-fallback {
+    display: none;
+    position: relative;
+    font-family: 'Bricolage Grotesque', 'Inter', system-ui, -apple-system, sans-serif;
+    font-weight: 700;
+    font-size: clamp(2.6rem, 15.5vw, 14rem);
+    line-height: 1;
+    letter-spacing: -0.045em;
+    color: #f5f5f7;
+    white-space: nowrap;
+}
+
+#bw-wordmark.is-fallback .bw-wm-canvas {
+    display: none;
+}
+
+#bw-wordmark.is-fallback .bw-wm-fallback {
+    display: block;
+}
+
+@media (max-width: 809.98px) {
+    /* Keep more of the footer visible on small screens. */
+    #bw-wordmark .bw-wm-stage {
+        height: clamp(96px, 22vw, 150px);
+    }
+}
+
+@media (forced-colors: active) {
+    #bw-wordmark .bw-wm-stage::before {
+        display: none;
+    }
+    #bw-wordmark .bw-wm-fallback {
+        color: CanvasText;
+    }
+}
+
+@media print {
+    #bw-wordmark {
+        display: none;
+    }
+}

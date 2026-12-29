@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BeatWave — Audio Sphere</title>
+  <meta name="description" content="Use BeatWave to search songs, artist and albums, browse Charts, Moods and Genres, manage the play queue, and switch between cover, lyrics and queue views.">
+  <meta name="theme-color" content="#050507">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" type="image/png" href="./assets/images/beatwave-logo.png">
+  <link rel="apple-touch-icon" href="./assets/images/beatwave-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./site-a11y.css?v=1">
+  <link rel="stylesheet" href="./beatwave3d/page-transitions.css?v=1">
+  <link rel="stylesheet" href="./beatwave3d/site-shell.css?v=4">
+  <link rel="stylesheet" href="./beatwave3d/subpage.css?v=2">
+  <script src="./site-prefs.js?v=1" defer></script>
+  <script src="./beatwave3d/page-transitions.js?v=4" defer></script>
+  <script src="./beatwave3d/site-shell.js?v=4" defer></script>
+  <script src="./beatwave3d/firestore-sync.js?v=1" defer></script>
+  <link rel="canonical" href="https://beatwave.de5.net/help_sphere.html">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="VortexApps">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BeatWave">
+  <meta property="og:url" content="https://beatwave.de5.net/help_sphere.html">
+  <meta property="og:image" content="https://beatwave.de5.net/assets/images/beatwave-og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://beatwave.de5.net/assets/images/beatwave-og.jpg">
+</head>
+<body class="bw-sub">
+  <a class="bw-skip" href="#main">Skip to content</a>
+  <div id="bw-sub-progress" aria-hidden="true"></div>
+  <canvas id="bw-sub-canvas" aria-hidden="true"></canvas>
+  <div id="bw-sub-scrim" aria-hidden="true"></div>
+
+  <!-- Exact index.html Floating Pill Navbar -->
+  <div class="bw-pill-nav-wrap">
+    <nav class="bw-pill-nav" aria-label="Primary">
+      <a class="bw-pill-brand" href="./index.html">
+        <img src="./assets/images/beatwave-logo.png" alt="BeatWave" width="28" height="28">
+        <span>BeatWave</span>
+      </a>
+      <div class="bw-pill-links">
+        <a href="./features.html">Features</a>
+        <a href="./developers.html">Developers</a>
+        <a href="./updates.html">GitHub</a>
+      </div>
+      <a class="bw-pill-cta" href="https://github.com/vortexapps67/BeatWave/" target="_blank" rel="noopener">Open source ↗</a>
+    </nav>
+  </div>
+
+  <main id="main" class="bw-sub-main" tabindex="-1">
+    <section class="bw-sub-hero">
+      <h1>Search, stream and queue music</h1>
+      <p class="bw-sub-lede">How to find music in BeatWave, keep the queue under control, and use the new queue and lyrics screens in Android v6.1.1.</p>
+      <p class="bw-sub-meta">Last reviewed 25 December 2026 · Applies to BeatWave Android v6.1.1 and BeatWave PC v2.0.0.</p>
+      
+    </section>
+
+    <div class="bw-sub-content">
+      <h2 data-bw-reveal id="search">Finding music</h2>
+    <ul>
+      <li><strong>Search</strong> — type a song, artist, album or podcast name. Results are grouped so you can play a single track, a whole album or an artist’s catalogue.</li>
+      <li><strong>Browse</strong> — Charts, Podcasts, Moods and Genres give you something to play without typing.</li>
+      <li><strong>Recommendations</strong> — the home feed suggests music from your listening history, and AI Hub can propose tracks that fit what you are playing.</li>
+      <li><strong>BeatWave Find</strong> — recognises a song playing around you and helps you add it to your library.</li>
+    </ul>
+
+    <h2 data-bw-reveal id="queue">Playing and queuing</h2>
+    <ul>
+      <li>Tap any track to start playback immediately, or add it to the queue from its menu.</li>
+      <li><strong>Android v6.1.1</strong> adds a dedicated queue screen. Open the player and use the segmented <strong>Cover / Lyrics / Queue</strong> pill at the top to switch views in one tap.</li>
+      <li>A small album thumbnail stays visible while you browse lyrics or the queue — tap it to return to the cover view.</li>
+      <li>Tap the mini player at the bottom of the app to reopen the full player.</li>
+      <li>Turn on <strong>Background playback</strong> and notifications to keep music playing with the screen off.</li>
+    </ul>
+
+    <h2 data-bw-reveal id="web">In the web player</h2>
+    <p>The <a href="./web.html">web player</a> has its own search catalog, results list and play queue. Playback preferences such as autoplay and crossfade live in the player’s playback panel, and the queue is visible while the player is open. No install or account is needed.</p>
+
+    <h2 data-bw-reveal id="tips">Handy details</h2>
+    <div class="bw-grid" data-bw-reveal>
+      <article class="bw-card"><h3>No account</h3><p>BeatWave does not ask you to sign in. Your queue and history stay on your device or in browser storage.</p></article>
+      <article class="bw-card"><h3>Video or audio only</h3><p>If you only want music, hide video songs and Shorts from the feed in settings. Playback can also switch between audio-only and video.</p></article>
+      <article class="bw-card"><h3>Mix it up</h3><p>Use crossfade and gapless playback in playback settings so tracks blend or join without silence.</p></article>
+    </div>
+
+    <h2 data-bw-reveal id="next">Next</h2>
+    <div class="bw-actions"><a class="bw-btn bw-btn--primary" href="help_recaps.html">Lyrics, gapless and crossfade</a><a class="bw-btn" href="help_shared.html">Listen Together and cast rooms</a><a class="bw-btn" href="help.html">All help guides</a></div>
+    </div>
+  </main>
+
+  <!-- Exact index.html Floating Rounded-Pill Footer -->
+  <div class="bw-pill-footer-wrap">
+    <footer class="bw-pill-footer">
+      <a class="bw-pill-brand" href="./index.html">
+        <img src="./assets/images/beatwave-logo.png" alt="BeatWave" width="26" height="26">
+        <span>BeatWave</span>
+      </a>
+      <nav class="bw-pf-links" aria-label="Footer">
+        <a href="./features.html">Features</a>
+        <a href="./developers.html">Developers</a>
+        <a href="./download.html">Download</a>
+        <a href="./help.html">Help</a>
+        <a href="https://github.com/vortexapps67/BeatWave/" target="_blank" rel="noopener">GitHub</a>
+        <a href="./privacy-policy.html">Privacy</a>
+      </nav>
+      <span class="bw-pf-copy">&copy; 2026 BeatWave by Vortex Apps. GPL-3.0 open source.</span>
+    </footer>
+  </div>
+
+  <script src="./beatwave-admin.js" defer></script>
+  <script src="./beatwave3d/subpage-bundle.js?v=1" defer></script>
+</body>
+</html>

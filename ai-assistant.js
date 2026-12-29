@@ -509,7 +509,7 @@
         <div id="beatwave-cookie-consent" class="cookie-hidden">
             <div class="cookie-content">
                 <i class="fa-solid fa-cookie-bite cookie-icon"></i>
-                <p>BeatWave uses local database configurations and cookies to synchronize cast rooms, Decoders, and preferences. Read our <a href="toc.html">Terms & Privacy</a>.</p>
+                <p>BeatWave uses local database configurations and cookies to synchronize cast rooms, Decoders, and preferences. Read our <a href="terms.html">Terms</a> &amp; <a href="privacy-policy.html">Privacy</a>.</p>
             </div>
             <div class="cookie-actions">
                 <button id="cookie-decline-btn">Decline</button>

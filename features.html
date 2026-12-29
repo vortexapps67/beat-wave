@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BeatWave — Features</title>
+  <meta name="description" content="What BeatWave does: ad-free streaming, word-synced lyrics, offline downloads, lossless FLAC, gapless playback and Listen Together — plus what it does not do.">
+  <meta name="theme-color" content="#050507">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" type="image/png" href="./assets/images/beatwave-logo.png">
+  <link rel="apple-touch-icon" href="./assets/images/beatwave-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./site-a11y.css?v=1">
+  <link rel="stylesheet" href="./beatwave3d/page-transitions.css?v=1">
+  <link rel="stylesheet" href="./beatwave3d/site-shell.css?v=4">
+  <link rel="stylesheet" href="./beatwave3d/subpage.css?v=2">
+  <script src="./site-prefs.js?v=1" defer></script>
+  <script src="./beatwave3d/page-transitions.js?v=4" defer></script>
+  <script src="./beatwave3d/site-shell.js?v=4" defer></script>
+  <script src="./beatwave3d/firestore-sync.js?v=1" defer></script>
+  <link rel="canonical" href="https://beatwave.de5.net/features.html">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="VortexApps">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BeatWave">
+  <meta property="og:url" content="https://beatwave.de5.net/features.html">
+  <meta property="og:image" content="https://beatwave.de5.net/assets/images/beatwave-og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://beatwave.de5.net/assets/images/beatwave-og.jpg">
+</head>
+<body class="bw-sub">
+  <a class="bw-skip" href="#main">Skip to content</a>
+  <div id="bw-sub-progress" aria-hidden="true"></div>
+  <canvas id="bw-sub-canvas" aria-hidden="true"></canvas>
+  <div id="bw-sub-scrim" aria-hidden="true"></div>
+
+  <!-- Exact index.html Floating Pill Navbar -->
+  <div class="bw-pill-nav-wrap">
+    <nav class="bw-pill-nav" aria-label="Primary">
+      <a class="bw-pill-brand" href="./index.html">
+        <img src="./assets/images/beatwave-logo.png" alt="BeatWave" width="28" height="28">
+        <span>BeatWave</span>
+      </a>
+      <div class="bw-pill-links">
+        <a href="./features.html" class="active" aria-current="page">Features</a>
+        <a href="./developers.html">Developers</a>
+        <a href="./updates.html">GitHub</a>
+      </div>
+      <a class="bw-pill-cta" href="https://github.com/vortexapps67/BeatWave/" target="_blank" rel="noopener">Open source ↗</a>
+    </nav>
+  </div>
+
+  <main id="main" class="bw-sub-main" tabindex="-1">
+    <section class="bw-sub-hero">
+      <h1>Everything BeatWave does, and what it doesn’t</h1>
+      <p class="bw-sub-lede">BeatWave is an open-source music player for Android, Windows PC and the browser. Here is the feature set as it ships today, with the gaps stated up front.</p>
+      <p class="bw-sub-meta">Last reviewed 25 December 2026 · Applies to BeatWave Android v6.1.1 and BeatWave PC v2.0.0.</p>
+      
+        <div class="bw-sub-actions">
+          <a class="bw-btn bw-btn--primary" href="./download.html">Download BeatWave</a>
+          <a class="bw-btn" href="./web.html">Open Web Player</a>
+        </div>
+    </section>
+
+    <div class="bw-sub-content">
+      <h2 data-bw-reveal id="core">Core listening</h2>
+    <div class="bw-grid" data-bw-reveal>
+      <article class="bw-card"><h3>Ad-free playback</h3><p>No audio ads, no banner ads and no interruptions between tracks, on every platform.</p></article>
+      <article class="bw-card"><h3>Streaming</h3><p>Search and stream from the YouTube Music catalogue. The Android app, web player and PC app all play without a BeatWave account.</p></article>
+      <article class="bw-card"><h3>Word-synced lyrics</h3><p>Per-word lyric timing with several lyric animations, a Lyrics+ provider and built-in translation for lyrics in other languages.</p></article>
+      <article class="bw-card"><h3>Gapless &amp; crossfade</h3><p>Tracks can run into each other without a gap, or blend with a configurable crossfade. Both are adjustable in playback settings.</p></article>
+      <article class="bw-card"><h3>Offline downloads</h3><p>The Android app has a download manager for tracks, albums and playlists. Downloaded music plays without a connection in Offline Mode.</p></article>
+      <article class="bw-card"><h3>Local media</h3><p>Play music stored on your device, including 16-bit and 24-bit FLAC, MP3 and WAV files, alongside streamed music.</p></article>
+    </div>
+
+    <h2 data-bw-reveal id="discovery">Discovery and library</h2>
+    <ul>
+      <li><strong>Search and browse</strong> — songs, artists, albums and playlists, plus Charts, Podcasts, Moods and Genres.</li>
+      <li><strong>Podcasts</strong> — listen to podcasts next to your music library.</li>
+      <li><strong>Smart recommendations</strong> — suggestions based on your listening history.</li>
+      <li><strong>BeatWave Find</strong> — identifies a song playing around you using audio recognition.</li>
+      <li><strong>AI Hub</strong> — an on-device engine that reads your listening momentum and suggests tracks for the queue.</li>
+      <li><strong>Import from Spotify</strong> — bring playlists and tracks over without re-searching each song.</li>
+      <li><strong>Listen Together</strong> — sync playback with other people in real time (Android app and the web player’s cast rooms).</li>
+    </ul>
+
+    <h2 data-bw-reveal id="player">Player and customisation</h2>
+    <div class="bw-grid" data-bw-reveal>
+      <article class="bw-card"><p class="bw-card-tag">v6.1.1</p><h3>Cover / Lyrics / Queue switcher</h3><p>Added in Android v6.1.1: a segmented pill in the player switches between artwork, the word-synced lyrics screen and a dedicated queue screen in one tap.</p></article>
+      <article class="bw-card"><h3>Original audio and video</h3><p>Switch between audio-only and video playback, and hide video songs or Shorts from your feed if you only want music.</p></article>
+      <article class="bw-card"><h3>Background playback</h3><p>Keep listening with the screen off or while using other apps, with media controls in notifications and Dynamic Island support on supported devices.</p></article>
+      <article class="bw-card"><p class="bw-card-tag">Beta</p><h3>Data Saver (Beta)</h3><p>Reduces data use while streaming on cellular connections.</p></article>
+      <article class="bw-card"><h3>Sound and motion</h3><p>Ambient edge glow, canvas animations, pause on mute and resume when Bluetooth headphones reconnect.</p></article>
+      <article class="bw-card"><h3>Layout controls</h3><p>UI density scale, hide player thumbnail, crop album art, high refresh-rate support and an indexed settings search.</p></article>
+    </div>
+
+    <h2 data-bw-reveal id="compare">Capability check</h2>
+    <div class="bw-table-wrap" data-bw-reveal><table><thead><tr><th scope="col">Capability</th><th scope="col">Status in BeatWave today</th></tr></thead><tbody><tr><td>Ad-free streaming</td><td><span class="bw-pill bw-pill--yes">Yes — all platforms</span></td></tr><tr><td>Account required</td><td><span class="bw-pill bw-pill--yes">No account</span></td></tr><tr><td>Word-synced lyrics</td><td><span class="bw-pill bw-pill--yes">Yes</span></td></tr><tr><td>Gapless playback and crossfade</td><td><span class="bw-pill bw-pill--yes">Yes</span></td></tr><tr><td>Offline downloads</td><td><span class="bw-pill bw-pill--part">Android app only</span></td></tr><tr><td>Local FLAC / MP3 / WAV playback</td><td><span class="bw-pill bw-pill--part">Android app</span></td></tr><tr><td>Listen Together / cast rooms</td><td><span class="bw-pill bw-pill--yes">Android + web player</span></td></tr><tr><td>Web player in the browser</td><td><span class="bw-pill bw-pill--yes">web.html</span></td></tr><tr><td>Windows PC app</td><td><span class="bw-pill bw-pill--yes">v2.0.0</span></td></tr><tr><td>iOS app</td><td><span class="bw-pill bw-pill--no">Not available</span></td></tr><tr><td>macOS or Linux desktop app</td><td><span class="bw-pill bw-pill--no">Not available</span></td></tr><tr><td>Price</td><td><span class="bw-pill bw-pill--yes">Free · GPL-3.0</span></td></tr><tr><td>Ads or paid tier</td><td><span class="bw-pill bw-pill--yes">None</span></td></tr></tbody></table></div>
+    <div class="bw-note" data-bw-reveal><strong>What BeatWave does not do</strong><p>There is no iPhone or iPad app, and there is no macOS or Linux desktop build. On those systems, use the <a href="./web.html">web player</a> in a browser. Downloaded music is an Android feature; the web and PC players need a connection.</p></div>
+
+    <h2 data-bw-reveal id="try">Try it</h2>
+    <div class="bw-actions"><a class="bw-btn bw-btn--primary" href="download.html">Download BeatWave</a><a class="bw-btn" href="./web.html">Open the web player</a><a class="bw-btn" href="updates.html">Release notes</a></div>
+    </div>
+  </main>
+
+  <!-- Exact index.html Floating Rounded-Pill Footer -->
+  <div class="bw-pill-footer-wrap">
+    <footer class="bw-pill-footer">
+      <a class="bw-pill-brand" href="./index.html">
+        <img src="./assets/images/beatwave-logo.png" alt="BeatWave" width="26" height="26">
+        <span>BeatWave</span>
+      </a>
+      <nav class="bw-pf-links" aria-label="Footer">
+        <a href="./features.html">Features</a>
+        <a href="./developers.html">Developers</a>
+        <a href="./download.html">Download</a>
+        <a href="./help.html">Help</a>
+        <a href="https://github.com/vortexapps67/BeatWave/" target="_blank" rel="noopener">GitHub</a>
+        <a href="./privacy-policy.html">Privacy</a>
+      </nav>
+      <span class="bw-pf-copy">&copy; 2026 BeatWave by Vortex Apps. GPL-3.0 open source.</span>
+    </footer>
+  </div>
+
+  <script src="./beatwave-admin.js" defer></script>
+  <script src="./beatwave3d/subpage-bundle.js?v=1" defer></script>
+</body>
+</html>

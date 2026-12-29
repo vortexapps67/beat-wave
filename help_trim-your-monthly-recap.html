@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BeatWave — Trim Your Monthly Recap</title>
+  <meta name="description" content="Troubleshoot BeatWave: playback stops in the background, lyrics or rooms will not load, downloads fail, checksum mismatches, and APK updates will not install.">
+  <meta name="theme-color" content="#050507">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" type="image/png" href="./assets/images/beatwave-logo.png">
+  <link rel="apple-touch-icon" href="./assets/images/beatwave-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./site-a11y.css?v=1">
+  <link rel="stylesheet" href="./beatwave3d/page-transitions.css?v=1">
+  <link rel="stylesheet" href="./beatwave3d/site-shell.css?v=4">
+  <link rel="stylesheet" href="./beatwave3d/subpage.css?v=2">
+  <script src="./site-prefs.js?v=1" defer></script>
+  <script src="./beatwave3d/page-transitions.js?v=4" defer></script>
+  <script src="./beatwave3d/site-shell.js?v=4" defer></script>
+  <script src="./beatwave3d/firestore-sync.js?v=1" defer></script>
+  <link rel="canonical" href="https://beatwave.de5.net/help_trim-your-monthly-recap.html">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="VortexApps">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BeatWave">
+  <meta property="og:url" content="https://beatwave.de5.net/help_trim-your-monthly-recap.html">
+  <meta property="og:image" content="https://beatwave.de5.net/assets/images/beatwave-og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://beatwave.de5.net/assets/images/beatwave-og.jpg">
+</head>
+<body class="bw-sub">
+  <a class="bw-skip" href="#main">Skip to content</a>
+  <div id="bw-sub-progress" aria-hidden="true"></div>
+  <canvas id="bw-sub-canvas" aria-hidden="true"></canvas>
+  <div id="bw-sub-scrim" aria-hidden="true"></div>
+
+  <!-- Exact index.html Floating Pill Navbar -->
+  <div class="bw-pill-nav-wrap">
+    <nav class="bw-pill-nav" aria-label="Primary">
+      <a class="bw-pill-brand" href="./index.html">
+        <img src="./assets/images/beatwave-logo.png" alt="BeatWave" width="28" height="28">
+        <span>BeatWave</span>
+      </a>
+      <div class="bw-pill-links">
+        <a href="./features.html">Features</a>
+        <a href="./developers.html">Developers</a>
+        <a href="./updates.html">GitHub</a>
+      </div>
+      <a class="bw-pill-cta" href="https://github.com/vortexapps67/BeatWave/" target="_blank" rel="noopener">Open source ↗</a>
+    </nav>
+  </div>
+
+  <main id="main" class="bw-sub-main" tabindex="-1">
+    <section class="bw-sub-hero">
+      <h1>Fix common playback and update problems</h1>
+      <p class="bw-sub-lede">Most issues come down to a connection, a permission or a failed download. Work through these checks before getting in touch.</p>
+      <p class="bw-sub-meta">Last reviewed 25 December 2026 · Applies to BeatWave Android v6.1.1 and BeatWave PC v2.0.0.</p>
+      
+    </section>
+
+    <div class="bw-sub-content">
+      <h2 data-bw-reveal id="playback">Music stops when the screen turns off</h2>
+    <ul>
+      <li>Allow notifications for BeatWave so the media session stays alive.</li>
+      <li>Turn off battery optimisation for BeatWave in Android settings (Settings → Apps → BeatWave → Battery → Unrestricted). Aggressive battery savers on some phones stop background audio.</li>
+      <li>Check that background playback is enabled inside BeatWave.</li>
+    </ul>
+
+    <h2 data-bw-reveal id="lyrics">Lyrics do not appear or are out of time</h2>
+    <ul>
+      <li>Lyrics are fetched from online providers, so check your connection first.</li>
+      <li>Skip to the next track and back to force a fresh lyric lookup.</li>
+      <li>If only one song is out of time, the provider’s timing data is likely wrong — the rest of the catalogue is unaffected.</li>
+      <li>Update to the newest release from <a href="https://github.com/vortexapps67/BeatWave/releases/latest" target="_blank" rel="noopener">GitHub Releases</a>; Lyrics+ and word-by-word timing improve between versions.</li>
+    </ul>
+
+    <h2 data-bw-reveal id="rooms">A Sync or cast room will not connect</h2>
+    <ul>
+      <li>Re-enter the room code exactly, reload the page, and join again.</li>
+      <li>Make sure the host still has their player page or session open — rooms end when the host leaves.</li>
+      <li>Switch networks if you are on guest Wi-Fi, a VPN or a network that blocks Firebase or WebSockets.</li>
+      <li>On Android, confirm both people are running BeatWave v6.1.1.</li>
+    </ul>
+
+    <h2 data-bw-reveal id="downloads">A download or import does not finish</h2>
+    <ul>
+      <li>Check free storage on your Android device; offline downloads can be large, especially lossless audio.</li>
+      <li>Stay on a stable connection while a download runs and retry from the download manager.</li>
+      <li>If an APK download fails, delete the partial file and download <code>beatwave-v6.1.1-gms.apk</code> (63.30 MB) again from the <a href="download.html">download page</a>.</li>
+    </ul>
+
+    <h2 data-bw-reveal id="updates">An update will not install</h2>
+    <ul>
+      <li><strong>Checksum mismatch:</strong> delete the APK and download it again. Compare the digest with the one on the <a href="download.html#verify">download page</a>.</li>
+      <li><strong>“App not installed” or signature conflict:</strong> the installed copy was signed with a different key. Uninstalling BeatWave first fixes the install, but erases on-device preferences and downloads.</li>
+      <li><strong>Parse error:</strong> the file is incomplete or you are on a device older than Android 8.0 (API 26).</li>
+      <li><strong>PC app will not start:</strong> verify the zip SHA-256, extract it fully to a writable folder, and allow it through Windows SmartScreen only after the checksum matches.</li>
+    </ul>
+
+    <h2 data-bw-reveal id="web">Web player problems</h2>
+    <ul>
+      <li>Press play once — browsers block audio that starts without a tap.</li>
+      <li>Use a current Chrome, Edge, Firefox or Safari build with JavaScript and HTML5 media enabled.</li>
+      <li>Disable strict script blockers for the page; the player needs to reach YouTube and Firebase to search, play and cast rooms.</li>
+    </ul>
+
+    <h2 data-bw-reveal id="contact">Still broken?</h2>
+    <p>Email <a href="mailto:beatwave@gmail.com">beatwave@gmail.com</a> or open an issue on <a href="https://github.com/vortexapps67/BeatWave/issues" target="_blank" rel="noopener">GitHub</a> with your app version, device, Android version and the steps that trigger the problem. You can also ask in the <a href="https://discord.gg/spbuDTePSR" target="_blank" rel="noopener">Discord community</a>.</p>
+    <div class="bw-actions"><a class="bw-btn bw-btn--primary" href="help.html">All help guides</a><a class="bw-btn" href="download.html">Download the latest build</a><a class="bw-btn" href="https://github.com/vortexapps67/BeatWave/releases/latest" target="_blank" rel="noopener">GitHub Releases</a></div>
+    </div>
+  </main>
+
+  <!-- Exact index.html Floating Rounded-Pill Footer -->
+  <div class="bw-pill-footer-wrap">
+    <footer class="bw-pill-footer">
+      <a class="bw-pill-brand" href="./index.html">
+        <img src="./assets/images/beatwave-logo.png" alt="BeatWave" width="26" height="26">
+        <span>BeatWave</span>
+      </a>
+      <nav class="bw-pf-links" aria-label="Footer">
+        <a href="./features.html">Features</a>
+        <a href="./developers.html">Developers</a>
+        <a href="./download.html">Download</a>
+        <a href="./help.html">Help</a>
+        <a href="https://github.com/vortexapps67/BeatWave/" target="_blank" rel="noopener">GitHub</a>
+        <a href="./privacy-policy.html">Privacy</a>
+      </nav>
+      <span class="bw-pf-copy">&copy; 2026 BeatWave by Vortex Apps. GPL-3.0 open source.</span>
+    </footer>
+  </div>
+
+  <script src="./beatwave-admin.js" defer></script>
+  <script src="./beatwave3d/subpage-bundle.js?v=1" defer></script>
+</body>
+</html>

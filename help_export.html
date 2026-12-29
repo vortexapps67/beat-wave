@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BeatWave — Export Guide</title>
+  <meta name="description" content="Import playlists from Spotify into BeatWave, add podcasts and local FLAC or MP3 files, and customise the interface, storage and settings search.">
+  <meta name="theme-color" content="#050507">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" type="image/png" href="./assets/images/beatwave-logo.png">
+  <link rel="apple-touch-icon" href="./assets/images/beatwave-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./site-a11y.css?v=1">
+  <link rel="stylesheet" href="./beatwave3d/page-transitions.css?v=1">
+  <link rel="stylesheet" href="./beatwave3d/site-shell.css?v=4">
+  <link rel="stylesheet" href="./beatwave3d/subpage.css?v=2">
+  <script src="./site-prefs.js?v=1" defer></script>
+  <script src="./beatwave3d/page-transitions.js?v=4" defer></script>
+  <script src="./beatwave3d/site-shell.js?v=4" defer></script>
+  <script src="./beatwave3d/firestore-sync.js?v=1" defer></script>
+  <link rel="canonical" href="https://beatwave.de5.net/help_export.html">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="VortexApps">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BeatWave">
+  <meta property="og:url" content="https://beatwave.de5.net/help_export.html">
+  <meta property="og:image" content="https://beatwave.de5.net/assets/images/beatwave-og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://beatwave.de5.net/assets/images/beatwave-og.jpg">
+</head>
+<body class="bw-sub">
+  <a class="bw-skip" href="#main">Skip to content</a>
+  <div id="bw-sub-progress" aria-hidden="true"></div>
+  <canvas id="bw-sub-canvas" aria-hidden="true"></canvas>
+  <div id="bw-sub-scrim" aria-hidden="true"></div>
+
+  <!-- Exact index.html Floating Pill Navbar -->
+  <div class="bw-pill-nav-wrap">
+    <nav class="bw-pill-nav" aria-label="Primary">
+      <a class="bw-pill-brand" href="./index.html">
+        <img src="./assets/images/beatwave-logo.png" alt="BeatWave" width="28" height="28">
+        <span>BeatWave</span>
+      </a>
+      <div class="bw-pill-links">
+        <a href="./features.html">Features</a>
+        <a href="./developers.html">Developers</a>
+        <a href="./updates.html">GitHub</a>
+      </div>
+      <a class="bw-pill-cta" href="https://github.com/vortexapps67/BeatWave/" target="_blank" rel="noopener">Open source ↗</a>
+    </nav>
+  </div>
+
+  <main id="main" class="bw-sub-main" tabindex="-1">
+    <section class="bw-sub-hero">
+      <h1>Import from Spotify and set up your library</h1>
+      <p class="bw-sub-lede">Bring your playlists across, add podcasts and local music, and trim BeatWave’s interface to your taste.</p>
+      <p class="bw-sub-meta">Last reviewed 25 December 2026 · Applies to BeatWave Android v6.1.1 and BeatWave PC v2.0.0.</p>
+      
+    </section>
+
+    <div class="bw-sub-content">
+      <h2 data-bw-reveal id="import">Import from Spotify</h2>
+    <p>BeatWave for Android includes an <strong>Import from Spotify</strong> option so you can bring your playlists and tracks over instead of rebuilding them by hand.</p>
+    <ol class="bw-steps"><li>Open BeatWave and find the import option in the library or settings area.</li><li>Choose the Spotify playlist or tracks you want to bring across and confirm the import.</li><li>BeatWave matches each entry to its catalogue and builds the playlist in your library. Tracks that are not available in the catalogue are skipped.</li><li>Check the imported playlist and remove or reorder anything that did not match. BeatWave still needs no account of its own.</li></ol>
+    <div class="bw-note" data-bw-reveal><strong>A note on matching</strong><p>Imports depend on the YouTube Music catalogue that BeatWave streams from. Region-locked or unavailable songs may not be matched, so an imported playlist can be slightly shorter than the original.</p></div>
+
+    <h2 data-bw-reveal id="library">Add podcasts and local media</h2>
+    <ul>
+      <li><strong>Podcasts</strong> — podcasts sit beside your music. Browse podcast categories from the discovery area and subscribe or play episodes directly.</li>
+      <li><strong>Local files</strong> — grant access to your audio library to play FLAC (16/24-bit), MP3 and WAV files stored on your device.</li>
+      <li><strong>Lossless Music Hub</strong> — stream and listen to lossless FLAC releases alongside your regular catalogue.</li>
+    </ul>
+
+    <h2 data-bw-reveal id="customise">Tune the interface</h2>
+    <div class="bw-grid" data-bw-reveal>
+      <article class="bw-card"><h3>Settings search</h3><p>An indexed search inside settings finds any option instantly — type “crossfade” or “data saver” instead of hunting through menus.</p></article>
+      <article class="bw-card"><h3>UI density and artwork</h3><p>Change the UI density scale, hide the player thumbnail, crop album art, or hide video songs and Shorts from your feed.</p></article>
+      <article class="bw-card"><h3>Audio and video mode</h3><p>Switch between audio-only and video playback. Gapless playback and crossfade have their own controls in playback settings.</p></article>
+      <article class="bw-card"><h3>Widgets and notifications</h3><p>Media controls appear in the notification shade and on supported Android lock screens and Dynamic Island-equivalent areas.</p></article>
+    </div>
+
+    <h2 data-bw-reveal id="next">Related</h2>
+    <div class="bw-actions"><a class="bw-btn bw-btn--primary" href="help_sphere.html">Search, stream and queue</a><a class="bw-btn" href="help_widget.html">Offline downloads and local files</a><a class="bw-btn" href="help.html">All help guides</a></div>
+    </div>
+  </main>
+
+  <!-- Exact index.html Floating Rounded-Pill Footer -->
+  <div class="bw-pill-footer-wrap">
+    <footer class="bw-pill-footer">
+      <a class="bw-pill-brand" href="./index.html">
+        <img src="./assets/images/beatwave-logo.png" alt="BeatWave" width="26" height="26">
+        <span>BeatWave</span>
+      </a>
+      <nav class="bw-pf-links" aria-label="Footer">
+        <a href="./features.html">Features</a>
+        <a href="./developers.html">Developers</a>
+        <a href="./download.html">Download</a>
+        <a href="./help.html">Help</a>
+        <a href="https://github.com/vortexapps67/BeatWave/" target="_blank" rel="noopener">GitHub</a>
+        <a href="./privacy-policy.html">Privacy</a>
+      </nav>
+      <span class="bw-pf-copy">&copy; 2026 BeatWave by Vortex Apps. GPL-3.0 open source.</span>
+    </footer>
+  </div>
+
+  <script src="./beatwave-admin.js" defer></script>
+  <script src="./beatwave3d/subpage-bundle.js?v=1" defer></script>
+</body>
+</html>

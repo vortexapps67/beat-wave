@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BeatWave — Shared Playlists</title>
+  <meta name="description" content="How to listen together on BeatWave: real-time sync sessions in the Android app and cast rooms with QR codes, room codes and sync chat in the web player.">
+  <meta name="theme-color" content="#050507">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" type="image/png" href="./assets/images/beatwave-logo.png">
+  <link rel="apple-touch-icon" href="./assets/images/beatwave-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./site-a11y.css?v=1">
+  <link rel="stylesheet" href="./beatwave3d/page-transitions.css?v=1">
+  <link rel="stylesheet" href="./beatwave3d/site-shell.css?v=4">
+  <link rel="stylesheet" href="./beatwave3d/subpage.css?v=2">
+  <script src="./site-prefs.js?v=1" defer></script>
+  <script src="./beatwave3d/page-transitions.js?v=4" defer></script>
+  <script src="./beatwave3d/site-shell.js?v=4" defer></script>
+  <script src="./beatwave3d/firestore-sync.js?v=1" defer></script>
+  <link rel="canonical" href="https://beatwave.de5.net/help_shared.html">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="VortexApps">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BeatWave">
+  <meta property="og:url" content="https://beatwave.de5.net/help_shared.html">
+  <meta property="og:image" content="https://beatwave.de5.net/assets/images/beatwave-og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://beatwave.de5.net/assets/images/beatwave-og.jpg">
+</head>
+<body class="bw-sub">
+  <a class="bw-skip" href="#main">Skip to content</a>
+  <div id="bw-sub-progress" aria-hidden="true"></div>
+  <canvas id="bw-sub-canvas" aria-hidden="true"></canvas>
+  <div id="bw-sub-scrim" aria-hidden="true"></div>
+
+  <!-- Exact index.html Floating Pill Navbar -->
+  <div class="bw-pill-nav-wrap">
+    <nav class="bw-pill-nav" aria-label="Primary">
+      <a class="bw-pill-brand" href="./index.html">
+        <img src="./assets/images/beatwave-logo.png" alt="BeatWave" width="28" height="28">
+        <span>BeatWave</span>
+      </a>
+      <div class="bw-pill-links">
+        <a href="./features.html">Features</a>
+        <a href="./developers.html">Developers</a>
+        <a href="./updates.html">GitHub</a>
+      </div>
+      <a class="bw-pill-cta" href="https://github.com/vortexapps67/BeatWave/" target="_blank" rel="noopener">Open source ↗</a>
+    </nav>
+  </div>
+
+  <main id="main" class="bw-sub-main" tabindex="-1">
+    <section class="bw-sub-hero">
+      <h1>Listen Together and cast rooms</h1>
+      <p class="bw-sub-lede">Share a listening session in real time — from the Android app or straight from the web player.</p>
+      <p class="bw-sub-meta">Last reviewed 25 December 2026 · Applies to BeatWave Android v6.1.1 and BeatWave PC v2.0.0.</p>
+      
+    </section>
+
+    <div class="bw-sub-content">
+      <h2 data-bw-reveal id="android">Listen Together (Android)</h2>
+    <p><strong>Listen Together</strong> keeps playback in sync with other people in real time, like a shared jam session. One person hosts the session, everyone else joins it, and tracks change together so you hear the same moment.</p>
+    <ul>
+      <li>Open Listen Together from the Android app and start a session or join an existing one.</li>
+      <li>Invite friends to the session; everyone needs BeatWave installed and an internet connection.</li>
+      <li>The host controls playback so guests stay in sync. If someone drifts off, rejoining the session brings them back to the current track.</li>
+    </ul>
+
+    <h2 data-bw-reveal id="web">Cast rooms (web player)</h2>
+    <p>The <a href="./web.html">web player</a> has a cloud casting centre for rooms. A room has a short code, and you can share it as a QR code so other people can join without typing.</p>
+    <ul>
+      <li>Open the cast centre in the web player and create a room, or enter a room code someone gave you.</li>
+      <li>Share the room’s QR code (shown in the player) or the room code itself. You can also open the dedicated <a href="./sync.html">BeatWave Sync page</a> to join a session.</li>
+      <li>Room participants can chat inside the player while music plays.</li>
+      <li>Rooms are live sessions — the host needs to keep the page open while others are listening.</li>
+    </ul>
+
+    <h2 data-bw-reveal id="network">Connection and privacy</h2>
+    <ul>
+      <li>Live rooms rely on Firebase Realtime Database, so everyone needs a working internet connection.</li>
+      <li>Room state (current track, queue and chat) is exchanged through that live session. Normal listening outside a room does not require an account.</li>
+      <li>Only share a room code with people you want in the session.</li>
+    </ul>
+
+    <div class="bw-note" data-bw-reveal><strong>Room will not connect?</strong><p>Double-check the room code (codes are not case-sensitive), reload the page and rejoin. If you are on a network that blocks WebSockets or Firebase, try another connection. For Android sync sessions, confirm both people are on the latest BeatWave version (v6.1.1).</p></div>
+
+    <h2 data-bw-reveal id="next">Related</h2>
+    <div class="bw-actions"><a class="bw-btn bw-btn--primary" href="./web.html">Open the web player</a><a class="bw-btn" href="./sync.html">Open BeatWave Sync</a><a class="bw-btn" href="help_trim-your-monthly-recap.html">Troubleshooting</a></div>
+    </div>
+  </main>
+
+  <!-- Exact index.html Floating Rounded-Pill Footer -->
+  <div class="bw-pill-footer-wrap">
+    <footer class="bw-pill-footer">
+      <a class="bw-pill-brand" href="./index.html">
+        <img src="./assets/images/beatwave-logo.png" alt="BeatWave" width="26" height="26">
+        <span>BeatWave</span>
+      </a>
+      <nav class="bw-pf-links" aria-label="Footer">
+        <a href="./features.html">Features</a>
+        <a href="./developers.html">Developers</a>
+        <a href="./download.html">Download</a>
+        <a href="./help.html">Help</a>
+        <a href="https://github.com/vortexapps67/BeatWave/" target="_blank" rel="noopener">GitHub</a>
+        <a href="./privacy-policy.html">Privacy</a>
+      </nav>
+      <span class="bw-pf-copy">&copy; 2026 BeatWave by Vortex Apps. GPL-3.0 open source.</span>
+    </footer>
+  </div>
+
+  <script src="./beatwave-admin.js" defer></script>
+  <script src="./beatwave3d/subpage-bundle.js?v=1" defer></script>
+</body>
+</html>

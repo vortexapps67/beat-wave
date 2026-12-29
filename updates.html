@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BeatWave — Updates</title>
+  <meta name="description" content="Latest BeatWave releases: Android v6.1.1 (18 October 2026) and PC v2.0.0 (22 August 2026). What changed, where to download, and how to verify.">
+  <meta name="theme-color" content="#050507">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" type="image/png" href="./assets/images/beatwave-logo.png">
+  <link rel="apple-touch-icon" href="./assets/images/beatwave-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./site-a11y.css?v=1">
+  <link rel="stylesheet" href="./beatwave3d/page-transitions.css?v=1">
+  <link rel="stylesheet" href="./beatwave3d/site-shell.css?v=4">
+  <link rel="stylesheet" href="./beatwave3d/subpage.css?v=2">
+  <script src="./site-prefs.js?v=1" defer></script>
+  <script src="./beatwave3d/page-transitions.js?v=4" defer></script>
+  <script src="./beatwave3d/site-shell.js?v=4" defer></script>
+  <script src="./beatwave3d/firestore-sync.js?v=1" defer></script>
+  <link rel="canonical" href="https://beatwave.de5.net/updates.html">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="VortexApps">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BeatWave">
+  <meta property="og:url" content="https://beatwave.de5.net/updates.html">
+  <meta property="og:image" content="https://beatwave.de5.net/assets/images/beatwave-og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://beatwave.de5.net/assets/images/beatwave-og.jpg">
+</head>
+<body class="bw-sub">
+  <a class="bw-skip" href="#main">Skip to content</a>
+  <div id="bw-sub-progress" aria-hidden="true"></div>
+  <canvas id="bw-sub-canvas" aria-hidden="true"></canvas>
+  <div id="bw-sub-scrim" aria-hidden="true"></div>
+
+  <!-- Exact index.html Floating Pill Navbar -->
+  <div class="bw-pill-nav-wrap">
+    <nav class="bw-pill-nav" aria-label="Primary">
+      <a class="bw-pill-brand" href="./index.html">
+        <img src="./assets/images/beatwave-logo.png" alt="BeatWave" width="28" height="28">
+        <span>BeatWave</span>
+      </a>
+      <div class="bw-pill-links">
+        <a href="./features.html">Features</a>
+        <a href="./developers.html">Developers</a>
+        <a href="./updates.html" class="active" aria-current="page">GitHub</a>
+      </div>
+      <a class="bw-pill-cta" href="https://github.com/vortexapps67/BeatWave/" target="_blank" rel="noopener">Open source ↗</a>
+    </nav>
+  </div>
+
+  <main id="main" class="bw-sub-main" tabindex="-1">
+    <section class="bw-sub-hero">
+      <h1>Release notes</h1>
+      <p class="bw-sub-lede">What changed in the current Android and PC releases. The full history lives on GitHub Releases; this page is a static snapshot from 25 December 2026.</p>
+      <p class="bw-sub-meta">Last reviewed 25 December 2026 · Applies to BeatWave Android v6.1.1 and BeatWave PC v2.0.0.</p>
+      
+        <div class="bw-sub-actions">
+          <a class="bw-btn bw-btn--primary" href="./download.html">Download BeatWave</a>
+          <a class="bw-btn" href="./web.html">Open Web Player</a>
+        </div>
+    </section>
+
+    <div class="bw-sub-content">
+      <h2 data-bw-reveal id="android">BeatWave Android v6.1.1</h2>
+    <p class="bw-updated">Published 18 October 2026 · beatwave-v6.1.1-gms.apk · 63.30 MB</p>
+    <div class="bw-grid" data-bw-reveal>
+      <article class="bw-card"><h3>Cover / Lyrics / Queue switcher</h3><p>A three-way segmented pill at the top of the player switches between artwork, a dedicated word-synced lyrics screen and a dedicated queue screen in one tap.</p></article>
+      <article class="bw-card"><h3>Faster controls</h3><p>Lyrics and Queue actions moved into a tactile bottom pill bar with active-state indicators, and a persistent mini artwork returns you to the cover view.</p></article>
+      <article class="bw-card"><h3>Artwork transitions</h3><p>Album art now glides between tracks. The animation matches the crossfade duration when crossfade is on, and uses a tuned 1050 ms transition for manual skips.</p></article>
+      <article class="bw-card"><h3>Ambient edge glow</h3><p>Edge and corner light blooms are on by default and pulse softly with the music — slower when playback is paused.</p></article>
+      <article class="bw-card"><h3>Low-end device mode</h3><p>BeatWave detects low-end and power-saving devices and simplifies heavy blur and shader passes to keep the interface fluid.</p></article>
+    </div>
+    <div class="bw-actions"><a class="bw-btn bw-btn--primary" href="https://github.com/vortexapps67/BeatWave/releases/latest" target="_blank" rel="noopener">Get Android v6.1.1</a><a class="bw-btn" href="https://github.com/vortexapps67/BeatWave/releases/download/v6.1.1/beatwave-v6.1.1-gms.apk" target="_blank" rel="noopener">Download beatwave-v6.1.1-gms.apk</a><a class="bw-btn" href="download.html">Install and verify guide</a></div>
+
+    <h2 data-bw-reveal id="pc">BeatWave PC v2.0.0</h2>
+    <p class="bw-updated">Published 22 August 2026 · beatwave-windows-v2.0.0.zip · 31.31 MB</p>
+    <div class="bw-grid" data-bw-reveal>
+      <article class="bw-card"><h3>Global scroll inversion</h3><p>A low-level input option flips mouse wheel direction in every view while leaving touch-screen drag gestures unchanged.</p></article>
+      <article class="bw-card"><h3>Visual redesign</h3><p>A modernised interface with gradients, glass panels, frosted info cards and stronger contrast across the app.</p></article>
+      <article class="bw-card"><h3>Redesigned About screen</h3><p>New logo header, direct links to the developer’s social profiles, the landing page and a copyable UPI support ID.</p></article>
+      <article class="bw-card"><h3>Startup and build pipeline</h3><p>Startup setup improvements and a streamlined build pipeline; BeatWave PC remains GPL-3.0 open source.</p></article>
+    </div>
+    <div class="bw-actions"><a class="bw-btn bw-btn--primary" href="https://github.com/vortexapps67/beatwavepc/releases/latest" target="_blank" rel="noopener">Get BeatWave PC v2.0.0</a><a class="bw-btn" href="https://github.com/vortexapps67/beatwavepc/releases/download/v2.0/beatwave-windows-v2.0.0.zip" target="_blank" rel="noopener">Download beatwave-windows-v2.0.0.zip</a><a class="bw-btn" href="https://beatwavepc.vercel.app" target="_blank" rel="noopener">BeatWave PC site</a></div>
+
+    <h2 data-bw-reveal id="history">Recent Android releases</h2>
+    <div class="bw-table-wrap" data-bw-reveal><table><thead><tr><th scope="col">Version</th><th scope="col">Published</th><th scope="col">APK asset</th></tr></thead><tbody><tr><td>v6.1.1 (current)</td><td>18 October 2026</td></tr><tr><td>v6.1.0</td><td>4 October 2026</td></tr><tr><td>v6.0.0</td><td>13 September 2026</td></tr><tr><td>v5.1.2</td><td>31 August 2026</td></tr><tr><td>v5.1.1</td><td>28 August 2026</td></tr></tbody></table></div>
+    <div class="bw-note" data-bw-reveal><strong>How updates work</strong><p>Android: download the newest APK from <a href="https://github.com/vortexapps67/BeatWave/releases/latest" target="_blank" rel="noopener">GitHub Releases</a> and install it over your current version. PC: download the latest zip and replace your extracted folder. The web player updates itself when you reload the page.</p></div>
+    </div>
+  </main>
+
+  <!-- Exact index.html Floating Rounded-Pill Footer -->
+  <div class="bw-pill-footer-wrap">
+    <footer class="bw-pill-footer">
+      <a class="bw-pill-brand" href="./index.html">
+        <img src="./assets/images/beatwave-logo.png" alt="BeatWave" width="26" height="26">
+        <span>BeatWave</span>
+      </a>
+      <nav class="bw-pf-links" aria-label="Footer">
+        <a href="./features.html">Features</a>
+        <a href="./developers.html">Developers</a>
+        <a href="./download.html">Download</a>
+        <a href="./help.html">Help</a>
+        <a href="https://github.com/vortexapps67/BeatWave/" target="_blank" rel="noopener">GitHub</a>
+        <a href="./privacy-policy.html">Privacy</a>
+      </nav>
+      <span class="bw-pf-copy">&copy; 2026 BeatWave by Vortex Apps. GPL-3.0 open source.</span>
+    </footer>
+  </div>
+
+  <script src="./beatwave-admin.js" defer></script>
+  <script src="./beatwave3d/subpage-bundle.js?v=1" defer></script>
+</body>
+</html>

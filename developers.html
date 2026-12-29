@@ -3,276 +3,263 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Developers — BeatWave by VortexApps</title>
-  <meta name="description" content="Meet the engineers behind BeatWave: VortexApps (Akshansh Sinha & Aarav Sharma) in Patna, India. Building high-performance software systems across Android, PC, and Web.">
-  <meta property="og:image" content="./assets/images/beatwave-og.jpg">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="./assets/images/beatwave-og.jpg">
+  <title>BeatWave — Developers</title>
+  <meta name="description" content="Meet VortexApps: the independent engineering studio in Patna, India building BeatWave across Android, PC, and Web.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://beatwave.de5.net/developers.html">
+  <meta name="theme-color" content="#050507">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BeatWave">
+  <meta property="og:url" content="https://beatwave.de5.net/developers.html">
+  <meta property="og:title" content="VortexApps — The Studio Behind BeatWave">
+  <meta property="og:description" content="Meet VortexApps: the independent engineering studio in Patna, India building BeatWave across Android, PC, and Web.">
+  <meta property="og:image" content="https://beatwave.de5.net/assets/images/beatwave-og.jpg">
   <link rel="icon" type="image/png" href="./assets/images/beatwave-logo.png">
+  <link rel="apple-touch-icon" href="./assets/images/beatwave-logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.16/dist/lenis.min.css">
-  <style>
-    :root { --bg: #050507; --card: #101014; --line: rgba(255,255,255,0.1); --text: #f5f5f7; --muted: #a1a1aa; }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; background: var(--bg); color: var(--text);
-      font-family: Inter, system-ui, -apple-system, sans-serif;
-      background-image:
-        radial-gradient(ellipse 70% 44% at 50% -5%, rgba(255,255,255,0.11), transparent 70%),
-        radial-gradient(ellipse 40% 30% at 85% 35%, rgba(161,161,170,0.06), transparent 65%);
-      -webkit-font-smoothing: antialiased;
-    }
-    header {
-      position: sticky; top: 0; z-index: 20;
-      backdrop-filter: blur(14px); background: rgba(5,5,7,0.82);
-      border-bottom: 1px solid var(--line);
-    }
-    .nav {
-      max-width: 1040px; margin: 0 auto; padding: 14px 20px;
-      display: flex; align-items: center; justify-content: space-between;
-    }
-    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: 20px; letter-spacing: -0.03em; }
-    .brand img { width: 30px; height: 30px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.22); }
-    .nav-links { display: flex; gap: 18px; font-size: 14px; }
-    .nav-links a { color: var(--muted); text-decoration: none; }
-    .nav-links a:hover, .nav-links a.active { color: #fff; }
-    main { max-width: 1040px; margin: 0 auto; padding: 68px 20px 96px; }
-    .badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 6px 14px; border-radius: 999px;
-      border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.05);
-      font-size: 12px; font-weight: 500; color: #d4d4d8; margin-bottom: 20px;
-    }
-    .badge-dot { width: 7px; height: 7px; border-radius: 50%; background: #fff; box-shadow: 0 0 10px rgba(255,255,255,0.85); }
-    h1 { font-family: "Bricolage Grotesque", sans-serif; font-size: clamp(38px, 6vw, 62px); letter-spacing: -0.04em; line-height: 1.02; margin: 0 0 16px; }
-    .lead { max-width: 660px; color: var(--muted); font-size: 17px; line-height: 1.65; margin: 0 0 36px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 56px; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 12px 22px; border-radius: 999px; font-size: 14px; font-weight: 600;
-      text-decoration: none; transition: transform 0.15s ease, background 0.15s ease;
-    }
-    .btn:hover { transform: translateY(-1px); }
-    .btn.primary { background: #f4f4f5; color: #050507; }
-    .btn.primary:hover { background: #fff; }
-    .btn.secondary { background: rgba(255,255,255,0.07); color: #f4f4f5; border: 1px solid rgba(255,255,255,0.14); }
-    .btn.secondary:hover { background: rgba(255,255,255,0.12); }
-
-    h2 { font-family: "Bricolage Grotesque", sans-serif; font-size: 26px; letter-spacing: -0.03em; margin: 44px 0 16px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
-    .card {
-      background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 26px;
-      transition: border-color 0.2s ease, transform 0.2s ease;
-    }
-    .card:hover { border-color: rgba(255,255,255,0.28); transform: translateY(-2px); }
-    .card h3 { font-family: "Bricolage Grotesque", sans-serif; font-size: 22px; letter-spacing: -0.02em; margin: 0 0 4px; }
-    .role { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
-    .card p { color: #d4d4d8; font-size: 14px; line-height: 1.6; margin: 0; }
-    .card a.ext { display: inline-block; margin-top: 14px; color: #fff; font-size: 13px; font-weight: 600; text-decoration: none; }
-    .card a.ext:hover { text-decoration: underline; }
-
-    .chips { display: flex; flex-wrap: wrap; gap: 10px; }
-    .chip {
-      padding: 8px 14px; border-radius: 999px; font-size: 13px; color: #e4e4e7;
-      background: #101014; border: 1px solid rgba(255,255,255,0.12);
-    }
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 12px; }
-    .stat { background: #0c0c10; border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
-    .stat-num { font-family: "Bricolage Grotesque", sans-serif; font-size: 32px; font-weight: 700; letter-spacing: -0.04em; color: #fff; }
-    .stat-lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
-
-    footer { border-top: 1px solid var(--line); padding: 28px 20px; text-align: center; color: var(--muted); font-size: 13px; }
-    footer a { color: var(--muted); text-decoration: none; margin: 0 8px; }
-    footer a:hover { color: #fff; }
-  </style>
+  <link rel="stylesheet" href="site-a11y.css?v=1">
+  <link rel="stylesheet" href="beatwave3d/page-transitions.css?v=1">
+  <link rel="stylesheet" href="beatwave3d/developers.css?v=6">
+  <script src="site-prefs.js?v=1" defer></script>
+  <script src="beatwave3d/page-transitions.js?v=4" defer></script>
+<link rel="stylesheet" href="beatwave3d/site-shell.css?v=4">
+<script src="beatwave3d/site-shell.js?v=4" defer></script>
 </head>
 <body>
-  <header>
-    <div class="nav">
-      <a class="brand" href="./index.html"><img src="./assets/images/beatwave-logo.png" alt="BeatWave">BeatWave</a>
-      <nav class="nav-links">
-        <a href="./index.html">Home</a>
-        <a href="./developers.html" class="active">Developers</a>
-        <a href="./web.html">Web Player</a>
-        <a href="https://github.com/vortexapps67/BeatWave/" target="_blank" rel="noopener">GitHub</a>
-      </nav>
-    </div>
-  </header>
+  <a class="bw-skip" href="#main">Skip to content</a>
 
-  <main>
-    <div class="badge"><img src="./assets/images/vortexapps-logo.png" alt="VortexApps" style="width:18px;height:18px;border-radius:5px;object-fit:cover;"><span>VortexApps &middot; Patna, India</span></div>
-    <div style="display:flex;align-items:center;gap:18px;margin-bottom:16px;flex-wrap:wrap;">
-      <img src="./assets/images/vortexapps-logo.png" alt="VortexApps Logo" style="width:64px;height:64px;border-radius:16px;border:1px solid rgba(255,255,255,0.18);box-shadow:0 8px 32px rgba(255,255,255,0.1);object-fit:cover;">
-      <h1 style="margin:0;">Software that<br>actually ships.</h1>
-    </div>
-    <p class="lead">
-      <strong>VortexApps</strong> is a two-person engineering studio building AI-powered products and scalable, high-performance software systems from Patna, India. We built BeatWave across Android, PC, and Web with one rule: zero ads, zero tracking, clean engineering.
-    </p>
-    <div class="hero-actions">
-      <a class="btn primary" href="https://vortexapps.vercel.app" target="_blank" rel="noopener">Visit vortexapps.vercel.app &rarr;</a>
-      <a class="btn secondary" href="https://github.com/vortexapps67/BeatWave/" target="_blank" rel="noopener">BeatWave Android Repo</a>
-      <a class="btn secondary" href="https://github.com/vortexapps67/beatwavepc" target="_blank" rel="noopener">BeatWave PC Repo</a>
-    </div>
+  <!-- Fixed 3D VortexApps sculpted spiral turbine emblem -->
+  <canvas id="vx-canvas" aria-hidden="true"></canvas>
+  <img id="vx-fallback-mark" src="./assets/images/vortexapps-logo.png" alt="" aria-hidden="true">
+  <div id="vx-scrim" aria-hidden="true"></div>
 
-    <div class="stats">
-      <div class="stat"><div class="stat-num" id="vx-team-count">5</div><div class="stat-lbl">Team Members</div></div>
-      <div class="stat"><div class="stat-num">3</div><div class="stat-lbl">Platforms (Android · PC · Web)</div></div>
-      <div class="stat"><div class="stat-num" id="vx-downloads-count">44.4K+</div><div class="stat-lbl">GitHub downloads (Android + PC)</div></div>
-      <div class="stat"><div class="stat-num">GPL-3</div><div class="stat-lbl">Open-source license</div></div>
-    </div>
+  <!-- Floating pill navbar matching index.html -->
+  <div class="vx-nav-wrap">
+    <nav class="vx-nav" aria-label="Primary">
+      <a class="vx-brand" href="./index.html">
+        <img src="./assets/images/beatwave-logo.png" alt="BeatWave" width="28" height="28">
+        <span>BeatWave</span>
+      </a>
+      <div class="vx-links">
+        <a href="./features.html">Features</a>
+        <a href="./developers.html" class="active" aria-current="page">Developers</a>
+        <a href="./updates.html">GitHub</a>
+      </div>
+      <a class="vx-nav-cta" href="https://github.com/vortexapps67/BeatWave/" target="_blank" rel="noopener">Open source ↗</a>
+    </nav>
+  </div>
 
-    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:44px;margin-bottom:16px;">
-      <h2 style="margin:0;">The Team</h2>
-      <span id="vx-sync-status" class="badge" style="margin:0;"><span class="badge-dot"></span><span>Syncing with VortexApps Firebase…</span></span>
-    </div>
-    <div class="grid" id="vx-team-grid">
-      <div class="card">
-        <h3>Akshansh Sinha</h3>
-        <p class="role">UI/UX, Frontend, Backend</p>
-        <a class="ext" href="https://instagram.com/akshansh_6969" target="_blank" rel="noopener">@akshansh_6969 &rarr;</a>
+  <main id="main" class="vx-main" tabindex="-1">
+    <!-- 1. HERO: VortexApps Centerpiece -->
+    <section class="vx-hero" aria-label="VortexApps Studio">
+      <div class="vx-hero-center">
+        <h1 class="vx-hero-title">VortexApps</h1>
+        <p class="vx-hero-sub">An independent engineering studio in Patna, India — the team behind BeatWave across Android, PC, and Web.</p>
+        <div class="vx-hero-actions">
+          <a class="vx-btn vx-btn-primary" href="https://vortexapps.vercel.app" target="_blank" rel="noopener">Visit VortexApps</a>
+          <a class="vx-btn vx-btn-ghost" href="https://github.com/vortexapps67/BeatWave/" target="_blank" rel="noopener">Android Source</a>
+          <a class="vx-btn vx-btn-ghost" href="https://github.com/vortexapps67/beatwavepc" target="_blank" rel="noopener">PC Source</a>
+        </div>
       </div>
-      <div class="card">
-        <h3>Aarav Sharma</h3>
-        <p class="role">UI/Frontend</p>
-        <a class="ext" href="https://instagram.com/aarav_sharma_sui" target="_blank" rel="noopener">@aarav_sharma_sui &rarr;</a>
-      </div>
-      <div class="card">
-        <h3>Aarav Singh</h3>
-        <p class="role">UI/Frontend</p>
-        <a class="ext" href="https://instagram.com/precizerr" target="_blank" rel="noopener">@precizerr &rarr;</a>
-      </div>
-      <div class="card">
-        <h3>Arshh</h3>
-        <p class="role">Frontend, Backend</p>
-        <a class="ext" href="https://instagram.com/arshhispro_" target="_blank" rel="noopener">@arshhispro_ &rarr;</a>
-      </div>
-      <div class="card">
-        <h3>To Be Hired.</h3>
-        <p class="role">DM on Instagram</p>
-        <a class="ext" href="https://instagram.com/_beat_labs" target="_blank" rel="noopener">@_beat_labs &rarr;</a>
-      </div>
-    </div>
 
-    <h2>BeatWave Platforms</h2>
-    <div class="grid">
-      <div class="card">
-        <h3>BeatWave Android</h3>
-        <p class="role">Native · Media3 · Open Source</p>
-        <p>Ad-free streaming, offline playback, local FLAC/MP3/WAV support, and word-synced lyrics.</p>
-        <a class="ext" href="https://github.com/vortexapps67/BeatWave/releases" target="_blank" rel="noopener">GitHub Releases &rarr;</a>
+      <div class="vx-metrics" aria-label="Studio metrics">
+        <div>
+          <div class="vx-metric-val" id="vx-team-count">5</div>
+          <div class="vx-metric-lbl">Team members</div>
+        </div>
+        <div>
+          <div class="vx-metric-val">3</div>
+          <div class="vx-metric-lbl">Platforms (Android · PC · Web)</div>
+        </div>
+        <div>
+          <div class="vx-metric-val" id="vx-downloads-count">44.8K+</div>
+          <div class="vx-metric-lbl">GitHub downloads (Android + PC)</div>
+        </div>
+        <div>
+          <div class="vx-metric-val">GPL-3</div>
+          <div class="vx-metric-lbl">Open-source license</div>
+        </div>
       </div>
-      <div class="card">
-        <h3>BeatWave PC</h3>
-        <p class="role">Desktop · Open Source</p>
-        <p>High-performance desktop listening with zero clutter, built for focus and speed.</p>
-        <a class="ext" href="https://beatwavepc.vercel.app" target="_blank" rel="noopener">beatwavepc.vercel.app &rarr;</a>
-      </div>
-      <div class="card">
-        <h3>BeatWave Web</h3>
-        <p class="role">Browser · Zero Install</p>
-        <p>Stream instantly from any browser with synced lyrics and no account wall.</p>
-        <a class="ext" href="./web.html">Open Web Player &rarr;</a>
-      </div>
-    </div>
+    </section>
 
-    <h2>Core Tech Stack</h2>
-    <div class="chips">
-      <span class="chip">React</span>
-      <span class="chip">Next.js</span>
-      <span class="chip">TypeScript</span>
-      <span class="chip">Node.js</span>
-      <span class="chip">Python</span>
-      <span class="chip">Firebase</span>
-      <span class="chip">PostgreSQL</span>
-      <span class="chip">WebSockets</span>
-      <span class="chip">Tailwind CSS</span>
-      <span class="chip">REST APIs</span>
-      <span class="chip">Gemini / ML</span>
-    </div>
+    <!-- 2. MANIFESTO: Open Editorial Typography -->
+    <section class="vx-manifesto vx-wrap" aria-label="Engineering philosophy">
+      <blockquote class="vx-manifesto-quote" data-vx-reveal>
+        Precision over shortcuts. Ship it, then improve.
+      </blockquote>
+      <p class="vx-manifesto-body" data-vx-reveal>
+        Zero tech debt, honest engineering, and software that respects your attention, privacy, and hardware.
+      </p>
+    </section>
 
-    <h2>Philosophy</h2>
-    <div class="card" style="margin-top: 8px;">
-      <p><strong>Precision over shortcuts. Ship it, then improve.</strong> Zero tech debt, honest engineering, and software that respects your attention, privacy, and hardware.</p>
-      <a class="ext" href="mailto:beatwave@gmail.com">Contact: beatwave@gmail.com &rarr;</a>
-    </div>
+    <!-- 3. ECOSYSTEM: Connected BeatWave Platforms -->
+    <section class="vx-section vx-wrap" id="ecosystem" aria-label="BeatWave ecosystem">
+      <div class="vx-section-head" data-vx-reveal>
+        <h2>One player,<br>three surfaces.</h2>
+        <p class="vx-section-note">Select a surface to inspect the platform.</p>
+      </div>
+
+      <div class="vx-eco-layout">
+        <div class="vx-eco-list" role="tablist" aria-label="BeatWave platforms">
+          <button class="vx-eco-tab is-active" type="button" role="tab" aria-selected="true" data-platform="android">
+            <div class="vx-eco-tab-row">
+              <span class="vx-eco-name">BeatWave Android</span>
+              <span class="vx-eco-spec">Native · Media3 · Open Source</span>
+            </div>
+            <div class="vx-eco-panel" data-platform="android">
+              <p>Ad-free streaming, offline playback, local FLAC/MP3/WAV support, and word-synced lyrics.</p>
+              <a class="vx-eco-link" href="https://github.com/vortexapps67/BeatWave/releases" target="_blank" rel="noopener">GitHub Releases</a>
+            </div>
+          </button>
+
+          <button class="vx-eco-tab" type="button" role="tab" aria-selected="false" data-platform="pc">
+            <div class="vx-eco-tab-row">
+              <span class="vx-eco-name">BeatWave PC</span>
+              <span class="vx-eco-spec">Desktop · Open Source</span>
+            </div>
+            <div class="vx-eco-panel" data-platform="pc" hidden>
+              <p>High-performance desktop listening with zero clutter, built for focus and speed.</p>
+              <a class="vx-eco-link" href="https://beatwavepc.vercel.app" target="_blank" rel="noopener">beatwavepc.vercel.app</a>
+            </div>
+          </button>
+
+          <button class="vx-eco-tab" type="button" role="tab" aria-selected="false" data-platform="web">
+            <div class="vx-eco-tab-row">
+              <span class="vx-eco-name">BeatWave Web</span>
+              <span class="vx-eco-spec">Browser · Zero Install</span>
+            </div>
+            <div class="vx-eco-panel" data-platform="web" hidden>
+              <p>Stream instantly from any browser with synced lyrics and no account wall.</p>
+              <a class="vx-eco-link" href="./web.html">Open Web Player</a>
+            </div>
+          </button>
+        </div>
+
+        <div class="vx-eco-stage" data-vx-reveal>
+          <div class="vx-eco-frame">
+            <img id="vx-eco-img" src="assets/images/beatwave%20home-portrait.png" alt="BeatWave Android preview" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. TEAM: Editorial Studio Roster -->
+    <section class="vx-section vx-wrap" id="team" aria-label="The Team">
+      <div class="vx-section-head" data-vx-reveal>
+        <h2>The team.</h2>
+        <p class="vx-section-note" id="vx-sync-status">VortexApps · Patna, India</p>
+      </div>
+
+      <ul class="vx-team-list" id="vx-team-list">
+        <li class="vx-member" data-vx-reveal>
+          <div class="vx-member-main"><h3>Akshansh Sinha</h3></div>
+          <p class="vx-member-role">UI/UX, Frontend, Backend</p>
+          <div class="vx-member-links">
+            <a class="vx-row-link vx-ig-link" href="https://instagram.com/akshansh_6969" target="_blank" rel="noopener"><svg class="vx-ig-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg><span>@akshansh_6969</span></a>
+          </div>
+          <span class="vx-member-ghost" aria-hidden="true">A</span>
+        </li>
+
+        <li class="vx-member" data-vx-reveal>
+          <div class="vx-member-main"><h3>Aarav Sharma</h3></div>
+          <p class="vx-member-role">UI/Frontend</p>
+          <div class="vx-member-links">
+            <a class="vx-row-link vx-ig-link" href="https://instagram.com/aarav_sharma_sui" target="_blank" rel="noopener"><svg class="vx-ig-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg><span>@aarav_sharma_sui</span></a>
+          </div>
+          <span class="vx-member-ghost" aria-hidden="true">A</span>
+        </li>
+
+        <li class="vx-member" data-vx-reveal>
+          <div class="vx-member-main"><h3>Aarav Singh</h3></div>
+          <p class="vx-member-role">UI/Frontend</p>
+          <div class="vx-member-links">
+            <a class="vx-row-link vx-ig-link" href="https://instagram.com/precizerr" target="_blank" rel="noopener"><svg class="vx-ig-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg><span>@precizerr</span></a>
+          </div>
+          <span class="vx-member-ghost" aria-hidden="true">A</span>
+        </li>
+
+        <li class="vx-member" data-vx-reveal>
+          <div class="vx-member-main"><h3>Arshh</h3></div>
+          <p class="vx-member-role">Frontend, Backend</p>
+          <div class="vx-member-links">
+            <a class="vx-row-link vx-ig-link" href="https://instagram.com/arshhispro_" target="_blank" rel="noopener"><svg class="vx-ig-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg><span>@arshhispro_</span></a>
+          </div>
+          <span class="vx-member-ghost" aria-hidden="true">A</span>
+        </li>
+
+        <li class="vx-member" data-vx-reveal>
+          <div class="vx-member-main"><h3>To Be Hired</h3></div>
+          <p class="vx-member-role">Recruitment opportunity</p>
+          <div class="vx-member-links">
+            <a class="vx-row-link vx-ig-link" href="https://instagram.com/_beat_labs" target="_blank" rel="noopener"><svg class="vx-ig-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg><span>@_beat_labs</span></a>
+          </div>
+          <span class="vx-member-ghost" aria-hidden="true">+</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 5. TECH STACK: Open Typographic Matrix -->
+    <section class="vx-section vx-wrap" id="stack" aria-label="Technology stack">
+      <div class="vx-section-head" data-vx-reveal>
+        <h2>Core stack.</h2>
+        <p class="vx-section-note">Built for speed, reliability, and scale.</p>
+      </div>
+
+      <div class="vx-stack-grid" data-vx-reveal>
+        <div class="vx-stack-col">
+          <h3>Interface</h3>
+          <ul>
+            <li>React</li>
+            <li>Next.js</li>
+            <li>TypeScript</li>
+            <li>Tailwind CSS</li>
+          </ul>
+        </div>
+
+        <div class="vx-stack-col">
+          <h3>Systems</h3>
+          <ul>
+            <li>Node.js</li>
+            <li>Python</li>
+            <li>PostgreSQL</li>
+            <li>WebSockets</li>
+          </ul>
+        </div>
+
+        <div class="vx-stack-col">
+          <h3>Data &amp; Intelligence</h3>
+          <ul>
+            <li>Firebase</li>
+            <li>Gemini / ML</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CLOSING CTA -->
+    <section class="vx-close vx-wrap" aria-label="Contact VortexApps">
+      <h2 data-vx-reveal>Built to ship.</h2>
+      <p data-vx-reveal>Questions, contributions, or open roles — reach VortexApps directly.</p>
+      <div class="vx-close-actions" data-vx-reveal>
+        <a class="vx-btn vx-btn-primary" href="mailto:beatwave@gmail.com">beatwave@gmail.com</a>
+        <a class="vx-btn vx-btn-ghost" href="./index.html">Back to BeatWave</a>
+      </div>
+    </section>
   </main>
 
-  <footer>
-    <span>&copy; 2026 BeatWave by VortexApps. GPL-3.0 open source.</span>
-    <a href="./index.html">Home</a>
-    <a href="./developers.html">Developers</a>
-    <a href="./privacy-policy.html">Privacy</a>
-    <a href="./terms.html">Terms</a>
+  <footer class="vx-footer">
+    <span>&copy; 2026 BeatWave by VortexApps</span>
+    <div class="vx-footer-links">
+      <a href="./privacy-policy.html">Privacy</a>
+      <a href="./terms.html">Terms</a>
+    </div>
   </footer>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.16/dist/lenis.min.js" defer></script>
+
   <script src="./beatwave-admin.js" defer></script>
-  <script>
-  (function () {
-    var TEAM_URL = 'https://beatlabs-53b14-default-rtdb.firebaseio.com/team.json';
-    var grid = document.getElementById('vx-team-grid');
-    var countEl = document.getElementById('vx-team-count');
-    var statusEl = document.getElementById('vx-sync-status');
-
-    function esc(s) {
-      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    }
-
-    function renderTeam(raw) {
-      if (!grid || !raw) return;
-      var members = Array.isArray(raw) ? raw.filter(Boolean) : Object.keys(raw).map(function (k) { return raw[k]; }).filter(Boolean);
-      if (!members.length) return;
-
-      grid.innerHTML = members.map(function (m) {
-        var name = String(m.name || 'Team Member').trim();
-        var role = String(m.role || 'Developer').trim();
-        var initial = name.charAt(0).toUpperCase() || '?';
-        var handle = String(m.insta || '').trim().replace(/^@+/, '');
-        var portfolio = String(m.portfolio || '').trim();
-        var links = '';
-        if (handle) {
-          links += '<a class="ext" href="https://instagram.com/' + esc(handle) + '" target="_blank" rel="noopener">@' + esc(handle) + ' &rarr;</a>';
-        }
-        if (portfolio) {
-          var pHref = /^https?:\/\//i.test(portfolio) ? portfolio : 'https://' + portfolio;
-          links += (links ? ' &nbsp;&middot;&nbsp; ' : '') + '<a class="ext" href="' + esc(pHref) + '" target="_blank" rel="noopener">Portfolio &rarr;</a>';
-        }
-        return [
-          '<div class="card">',
-          '  <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">',
-          '    <div style="width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.16);display:flex;align-items:center;justify-content:center;font-family:\'Bricolage Grotesque\',sans-serif;font-weight:700;font-size:18px;color:#fff;flex-shrink:0;">' + esc(initial) + '</div>',
-          '    <div>',
-          '      <h3 style="margin:0;font-size:19px;">' + esc(name) + '</h3>',
-          '      <p class="role" style="margin:2px 0 0;">' + esc(role) + '</p>',
-          '    </div>',
-          '  </div>',
-          links ? ('  <div>' + links + '</div>') : '',
-          '</div>'
-        ].join('');
-      }).join('');
-
-      if (countEl) countEl.textContent = String(members.length);
-      if (statusEl) {
-        statusEl.innerHTML = '<span class="badge-dot"></span><span>Live from VortexApps Firebase (' + members.length + ')</span>';
-      }
-    }
-
-    function sync() {
-      fetch(TEAM_URL, { cache: 'no-store' })
-        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-        .then(renderTeam)
-        .catch(function () {
-          if (statusEl) {
-            statusEl.innerHTML = '<span class="badge-dot" style="opacity:0.45;"></span><span>Cached VortexApps team</span>';
-          }
-        });
-    }
-
-    sync();
-    // Auto-refresh every 60 seconds so edits in VortexApps Firebase stay synced
-    setInterval(sync, 60000);
-  })();
-  </script>
+  <script src="./beatwave3d/firestore-sync.js?v=1" defer></script>
+  <script src="./beatwave3d/developers-bundle.js?v=5" defer></script>
 </body>
 </html>

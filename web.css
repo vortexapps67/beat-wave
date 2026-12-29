@@ -386,7 +386,8 @@ body.light-theme #queueContainerNode .text-zinc-200 {
     margin-bottom: 25px;
 }
 
-#maintenance-screen h1 {
+#maintenance-screen h1,
+#maintenance-screen .bw-maint-title {
     font-size: 2.2rem;
     font-weight: 900;
     margin-bottom: 15px;
@@ -1496,7 +1497,8 @@ body.light-theme .hover-card:hover {
 /* ---- Maintenance ---- */
 #maintenance-screen { background: var(--bg-deep); }
 .maintenance-icon { color: var(--violet-soft); }
-#maintenance-screen h1 { font-family: var(--font-display); letter-spacing: -0.02em; }
+#maintenance-screen h1,
+#maintenance-screen .bw-maint-title { font-family: var(--font-display); letter-spacing: -0.02em; }
 #maintenance-screen p { color: var(--text-mid); opacity: 1; }
 .maintenance-loader span { background: var(--violet); }
 .maintenance-loader span:nth-child(2) { background: var(--violet-soft); }

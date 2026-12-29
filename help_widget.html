@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BeatWave — Widget Guide</title>
+  <meta name="description" content="Download music for offline listening in BeatWave for Android, play local FLAC, MP3 and WAV files, use Data Saver (Beta), and know which platforms work offline.">
+  <meta name="theme-color" content="#050507">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" type="image/png" href="./assets/images/beatwave-logo.png">
+  <link rel="apple-touch-icon" href="./assets/images/beatwave-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./site-a11y.css?v=1">
+  <link rel="stylesheet" href="./beatwave3d/page-transitions.css?v=1">
+  <link rel="stylesheet" href="./beatwave3d/site-shell.css?v=4">
+  <link rel="stylesheet" href="./beatwave3d/subpage.css?v=2">
+  <script src="./site-prefs.js?v=1" defer></script>
+  <script src="./beatwave3d/page-transitions.js?v=4" defer></script>
+  <script src="./beatwave3d/site-shell.js?v=4" defer></script>
+  <script src="./beatwave3d/firestore-sync.js?v=1" defer></script>
+  <link rel="canonical" href="https://beatwave.de5.net/help_widget.html">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="VortexApps">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BeatWave">
+  <meta property="og:url" content="https://beatwave.de5.net/help_widget.html">
+  <meta property="og:image" content="https://beatwave.de5.net/assets/images/beatwave-og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://beatwave.de5.net/assets/images/beatwave-og.jpg">
+</head>
+<body class="bw-sub">
+  <a class="bw-skip" href="#main">Skip to content</a>
+  <div id="bw-sub-progress" aria-hidden="true"></div>
+  <canvas id="bw-sub-canvas" aria-hidden="true"></canvas>
+  <div id="bw-sub-scrim" aria-hidden="true"></div>
+
+  <!-- Exact index.html Floating Pill Navbar -->
+  <div class="bw-pill-nav-wrap">
+    <nav class="bw-pill-nav" aria-label="Primary">
+      <a class="bw-pill-brand" href="./index.html">
+        <img src="./assets/images/beatwave-logo.png" alt="BeatWave" width="28" height="28">
+        <span>BeatWave</span>
+      </a>
+      <div class="bw-pill-links">
+        <a href="./features.html">Features</a>
+        <a href="./developers.html">Developers</a>
+        <a href="./updates.html">GitHub</a>
+      </div>
+      <a class="bw-pill-cta" href="https://github.com/vortexapps67/BeatWave/" target="_blank" rel="noopener">Open source ↗</a>
+    </nav>
+  </div>
+
+  <main id="main" class="bw-sub-main" tabindex="-1">
+    <section class="bw-sub-hero">
+      <h1>Offline downloads, Data Saver and local files</h1>
+      <p class="bw-sub-lede">Listen without a connection on Android, play the music already on your device, and keep cellular data use under control.</p>
+      <p class="bw-sub-meta">Last reviewed 25 December 2026 · Applies to BeatWave Android v6.1.1 and BeatWave PC v2.0.0.</p>
+      
+    </section>
+
+    <div class="bw-sub-content">
+      <h2 data-bw-reveal id="offline">Offline downloads (Android)</h2>
+    <p>BeatWave for Android includes a dedicated download manager for tracks, albums and playlists, plus an Offline Mode for listening without a connection.</p>
+    <ol class="bw-steps"><li>Find the song, album or playlist you want and use its download action. Progress appears in the app’s download manager.</li><li>Keep BeatWave open or allow it to finish in the background on a Wi-Fi connection. Downloaded tracks stay in the app’s storage until you remove them.</li><li>Switch to Offline Mode to browse only music that is stored on the device — useful on flights, trains or anywhere with poor reception.</li><li>Remove downloads you no longer need from the same manager to free up storage.</li></ol>
+    <div class="bw-note" data-bw-reveal><strong>Offline is Android-only</strong><p>The Android app can play downloaded music offline. The web player and BeatWave PC stream from the network and do not keep an offline library.</p></div>
+
+    <h2 data-bw-reveal id="local">Play music stored on your device</h2>
+    <p>BeatWave can play local media alongside streamed music, including:</p>
+    <ul>
+      <li>FLAC in 16-bit and 24-bit, MP3 and WAV files</li>
+      <li>Music in folders you grant BeatWave access to on Android</li>
+      <li>Lossless files contributed to or streamed from the BeatWave Lossless Music Hub</li>
+    </ul>
+    <p>When you open the local media view for the first time, allow BeatWave to read audio from your device. If no files show up, confirm the audio is in a folder or media library the system indexes, then refresh the view.</p>
+
+    <h2 data-bw-reveal id="data">Data Saver (Beta)</h2>
+    <p><strong>Data Saver Mode</strong> reduces data consumption while streaming on cellular networks. It is marked Beta, so picture and stream quality may be more conservative when it is on. Turn it on in playback settings when you are away from Wi-Fi.</p>
+
+    <h2 data-bw-reveal id="storage">Storage and privacy</h2>
+    <ul>
+      <li>Downloads and preferences live on your device; there is no BeatWave account.</li>
+      <li>Removing a download deletes the copy stored by BeatWave. To clear everything, use Android’s app storage controls for BeatWave.</li>
+      <li>Reading the <a href="./privacy-policy.html">privacy policy</a> takes about two minutes and lists every category stored.</li>
+    </ul>
+
+    <h2 data-bw-reveal id="next">Related</h2>
+    <div class="bw-actions"><a class="bw-btn bw-btn--primary" href="download.html">Download BeatWave for Android</a><a class="bw-btn" href="help_recaps.html">Lyrics, gapless and crossfade</a><a class="bw-btn" href="help_trim-your-monthly-recap.html">Downloads failing? Troubleshoot</a></div>
+    </div>
+  </main>
+
+  <!-- Exact index.html Floating Rounded-Pill Footer -->
+  <div class="bw-pill-footer-wrap">
+    <footer class="bw-pill-footer">
+      <a class="bw-pill-brand" href="./index.html">
+        <img src="./assets/images/beatwave-logo.png" alt="BeatWave" width="26" height="26">
+        <span>BeatWave</span>
+      </a>
+      <nav class="bw-pf-links" aria-label="Footer">
+        <a href="./features.html">Features</a>
+        <a href="./developers.html">Developers</a>
+        <a href="./download.html">Download</a>
+        <a href="./help.html">Help</a>
+        <a href="https://github.com/vortexapps67/BeatWave/" target="_blank" rel="noopener">GitHub</a>
+        <a href="./privacy-policy.html">Privacy</a>
+      </nav>
+      <span class="bw-pf-copy">&copy; 2026 BeatWave by Vortex Apps. GPL-3.0 open source.</span>
+    </footer>
+  </div>
+
+  <script src="./beatwave-admin.js" defer></script>
+  <script src="./beatwave3d/subpage-bundle.js?v=1" defer></script>
+</body>
+</html>
