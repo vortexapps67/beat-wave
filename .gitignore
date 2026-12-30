@@ -1,24 +1,31 @@
-# Secrets & Environment
+# Environment files
 .env
 .env.local
 .env.*.local
-*.env
 
-# Generated config (derived from .env — contains Firebase keys & password hash)
+# Generated config files (contain secrets)
 config.js
 config.json
 
-# Dependencies & Build Caches
+# Dependencies
 node_modules/
-beatwave3d/node_modules/
-.cache/
-.vercel/
 
-# OS & Editor Files
+# Build outputs
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
 .DS_Store
 Thumbs.db
-desktop.ini
+
+# Logs
 *.log
-*.tmp
-*.bak
-.impeccable/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
