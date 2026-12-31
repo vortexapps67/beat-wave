@@ -140,24 +140,17 @@
     renderMessage('Loading developers from Firebase…');
     container.setAttribute('aria-busy', 'true');
 
-    fetch('./config.json', { cache: 'no-store' })
-      .then(function (res) { return res.ok ? res.json() : null; })
-      .catch(function () { return null; })
-      .then(function (cfg) {
-        if (!cfg && window.firebaseConfigs) cfg = window.firebaseConfigs;
-        var fb = cfg && cfg.firebaseConfig;
-        var projectId = fb && fb.projectId ? String(fb.projectId).trim() : '';
-        if (!projectId || projectId.indexOf('YOUR_') === 0 || projectId.indexOf('your-project') === 0) {
-          throw new Error('Firebase project is not configured.');
+    fetch('/api/site', { cache: 'no-store' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('Request failed (' + res.status + ').');
+        return res.json();
+      })
+      .then(function (payload) {
+        var team = payload && Array.isArray(payload.team) ? payload.team : [];
+        if (!team.length && payload && payload.config && Array.isArray(payload.config.team)) {
+          team = payload.config.team;
         }
-        var base = 'https://firestore.googleapis.com/v1/projects/' + encodeURIComponent(projectId) + '/databases/(default)/documents';
-        return fetch(base + '/team?pageSize=100', { cache: 'no-store' }).then(function (res) {
-          if (!res.ok) throw new Error('Firestore request failed (' + res.status + ').');
-          return res.json();
-        }).then(function (data) {
-          var docs = data && Array.isArray(data.documents) ? data.documents : [];
-          renderMembers(docs.map(decodeDoc));
-        });
+        renderMembers(team);
       })
       .catch(function (err) {
         if (!renderCachedFallback()) {

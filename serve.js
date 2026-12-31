@@ -168,7 +168,7 @@ async function main() {
     let pathname;
     try { pathname = decodeURIComponent((req.url || '/').split('?')[0]); if (!pathname.startsWith('/') || pathname.includes('\0') || pathname.includes('\\')) throw new Error(); }
     catch { respond(400,'Invalid request path'); return; }
-    if (pathname === '/api/youtube' || pathname === '/api/youtube/search' || pathname === '/api/admin-auth') {
+    if (pathname === '/api' || pathname.startsWith('/api/')) {
       await handleApiRequest(req, res, pathname);
       return;
     }

@@ -1,5 +1,4 @@
 {
-  "buildCommand": "npm run build",
   "outputDirectory": ".",
   "framework": null,
   "redirects": [
@@ -32,12 +31,6 @@
         { "key": "X-Content-Type-Options", "value": "nosniff" },
         { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
         { "key": "X-Frame-Options", "value": "SAMEORIGIN" }
-      ]
-    },
-    {
-      "source": "/config\\.(js|json)",
-      "headers": [
-        { "key": "Cache-Control", "value": "no-store" }
       ]
     },
     {

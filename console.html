@@ -52,7 +52,7 @@
 
     <main class="workspace">
       <div id="db-callout" class="db-callout" hidden>
-        <strong>Local preview mode:</strong> Set <code>FIREBASE_PROJECT_ID</code> for the public config and the server-only <code>FIREBASE_API_KEY</code> in <code>.env</code>, then run <code>node build-config.js</code> and <code>npm run serve</code> to enable admin sign-in and Cloud Firestore sync.
+        <strong>Local preview mode:</strong> Set <code>FIREBASE_PROJECT_ID</code> and <code>FIREBASE_API_KEY</code> in <code>.env</code> (server-only, never shipped to the browser) and run <code>npm run serve</code> to enable admin sign-in and Cloud Firestore sync.
       </div>
 
       <section class="panel" aria-labelledby="h-identity">
@@ -168,7 +168,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="./config.js?v=6"></script>
-  <script src="./beatwave3d/admin.js?v=7"></script>
+  <script src="./beatwave3d/admin.js?v=8"></script>
 </body>
 </html>

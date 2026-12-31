@@ -1,10 +1,9 @@
 {
   "name": "beatwave",
   "version": "6.1.1",
-  "description": "BeatWave — free, ad-free, open-source music player for Android, PC and the web (website, web player and site configuration build).",
+  "description": "BeatWave — free, ad-free, open-source music player for Android, PC and the web (website, web player and serverless API).",
   "scripts": {
-    "build": "node build-config.js",
-    "config": "node build-config.js",
+    "build": "echo No frontend config generated.",
     "serve": "node serve.js"
   },
   "license": "GPL-3.0-only"
