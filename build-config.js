@@ -5,34 +5,20 @@ const { loadEnv } = require('./lib/env');
 
 const env = loadEnv();
 
-function parseJsonEnv(value) {
-  if (!value) return null;
-  try {
-    const parsed = JSON.parse(value);
-    return parsed && typeof parsed === 'object' ? parsed : null;
-  } catch {
-    return null;
-  }
-}
-
-const combined = parseJsonEnv(env.FIREBASE_CONFIGS);
-const fallbackFirebase = (combined && combined.firebaseConfig) || combined || {};
-const fallbackFirestore = (combined && combined.firestore) || {};
-
 const firebaseConfig = {
-  authDomain: env.FIREBASE_AUTH_DOMAIN || fallbackFirebase.authDomain || '',
-  projectId: env.FIREBASE_PROJECT_ID || fallbackFirebase.projectId || '',
-  storageBucket: env.FIREBASE_STORAGE_BUCKET || fallbackFirebase.storageBucket || '',
-  messagingSenderId: env.FIREBASE_MESSAGING_SENDER_ID || fallbackFirebase.messagingSenderId || '',
-  appId: env.FIREBASE_APP_ID || fallbackFirebase.appId || '',
-  measurementId: env.FIREBASE_MEASUREMENT_ID || fallbackFirebase.measurementId || '',
+  authDomain: env.FIREBASE_AUTH_DOMAIN || '',
+  projectId: env.FIREBASE_PROJECT_ID || '',
+  storageBucket: env.FIREBASE_STORAGE_BUCKET || '',
+  messagingSenderId: env.FIREBASE_MESSAGING_SENDER_ID || '',
+  appId: env.FIREBASE_APP_ID || '',
+  measurementId: env.FIREBASE_MEASUREMENT_ID || '',
 };
 
 const configs = {
   firebaseConfig,
   firestore: {
-    collection: env.FIRESTORE_CONFIG_COLLECTION || fallbackFirestore.collection || 'beatwave',
-    doc: env.FIRESTORE_CONFIG_DOC || fallbackFirestore.doc || 'site_config',
+    collection: env.FIRESTORE_CONFIG_COLLECTION || 'beatwave',
+    doc: env.FIRESTORE_CONFIG_DOC || 'site_config',
   },
 };
 

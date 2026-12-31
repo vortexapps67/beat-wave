@@ -31,7 +31,6 @@ jobs:
 
       - name: Generate public config.js
         env:
-          FIREBASE_CONFIGS: ${{ secrets.FIREBASE_CONFIGS }}
           FIREBASE_AUTH_DOMAIN: ${{ vars.FIREBASE_AUTH_DOMAIN }}
           FIREBASE_PROJECT_ID: ${{ vars.FIREBASE_PROJECT_ID }}
           FIREBASE_STORAGE_BUCKET: ${{ vars.FIREBASE_STORAGE_BUCKET }}
