@@ -1,49 +1,47 @@
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
+const { loadEnv } = require('./lib/env');
 
-const envPath = path.join(__dirname, '.env');
-const env = { ...process.env };
+const env = loadEnv();
 
-if (fs.existsSync(envPath)) {
-  const content = fs.readFileSync(envPath, 'utf8');
-  content.split(/\r?\n/).forEach((line) => {
-    const trimmed = line.trim();
-    if (!trimmed || trimmed.startsWith('#')) return;
-    const eqIdx = trimmed.indexOf('=');
-    if (eqIdx === -1) return;
-    const key = trimmed.slice(0, eqIdx).trim();
-    let val = trimmed.slice(eqIdx + 1).trim();
-    if ((val.startsWith("'") && val.endsWith("'")) || (val.startsWith('"') && val.endsWith('"'))) {
-      val = val.slice(1, -1);
-    }
-    env[key] = val;
-  });
+function parseJsonEnv(value) {
+  if (!value) return null;
+  try {
+    const parsed = JSON.parse(value);
+    return parsed && typeof parsed === 'object' ? parsed : null;
+  } catch {
+    return null;
+  }
 }
 
+const combined = parseJsonEnv(env.FIREBASE_CONFIGS);
+const fallbackFirebase = (combined && combined.firebaseConfig) || combined || {};
+const fallbackFirestore = (combined && combined.firestore) || {};
+
 const firebaseConfig = {
-  apiKey: env.FIREBASE_API_KEY || '',
-  authDomain: env.FIREBASE_AUTH_DOMAIN || '',
-  projectId: env.FIREBASE_PROJECT_ID || '',
-  storageBucket: env.FIREBASE_STORAGE_BUCKET || '',
-  messagingSenderId: env.FIREBASE_MESSAGING_SENDER_ID || '',
-  appId: env.FIREBASE_APP_ID || '',
-  measurementId: env.FIREBASE_MEASUREMENT_ID || '',
+  authDomain: env.FIREBASE_AUTH_DOMAIN || fallbackFirebase.authDomain || '',
+  projectId: env.FIREBASE_PROJECT_ID || fallbackFirebase.projectId || '',
+  storageBucket: env.FIREBASE_STORAGE_BUCKET || fallbackFirebase.storageBucket || '',
+  messagingSenderId: env.FIREBASE_MESSAGING_SENDER_ID || fallbackFirebase.messagingSenderId || '',
+  appId: env.FIREBASE_APP_ID || fallbackFirebase.appId || '',
+  measurementId: env.FIREBASE_MEASUREMENT_ID || fallbackFirebase.measurementId || '',
 };
 
 const configs = {
   firebaseConfig,
   firestore: {
-    collection: env.FIRESTORE_CONFIG_COLLECTION || 'beatwave',
-    doc: env.FIRESTORE_CONFIG_DOC || 'site_config',
+    collection: env.FIRESTORE_CONFIG_COLLECTION || fallbackFirestore.collection || 'beatwave',
+    doc: env.FIRESTORE_CONFIG_DOC || fallbackFirestore.doc || 'site_config',
   },
-  youtubeApiKeys: (env.YOUTUBE_API_KEYS || '')
-    .split(',')
-    .map((k) => k.trim())
-    .filter(Boolean),
 };
+
+if (env.ADMIN_PASSWORD) {
+  configs.adminPasswordHash = crypto.createHash('sha256').update(String(env.ADMIN_PASSWORD)).digest('hex');
+}
 
 const configJsContent = `window.firebaseConfigs = ${JSON.stringify(configs, null, 2)};\nconst firebaseConfigs = window.firebaseConfigs;\n`;
 fs.writeFileSync(path.join(__dirname, 'config.js'), configJsContent, 'utf8');
 fs.writeFileSync(path.join(__dirname, 'config.json'), JSON.stringify(configs, null, 2) + '\n', 'utf8');
 
-console.log('Generated config.js and config.json (Firebase Auth + Cloud Firestore).');
+console.log('Generated public config.js and config.json (no API keys).');

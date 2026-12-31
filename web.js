@@ -1,8 +1,3 @@
-let keys = (typeof firebaseConfigs !== 'undefined' && Array.isArray(firebaseConfigs.youtubeApiKeys))
-    ? firebaseConfigs.youtubeApiKeys.slice()
-    : [];
-let keyIndex = 0;
-
 let db = null;
 let adminDb = null;
 
@@ -61,15 +56,24 @@ async function fetchGithubDownloads() {
     }
 }
 
-if (typeof firebaseConfigs !== 'undefined') {
-    const adminApp = firebase.initializeApp(firebaseConfigs.adminConfig, "adminApp");
-    adminDb = adminApp.database();
-    setupAdminListenersAndUI();
-
-    const playerApp = firebase.initializeApp(firebaseConfigs.playerConfig);
-    db = playerApp.database();
-} else {
-    console.error("Firebase configurations not found! Ensure config.js is loaded.");
+if (typeof firebase !== 'undefined' && typeof firebaseConfigs !== 'undefined') {
+    try {
+        if (firebaseConfigs.adminConfig && firebaseConfigs.adminConfig.databaseURL) {
+            const adminApp = firebase.apps.find(app => app.name === 'adminApp') || firebase.initializeApp(firebaseConfigs.adminConfig, "adminApp");
+            adminDb = adminApp.database();
+            setupAdminListenersAndUI();
+        }
+    } catch (e) {
+        console.warn("Admin Firebase unavailable:", e);
+    }
+    try {
+        if (firebaseConfigs.playerConfig && firebaseConfigs.playerConfig.databaseURL) {
+            const playerApp = firebase.apps.find(app => app.name === '[DEFAULT]') || firebase.initializeApp(firebaseConfigs.playerConfig);
+            db = playerApp.database();
+        }
+    } catch (e) {
+        console.warn("Player Firebase unavailable:", e);
+    }
 }
 
 function showLiveToast(message) {
@@ -213,14 +217,6 @@ function setupAdminListenersAndUI() {
         }
     });
 
-    adminDb.ref('apiKeys').on('value', snapshot => {
-        const dbKeys = snapshot.val();
-        if (dbKeys) {
-            keys = Object.values(dbKeys);
-            keyIndex = 0;
-        }
-    });
-
     adminDb.ref('featuredCatalog').on('value', snapshot => {
         const tracks = snapshot.val();
         const shelf = document.getElementById('featuredShelf');
@@ -339,39 +335,6 @@ window.deleteFeaturedTrack = function(key) {
         .catch(err => alert("Error deleting track: " + err.message));
 };
 
-function setupApiKeysListener() {
-    if (!adminDb) return;
-    adminDb.ref('apiKeys').on('value', snapshot => {
-        const keysVal = snapshot.val();
-        const listContainer = document.getElementById('admin-keys-list');
-        if (!listContainer) return;
-
-        if (!keysVal) {
-            listContainer.innerHTML = '<p class="text-xs text-zinc-500 font-bold py-4 text-center">Using fallback hardcoded API keys.</p>';
-            return;
-        }
-
-        let listHtml = '';
-        Object.keys(keysVal).forEach(index => {
-            const keyString = keysVal[index];
-            const masked = keyString.substring(0, 8) + '...' + keyString.substring(keyString.length - 6);
-            listHtml += `
-                <div class="admin-list-item">
-                    <span>🔑 Key: <strong>${masked}</strong></span>
-                    <button onclick="deleteApiKey('${index}')">Remove</button>
-                </div>
-            `;
-        });
-        listContainer.innerHTML = listHtml;
-    });
-}
-
-window.deleteApiKey = function(index) {
-    if (!adminDb) return;
-    adminDb.ref('apiKeys/' + index).remove()
-        .catch(err => alert("Error removing key: " + err.message));
-};
-
 function setupAdminModalHandlers() {
     const adminModal = document.getElementById('admin-modal');
     const loginBtn = document.getElementById('admin-login-btn');
@@ -422,7 +385,6 @@ function setupAdminModalHandlers() {
             setupTabNavigation();
             setupCastMonitorListener();
             setupFeaturedCatalogListener();
-            setupApiKeysListener();
         } else {
             errorNode.innerText = 'Access Denied: Invalid Password';
         }
@@ -480,19 +442,6 @@ function setupAdminModalHandlers() {
             document.getElementById('admin-music-artist').value = '';
             document.getElementById('admin-music-arturl').value = '';
             alert("Track added successfully!");
-        }).catch(err => alert("Error: " + err.message));
-    });
-
-    const addKeyBtn = document.getElementById('admin-key-add-btn');
-    addKeyBtn.addEventListener('click', () => {
-        if (!adminDb) return;
-        const keyInput = document.getElementById('admin-key-input');
-        const newKey = keyInput.value.trim();
-        if (!newKey) return;
-
-        adminDb.ref('apiKeys').push(newKey).then(() => {
-            keyInput.value = '';
-            alert("API key added!");
         }).catch(err => alert("Error: " + err.message));
     });
 
@@ -567,29 +516,19 @@ let syncIgnoreRemoteLoop = false;
 let currentPlayingId = null;
 
 async function fetchWithRetry(url) {
-    try {
-        const currentKey = keys[keyIndex];
-        const targetUrl = url.replace(/key=[^&]+/, `key=${currentKey}`);
-        const response = await fetch(targetUrl);
-        const data = await response.json();
-        if (data.error && (data.error.errors[0].reason === 'quotaExceeded' || data.error.code === 400 || data.error.code === 403)) {
-            console.warn(`Key #${keyIndex + 1} threshold reached. Rotating fallback layers...`);
-            if (keyIndex < keys.length - 1) {
-                keyIndex++;
-                return fetchWithRetry(url);
-            } else {
-                throw new Error("All API manifestations exhausted.");
-            }
+    for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+            const response = await fetch(url, { cache: 'no-store' });
+            if (response.ok) return await response.json();
+            if (attempt === 0 && (response.status === 429 || response.status >= 500)) continue;
+            return null;
+        } catch (error) {
+            if (attempt === 0) continue;
+            console.error("Fetch instance mismatch:", error);
+            return null;
         }
-        return data;
-    } catch (error) {
-        console.error("Fetch instance mismatch:", error);
-        if (keyIndex < keys.length - 1) {
-            keyIndex++;
-            return fetchWithRetry(url);
-        }
-        return null;
     }
+    return null;
 }
 
 function initConnect() {
@@ -858,7 +797,7 @@ window.advanceQueueNext = function() {
 async function triggerAutoplayDiscoveryContext() {
     if (playQueueArray.length === 0) return;
     const sampleSeed = playQueueArray[activeQueueIndex >= 0 ? activeQueueIndex : playQueueArray.length - 1];
-    const queryUrl = `https://www.googleapis.com/youtube/v3/search?part=snippet&maxResults=5&q=${encodeURIComponent(sampleSeed.a + " music alternative")}&type=video&key=${keys[0]}`;
+    const queryUrl = `/api/youtube?maxResults=5&q=${encodeURIComponent(sampleSeed.a + " music alternative")}`;
     const responseData = await fetchWithRetry(queryUrl);
     if (responseData && responseData.items && responseData.items.length > 0) {
         const structuralItem = responseData.items[Math.floor(Math.random() * responseData.items.length)];
@@ -918,7 +857,7 @@ window.triggerPageSearch = async function() {
 
     const grid = document.getElementById('searchGrid');
     grid.innerHTML = '<div class="col-span-full py-20 text-center"><i class="fa-solid fa-circle-notch fa-spin text-4xl text-white"></i></div>';
-    const data = await fetchWithRetry(`https://www.googleapis.com/youtube/v3/search?part=snippet&maxResults=18&q=${encodeURIComponent(query)}&type=video&key=${keys[keyIndex]}`);
+    const data = await fetchWithRetry(`/api/youtube?maxResults=18&q=${encodeURIComponent(query)}`);
     if (data && data.items) render(data.items, 'searchGrid');
     else grid.innerHTML = '<p class="col-span-full text-center text-zinc-500">Service threshold timed out. Verify rotation manifest.</p>';
 }
@@ -1535,7 +1474,7 @@ window.onload = async () => {
         if(loader) loader.classList.add('fade-out');
     }, 100);
 
-    fetchWithRetry(`https://www.googleapis.com/youtube/v3/search?part=snippet&maxResults=12&q=trending+music&type=video&key=${keys[0]}`)
+    fetchWithRetry(`/api/youtube?maxResults=12&q=${encodeURIComponent('trending music')}`)
         .then(data => {
             if (data && data.items) render(data.items, 'trendingGrid');
         });

@@ -80,17 +80,15 @@ function initProgressBarEngine(onComplete) {
 
 let adminDb = null;
 
-if (typeof firebaseConfigs !== 'undefined') {
+if (typeof firebase !== 'undefined' && typeof firebaseConfigs !== 'undefined' && firebaseConfigs.adminConfig && firebaseConfigs.adminConfig.databaseURL) {
     try {
-        const adminApp = firebase.initializeApp(firebaseConfigs.adminConfig, "adminApp");
+        const adminApp = firebase.apps.find(app => app.name === 'adminApp') || firebase.initializeApp(firebaseConfigs.adminConfig, "adminApp");
         adminDb = adminApp.database();
         setupDatabaseListeners();
         setupAdminModalHandlers();
     } catch (e) {
-        console.error("Firebase init failed:", e);
+        console.warn("Admin Firebase unavailable:", e);
     }
-} else {
-    console.error("Firebase configurations not found! Ensure config.js is loaded.");
 }
 
 function showLiveToast(message) {
@@ -332,38 +330,6 @@ window.deleteFeaturedTrack = function (key) {
         .catch(err => alert("Error deleting track: " + err.message));
 };
 
-function setupApiKeysListener() {
-    if (!adminDb) return;
-    adminDb.ref('apiKeys').on('value', snapshot => {
-        const keys = snapshot.val();
-        const listContainer = document.getElementById('admin-keys-list');
-        if (!listContainer) return;
-
-        if (!keys) {
-            listContainer.innerHTML = '<p>Using fallback hardcoded API keys.</p>';
-            return;
-        }
-
-        let html = '';
-        Object.keys(keys).forEach(index => {
-            const keyString = keys[index];
-            const masked = keyString.substring(0, 8) + '...' + keyString.substring(keyString.length - 6);
-            html += `
-                <div class="admin-list-item">
-                    <span>🔑 Key: <strong>${masked}</strong></span>
-                    <button onclick="deleteApiKey('${index}')">Remove</button>
-                </div>
-            `;
-        });
-        listContainer.innerHTML = html;
-    });
-}
-window.deleteApiKey = function (index) {
-    if (!adminDb) return;
-    adminDb.ref('apiKeys/' + index).remove()
-        .catch(err => alert("Error removing key: " + err.message));
-};
-
 function setupAdminModalHandlers() {
     const adminModal = document.getElementById('admin-modal');
     if (!adminModal) return;
@@ -411,7 +377,6 @@ function setupAdminModalHandlers() {
             setupTabNavigation();
             setupCastMonitorListener();
             setupFeaturedCatalogListener();
-            setupApiKeysListener();
         } else {
             errorNode.innerText = 'Access Denied: Invalid Password';
         }
@@ -463,17 +428,6 @@ function setupAdminModalHandlers() {
             ['admin-music-videoid', 'admin-music-title', 'admin-music-artist', 'admin-music-arturl']
                 .forEach(id => document.getElementById(id).value = '');
             alert("Track added successfully!");
-        }).catch(err => alert("Error: " + err.message));
-    });
-
-    document.getElementById('admin-key-add-btn').addEventListener('click', () => {
-        if (!adminDb) return;
-        const keyInput = document.getElementById('admin-key-input');
-        const newKey = keyInput.value.trim();
-        if (!newKey) return;
-        adminDb.ref('apiKeys').push(newKey).then(() => {
-            keyInput.value = '';
-            alert("API key added!");
         }).catch(err => alert("Error: " + err.message));
     });
 

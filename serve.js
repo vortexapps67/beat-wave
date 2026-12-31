@@ -3,8 +3,12 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
 import { spawn } from 'node:child_process';
 import { stripVTControlCharacters } from 'node:util';
+
+const require = createRequire(import.meta.url);
+const { handleApiRequest } = require('./lib/server-api.js');
 
 const VERSION = "5.0.2";
 const argv = process.argv.slice(2);
@@ -161,10 +165,15 @@ async function main() {
   const server = http.createServer(async (req, res) => {
     const started = performance.now(); res.once('finish', () => record(req,res,started));
     const respond = (status, text) => { res.writeHead(status, {'Content-Type':'text/plain; charset=utf-8'}); res.end(req.method === 'HEAD' ? undefined : text); };
-    if (!['GET','HEAD'].includes(req.method)) { res.setHeader('Allow','GET, HEAD'); respond(405,'Method not allowed'); return; }
     let pathname;
     try { pathname = decodeURIComponent((req.url || '/').split('?')[0]); if (!pathname.startsWith('/') || pathname.includes('\0') || pathname.includes('\\')) throw new Error(); }
     catch { respond(400,'Invalid request path'); return; }
+    if (pathname === '/api/youtube' || pathname === '/api/youtube/search' || pathname === '/api/admin-auth') {
+      await handleApiRequest(req, res, pathname);
+      return;
+    }
+    if (pathname.split('/').some(segment => segment.startsWith('.'))) { respond(404,'Not found'); return; }
+    if (!['GET','HEAD'].includes(req.method)) { res.setHeader('Allow','GET, HEAD'); respond(405,'Method not allowed'); return; }
     const requested = path.resolve(root, '.' + pathname);
     if (!inside(requested)) { respond(403,'Forbidden'); return; }
     if (/^\/(?:subpages\/)?pricing(?:\.html)?\/?$/i.test(pathname)) {

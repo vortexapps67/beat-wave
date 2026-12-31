@@ -1,4 +1,4 @@
-name: Deploy BeatWave with Secure Config
+name: Deploy BeatWave
 
 on:
   push:
@@ -29,25 +29,15 @@ jobs:
         with:
           node-version: 20
 
-      - name: Generate config.js from GitHub Secrets
+      - name: Generate public config.js
         env:
           FIREBASE_CONFIGS: ${{ secrets.FIREBASE_CONFIGS }}
-          FIREBASE_ADMIN_API_KEY: ${{ secrets.FIREBASE_ADMIN_API_KEY }}
-          FIREBASE_ADMIN_AUTH_DOMAIN: ${{ secrets.FIREBASE_ADMIN_AUTH_DOMAIN }}
-          FIREBASE_ADMIN_DATABASE_URL: ${{ secrets.FIREBASE_ADMIN_DATABASE_URL }}
-          FIREBASE_ADMIN_PROJECT_ID: ${{ secrets.FIREBASE_ADMIN_PROJECT_ID }}
-          FIREBASE_ADMIN_STORAGE_BUCKET: ${{ secrets.FIREBASE_ADMIN_STORAGE_BUCKET }}
-          FIREBASE_ADMIN_MESSAGING_SENDER_ID: ${{ secrets.FIREBASE_ADMIN_MESSAGING_SENDER_ID }}
-          FIREBASE_ADMIN_APP_ID: ${{ secrets.FIREBASE_ADMIN_APP_ID }}
-          FIREBASE_ADMIN_MEASUREMENT_ID: ${{ secrets.FIREBASE_ADMIN_MEASUREMENT_ID }}
-          FIREBASE_PLAYER_API_KEY: ${{ secrets.FIREBASE_PLAYER_API_KEY }}
-          FIREBASE_PLAYER_AUTH_DOMAIN: ${{ secrets.FIREBASE_PLAYER_AUTH_DOMAIN }}
-          FIREBASE_PLAYER_DATABASE_URL: ${{ secrets.FIREBASE_PLAYER_DATABASE_URL }}
-          FIREBASE_PLAYER_PROJECT_ID: ${{ secrets.FIREBASE_PLAYER_PROJECT_ID }}
-          FIREBASE_PLAYER_STORAGE_BUCKET: ${{ secrets.FIREBASE_PLAYER_STORAGE_BUCKET }}
-          FIREBASE_PLAYER_MESSAGING_SENDER_ID: ${{ secrets.FIREBASE_PLAYER_MESSAGING_SENDER_ID }}
-          FIREBASE_PLAYER_APP_ID: ${{ secrets.FIREBASE_PLAYER_APP_ID }}
-          YOUTUBE_API_KEYS: ${{ secrets.YOUTUBE_API_KEYS }}
+          FIREBASE_AUTH_DOMAIN: ${{ vars.FIREBASE_AUTH_DOMAIN }}
+          FIREBASE_PROJECT_ID: ${{ vars.FIREBASE_PROJECT_ID }}
+          FIREBASE_STORAGE_BUCKET: ${{ vars.FIREBASE_STORAGE_BUCKET }}
+          FIREBASE_MESSAGING_SENDER_ID: ${{ vars.FIREBASE_MESSAGING_SENDER_ID }}
+          FIREBASE_APP_ID: ${{ vars.FIREBASE_APP_ID }}
+          FIREBASE_MEASUREMENT_ID: ${{ vars.FIREBASE_MEASUREMENT_ID }}
         run: node build-config.js
 
       - name: Setup Pages

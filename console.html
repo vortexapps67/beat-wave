@@ -52,7 +52,7 @@
 
     <main class="workspace">
       <div id="db-callout" class="db-callout" hidden>
-        <strong>Local preview mode:</strong> Add your Firebase project keys (<code>FIREBASE_API_KEY</code>, <code>FIREBASE_PROJECT_ID</code>) in <code>.env</code> and run <code>node build-config.js</code> to enable Firebase Auth &amp; Cloud Firestore.
+        <strong>Local preview mode:</strong> Set <code>FIREBASE_PROJECT_ID</code> for the public config and the server-only <code>FIREBASE_API_KEY</code> in <code>.env</code>, then run <code>node build-config.js</code> and <code>npm run serve</code> to enable admin sign-in and Cloud Firestore sync.
       </div>
 
       <section class="panel" aria-labelledby="h-identity">

@@ -5,6 +5,7 @@ Disallow: /node_modules/
 Disallow: /console.html
 Disallow: /config.js
 Disallow: /config.json
+Disallow: /api/
 
 Sitemap: https://beatwave.de5.net/sitemap.xml
 

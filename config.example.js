@@ -1,8 +1,6 @@
 
-
 const firebaseConfigs = {
   firebaseConfig: {
-    apiKey: "YOUR_FIREBASE_API_KEY",
     authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
     projectId: "YOUR_PROJECT_ID",
     storageBucket: "YOUR_PROJECT_ID.firebasestorage.app",
@@ -13,6 +11,5 @@ const firebaseConfigs = {
   firestore: {
     collection: "beatwave",
     doc: "site_config"
-  },
-  youtubeApiKeys: []
+  }
 };

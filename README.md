@@ -94,7 +94,14 @@ The static pages (`index.html`, `web.html`, `sync.html`, legal and help pages) n
 npm run serve
 ```
 
-`config.js` is generated at build time from environment variables — it is not committed. On Vercel the build command is `npm run build` (`node build-config.js`), which reads `FIREBASE_CONFIGS` or the individual `FIREBASE_*` keys and an optional `ADMIN_PASSWORD`. Copy `.env.example` to `.env` for local builds. `build-config.js` hashes `ADMIN_PASSWORD` with SHA-256 and writes only the hash into `config.js` for the on-site settings dashboard; the plaintext never reaches the browser.
+`config.js` and `config.json` are generated at build time from public environment variables — they are not committed and contain no API keys. On Vercel the build command is `npm run build` (`node build-config.js`), which reads `FIREBASE_PROJECT_ID`, `FIREBASE_AUTH_DOMAIN`, `FIREBASE_STORAGE_BUCKET`, `FIREBASE_MESSAGING_SENDER_ID`, `FIREBASE_APP_ID`, `FIREBASE_MEASUREMENT_ID`, `FIRESTORE_CONFIG_COLLECTION` and `FIRESTORE_CONFIG_DOC`. Copy `.env.example` to `.env` for local builds. If `ADMIN_PASSWORD` is set, `build-config.js` writes only its SHA-256 hash as `adminPasswordHash` for the on-site settings overlay; the plaintext never reaches the browser.
+
+Server-only secrets are never written to the frontend. Add these to Vercel (or `.env` for `npm run serve`):
+
+- `FIREBASE_API_KEY` — used only by the `/api/admin-auth` function for Firebase Auth sign-in and token refresh.
+- `YOUTUBE_API_KEYS` — comma-separated YouTube Data API keys used only by the `/api/youtube` function for server-side key rotation.
+
+The web player calls `/api/youtube` and the admin console calls `/api/admin-auth`; neither key appears in `config.js`, `config.json`, HTML or client JavaScript. These routes run as Vercel serverless functions (`api/*.js`) and are mirrored by `serve.js` for local preview. GitHub Pages only serves static files, so `/api/*` requires Vercel or `npm run serve`.
 
 `tw.css` is compiled from `tailwind.config.js` and `tailwind.input.css` for `web.html` and `sync.html`:
 
@@ -104,31 +111,12 @@ npx tailwindcss@3.4.17 -c tailwind.config.js -i ./tailwind.input.css -o ./tw.css
 
 ## Security
 
-The settings dashboard in `beatwave-admin.js` unlocks in the browser by comparing the SHA-256 of the passcode with `adminPasswordHash` from `config.js`. That keeps the passcode out of the shipped code, but it does **not** protect the database: the dashboard writes to Firebase Realtime Database with the public web config, so anyone who knows the database URL can write directly unless rules reject anonymous writes. Real access control must be enforced in Firebase:
-
-- Restrict writes to the configuration keys (`announcementActive`, `announcement`, `tickerLink`, `downloadText`, `downloadLink`, `releaseSubtext`, `repoUrl`, `pcUrl`, `pcRepoUrl`, `supportEmail`) to authenticated admin users (`auth != null`), or move writes to a serverless function that verifies the admin credential.
-- Keep read access limited to the keys the site actually displays. Rules along these lines (not deployed by this repository):
-
-```json
-{
-  "rules": {
-    ".read": false,
-    ".write": false,
-    "announcementActive": { ".read": true, ".write": "auth != null" },
-    "announcement": { ".read": true, ".write": "auth != null" },
-    "tickerLink": { ".read": true, ".write": "auth != null" },
-    "downloadText": { ".read": true, ".write": "auth != null" },
-    "downloadLink": { ".read": true, ".write": "auth != null" },
-    "releaseSubtext": { ".read": true, ".write": "auth != null" },
-    "repoUrl": { ".read": true, ".write": "auth != null" },
-    "pcUrl": { ".read": true, ".write": "auth != null" },
-    "pcRepoUrl": { ".read": true, ".write": "auth != null" },
-    "supportEmail": { ".read": true, ".write": "auth != null" }
-  }
-}
-```
-
-- Rotate the Firebase web API keys and any previously exposed admin password; API keys and the old passcode were public in earlier commits or client code.
+- Public client config (`config.js`, `config.json`) contains only non-secret Firebase identifiers, Firestore paths and an optional SHA-256 hash of the on-site settings passcode. No API keys are generated into frontend files.
+- The web player's YouTube search runs through `/api/youtube`; the server holds and rotates `YOUTUBE_API_KEYS`.
+- The admin console (`console.html`) signs in through `/api/admin-auth`, which proxies Firebase Auth using the server-only `FIREBASE_API_KEY`. Firestore writes then use the returned ID token, so `firestore.rules` enforces authenticated writes.
+- The floating settings overlay in `beatwave-admin.js` is local-only (passcode hash unlock and `localStorage` edits). Use the admin console for live changes.
+- `firestore.rules` allows public reads of `beatwave/site_config` and `team`, and requires an authenticated, email-verified user for writes. Deploy the rules in Firebase Console.
+- Rotate the Firebase web API key, every YouTube Data API key that was previously shipped in the browser, and any previously exposed admin password. Those credentials were public in earlier commits or client code.
 
 ## Privacy
 

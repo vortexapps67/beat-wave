@@ -1,9 +1,9 @@
 # Environment files
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
 
-# Generated config files (contain secrets)
+# Generated public config files
 config.js
 config.json
 
