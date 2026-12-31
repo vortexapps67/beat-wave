@@ -1,36 +1,72 @@
 # BeatWave
 
-> BeatWave is a free, open-source (GPL-3.0) music player by VortexApps. It streams music from YouTube Music without ads on Android, Windows PC, and in a web browser. No account is required.
+> BeatWave is a free, open-source (GPL-3.0), ad-free music player by VortexApps for Android, Windows PC and the web. It streams music from YouTube Music without ads and requires no account. Word-synced lyrics, offline downloads, lossless local playback, Listen Together rooms and a browser web player are included.
 
 ## At a glance
 
-- **Developer**: VortexApps, Patna, India (Akshansh Sinha, Aarav Sharma, Aarav Singh, Arshh)
-- **License**: GPL-3.0
-- **Current versions**: Android v6.1.1 · Windows PC v2.0.0 · Web player (always current)
-- **Price**: free, no paid tier, no ads
-- **Account**: none required
-- **Stack**: Kotlin (Android & PC); HTML, CSS, JavaScript, Three.js (3D website & web player); Cloud Firestore (single Firebase project `beatwave-web`) for site configuration and team roster
+- Developer: VortexApps, Patna, Bihar, India
+- License: GPL-3.0
+- Price: free, no paid tier, no ads, no tracking
+- Account: none required
+- Current versions: Android v6.1.1, Windows PC v3.0.1, Web player (always current)
+- Android package: beatwave-v6.1.1-gms.apk (63.30 MB, published 18 October 2026)
+- Windows installer: beatwavepc-setup.exe (221.16 MB, published 31 December 2026)
+- PC requirements: 300MB+ of free space and the ability to run beatwavepc-setup.exe
+- Stack: Kotlin (Android and PC); HTML, CSS, JavaScript and Three.js (website and web player); Firebase Authentication and Cloud Firestore (site configuration and team roster)
 
 ## Platforms
 
-- **Android app**: Android 8.0+ with ad-free streaming, word-synced lyrics, gapless playback, crossfade, offline downloads, local FLAC (16/24-bit), MP3 & WAV playback, podcasts, Listen Together, Spotify playlist import, BeatWave Find, and data saver mode.
-- **Windows PC app**: native desktop player with ad-free playback and zero clutter.
-- **Web player**: instant browser streaming with search, queue, synced lyrics, and cast rooms. No install and no account.
+- Android app: Android 8.0 (API 26) or newer. Ad-free streaming, word-synced lyrics, gapless playback, crossfade, offline downloads, local FLAC (16/24-bit), MP3 and WAV playback, podcasts, Listen Together, Spotify playlist import, BeatWave Find and Data Saver.
+- Windows PC app: native desktop player with a full BeatWave redesign, looping 9-bar logo, BeatWave themes and lyrics styles, Spotify and YouTube Music sign-in, and an Inno Setup installer with per-user install to %LOCALAPPDATA%\BeatWave PC plus Update/Repair detection.
+- Web player: browser streaming with search, queue, synced lyrics, cast rooms and no install or account.
+
+## Next update dates
+
+The download page and release notes page show the planned next update date for BeatWave App (Android), BeatWave Web Player and BeatWave PC. Dates are configured in the admin console and display as ??? when not announced.
+
+- Next updates: https://beatwave.de5.net/download.html#next-updates
+- Next updates (release notes): https://beatwave.de5.net/updates.html#next-updates
+
+## Installation
+
+- Android: download beatwave-v6.1.1-gms.apk, allow installs from the browser or file manager when prompted, open the APK and confirm the install. Updates install over the existing app. A FOSS build without Google Play Services can be compiled from source; prebuilt FOSS APKs are not published.
+- Windows PC: download beatwavepc-setup.exe, run it, choose to install for all users or only you, and follow the prompts. Windows SmartScreen may ask for confirmation because the installer is not code-signed; verify the SHA-256 checksum first.
+- Web player: open https://beatwave.de5.net/web.html in a current browser. Nothing to install.
 
 ## Links
 
 - Home: https://beatwave.de5.net/
 - Web player: https://beatwave.de5.net/web.html
-- Sync / cast rooms: https://beatwave.de5.net/sync.html
+- Sync and cast rooms: https://beatwave.de5.net/sync.html
 - Download: https://beatwave.de5.net/download.html
 - Features: https://beatwave.de5.net/features.html
-- Release notes: https://beatwave.de5.net/updates.html
+- Release notes and updates: https://beatwave.de5.net/updates.html
 - Help centre: https://beatwave.de5.net/help.html
 - Developers (VortexApps): https://beatwave.de5.net/developers.html
+- Credits: https://beatwave.de5.net/credits.html
 - Privacy Policy: https://beatwave.de5.net/privacy-policy.html
 - Terms: https://beatwave.de5.net/terms.html
 - Sitemap: https://beatwave.de5.net/sitemap.xml
+- LLMs full reference: https://beatwave.de5.net/llms-full.txt
 - Android source: https://github.com/vortexapps67/BeatWave
-- PC source: https://github.com/vortexapps67/beatwavepc
+- Android releases: https://github.com/vortexapps67/BeatWave/releases/latest
+- PC source: https://github.com/arshhpersonal18/beatwave-pc
+- PC releases: https://github.com/arshhpersonal18/beatwave-pc/releases/latest
 - PC site: https://beatwavepc.vercel.app
+- Studio: https://vortexapps.vercel.app
+- Discord: https://discord.gg/spbuDTePSR
+- Instagram: https://instagram.com/vortex.apps
 - Contact: beatwave@gmail.com
+
+## Credits and inspiration
+
+- Convx inspired the Android direction for BeatWave: https://cosmictaser.de5.net/convx
+- Bitchord inspired the PC direction for BeatWave: https://bitchord.kushagrasingh.in/
+- Credits to Devs lists the VortexApps developers and their BeatWave contributions live from Firebase Firestore: https://beatwave.de5.net/credits.html#devs
+- Special thanks to open-source projects: Metrolist and Vivi Music (foundational inspiration and architecture reference), ArchiveTune (Material You UI inspiration), Better Lyrics (lyrics enhancement and synchronisation), SimpMusic (lyrics implementation reference), Music Recognizer (audio recognition for BeatWave Find), Flow (AI queue generation engine for AI Hub) and zemer-cipher (YouTube cipher deobfuscation and PoToken generation).
+
+## Not supported
+
+- No iOS or iPadOS app and no macOS or Linux desktop app; use the web player in a browser on those systems.
+- Offline downloads and local file playback are Android-only; the PC and web players need an internet connection.
+- BeatWave is not distributed on Google Play or the App Store.

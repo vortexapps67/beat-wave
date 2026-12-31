@@ -1,14 +1,8 @@
-/* ============================================================
-   BeatWave — Shared Design System v4 (Monochrome Edition)
-   "Obsidian Mono" — pure black canvas, white type,
-   single neutral accent. NO GRADIENTS.
-   ============================================================ */
 
-/* ============================================================
-   1. Tokens — Dark (default)
-   ============================================================ */
+
+
 :root {
-    /* Canvas — pure black */
+    
     color-scheme: dark;
     --bg:            #000000;
     --bg-deep:       #000000;
@@ -18,23 +12,23 @@
     --bg-glass:      rgba(0, 0, 0, 0.85);
     --bg-inset:      rgba(255, 255, 255, 0.02);
 
-    /* Text */
+    
     --text-hi:  #ffffff;
     --text-mid: #a0a0a0;
     --text-lo:  #606060;
 
-    /* Lines / borders */
+    
     --line:      rgba(255, 255, 255, 0.10);
     --line-soft: rgba(255, 255, 255, 0.05);
     --line-hi:   rgba(255, 255, 255, 0.20);
 
-    /* Single signature accent — neutral white */
+    
     --accent:       #ffffff;
     --accent-soft:  rgba(255, 255, 255, 0.12);
     --accent-line:  rgba(255, 255, 255, 0.30);
     --accent-contrast: #000000;
 
-    /* Legacy aliases — mapped to neutral */
+    
     --violet:       #ffffff;
     --violet-soft:  #cccccc;
     --violet-deep:  #999999;
@@ -46,7 +40,7 @@
     --discord:      #ffffff;
     --pink:         #ffffff;
 
-    /* Radii */
+    
     --r-sm:   10px;
     --r-md:   14px;
     --r-lg:   18px;
@@ -54,7 +48,7 @@
     --r-2xl:  32px;
     --r-full: 999px;
 
-    /* Elevation — neutral */
+    
     --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.5);
     --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.45);
     --shadow-md: 0 14px 38px -8px rgba(0, 0, 0, 0.7);
@@ -62,10 +56,10 @@
     --shadow-accent: 0 14px 44px -14px rgba(255, 255, 255, 0.15);
     --shadow-cyan:   0 14px 44px -14px rgba(255, 255, 255, 0.1);
 
-    /* Inner hairline used by every glass surface */
+    
     --inset-hair: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 
-    /* Motion */
+    
     --ease:       cubic-bezier(0.22, 0.61, 0.36, 1);
     --ease-out:   cubic-bezier(0.16, 1, 0.3, 1);
     --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
@@ -73,13 +67,13 @@
     --t-med:  0.34s var(--ease);
     --t-slow: 0.6s var(--ease);
 
-    /* Type — display / text / mono trio */
+    
     --font:         'Archivo', 'Helvetica Neue', Arial, ui-sans-serif, system-ui, sans-serif;
     --font-display: 'Archivo', 'Helvetica Neue', Arial, ui-sans-serif, system-ui, sans-serif;
     --font-body:    'Archivo', 'Helvetica Neue', Arial, ui-sans-serif, system-ui, sans-serif;
     --mono:         'JetBrains Mono', ui-monospace, 'Cascadia Mono', Menlo, monospace;
 
-    /* Fluid type scale */
+    
     --fs-display: clamp(2.75rem, 6.6vw, 5rem);
     --fs-h1:      clamp(2.2rem, 4.8vw, 3.7rem);
     --fs-h2:      clamp(1.7rem, 3.2vw, 2.5rem);
@@ -94,7 +88,7 @@
     --text-lg:   1.125rem;
     --text-xl:   1.25rem;
 
-    /* Leading + tracking */
+    
     --lh-display: 1.06;
     --lh-head:    1.16;
     --lh-body:    1.75;
@@ -103,11 +97,11 @@
     --tr-eyebrow:  0.16em;
     --tr-body:    -0.004em;
 
-    /* Layout */
+    
     --container: 1200px;
     --gutter: clamp(18px, 4.5vw, 40px);
 
-    /* Gradients — flat neutral */
+    
     --grad-brand: #ffffff;
     --grad-aura: rgba(255, 255, 255, 0.05);
     --ot-ink: #000000;
@@ -117,9 +111,7 @@
     --tint: #ffffff;
 }
 
-/* ============================================================
-   2. Tokens — Light
-   ============================================================ */
+
 html.light-theme,
 body.light-theme {
     color-scheme: light;
@@ -169,9 +161,7 @@ body.light-theme {
     --tint: #000000;
 }
 
-/* ============================================================
-   3. Global primitives
-   ============================================================ */
+
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
@@ -201,7 +191,7 @@ a { color: inherit; }
 button, input, textarea, select { font-family: inherit; }
 button { cursor: pointer; }
 
-/* ---- Typographic roles ---- */
+
 h1, h2, h3, h4, h5, h6 {
     margin: 0;
     font-family: var(--font-display);
@@ -216,7 +206,7 @@ h1 { font-size: var(--fs-h1); letter-spacing: var(--tr-display); }
 h2 { font-size: var(--fs-h2); }
 h3 { font-size: var(--fs-h3); }
 
-/* Small headings drop to the sans face */
+
 h4, h5, h6 {
     font-family: var(--font);
     font-weight: 600;
@@ -230,7 +220,7 @@ b, strong { font-weight: 600; }
 
 code, kbd, samp, pre { font-family: var(--mono); }
 
-/* Display headline */
+
 .bw-display {
     font-family: var(--font-display);
     font-weight: 400;
@@ -239,7 +229,7 @@ code, kbd, samp, pre { font-family: var(--mono); }
     letter-spacing: var(--tr-display);
 }
 
-/* Eyebrow / kicker */
+
 .bw-eyebrow {
     display: inline-flex;
     align-items: center;
@@ -252,7 +242,7 @@ code, kbd, samp, pre { font-family: var(--mono); }
     color: var(--text-lo);
 }
 
-/* Lead paragraph */
+
 .bw-lead {
     font-size: var(--fs-lead);
     line-height: 1.6;
@@ -262,7 +252,7 @@ code, kbd, samp, pre { font-family: var(--mono); }
     text-wrap: pretty;
 }
 
-/* Numerals that should not dance */
+
 .bw-tnum { font-variant-numeric: tabular-nums; letter-spacing: 0; }
 
 ::selection {
@@ -276,9 +266,7 @@ code, kbd, samp, pre { font-family: var(--mono); }
     border-radius: 8px;
 }
 
-/* ============================================================
-   4. Ambient field — shared aurora backdrop
-   ============================================================ */
+
 .bw-aurora {
     position: fixed;
     inset: 0;
@@ -293,7 +281,7 @@ code, kbd, samp, pre { font-family: var(--mono); }
     .bw-aurora { opacity: 0.15; }
 }
 
-/* Subtle grid overlay for texture */
+
 .bw-grid {
     position: fixed;
     inset: 0;
@@ -308,9 +296,7 @@ code, kbd, samp, pre { font-family: var(--mono); }
     -webkit-mask-image: radial-gradient(70% 55% at 50% 0%, #000 0%, transparent 78%);
 }
 
-/* ============================================================
-   5. Buttons — solid neutral, no gradients
-   ============================================================ */
+
 .btn {
     display: inline-flex;
     align-items: center;
@@ -365,9 +351,7 @@ code, kbd, samp, pre { font-family: var(--mono); }
 .btn-sm { padding: 10px 20px; font-size: var(--text-xs); }
 .btn-lg { padding: 18px 36px; font-size: var(--text-base); }
 
-/* ============================================================
-   6. Form controls
-   ============================================================ */
+
 .field {
     display: grid;
     gap: 6px;
@@ -402,9 +386,7 @@ code, kbd, samp, pre { font-family: var(--mono); }
 .field input::placeholder,
 .field textarea::placeholder { color: var(--text-lo); }
 
-/* ============================================================
-   7. Cards / glass surfaces
-   ============================================================ */
+
 .card {
     background: var(--bg-card);
     border: 1px solid var(--line);
@@ -424,9 +406,7 @@ code, kbd, samp, pre { font-family: var(--mono); }
     box-shadow: var(--inset-hair), var(--shadow-md);
 }
 
-/* ============================================================
-   8. Utility
-   ============================================================ */
+
 .visually-hidden {
     position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
     overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
@@ -435,7 +415,7 @@ code, kbd, samp, pre { font-family: var(--mono); }
 .section { padding-block: clamp(60px, 10vw, 120px); }
 .section-tight { padding-block: clamp(32px, 6vw, 72px); }
 
-/* Reduced motion */
+
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
         animation-duration: 0.01ms !important;

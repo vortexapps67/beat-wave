@@ -1,13 +1,6 @@
-/* ============================================================
-   BeatWave — "Built in the open" live GitHub section
-   ------------------------------------------------------------
-   A dedicated dark band above the footer. Same design language
-   as the Proof section: #050507 ground, #f5f5f7 numbers, #a1a1aa
-   labels, hairline borders, Bricolage Grotesque + Inter +
-   JetBrains Mono.
-   ============================================================ */
 
-/* Registered custom properties so angles can animate. */
+
+
 @property --ls-ring {
     syntax: '<angle>';
     inherits: false;
@@ -49,7 +42,7 @@
     text-decoration: none;
 }
 
-/* Faint top hairline that fades out at the edges. */
+
 #bw-live-section::before {
     content: '';
     position: absolute;
@@ -69,9 +62,7 @@
     container-type: inline-size;
 }
 
-/* ============================================================
-   Header
-   ============================================================ */
+
 .bw-lvs-head {
     display: flex;
     align-items: flex-end;
@@ -112,7 +103,7 @@
     color: var(--ls-lo);
 }
 
-/* Live dot: solid core + conic ring driven by --ls-ring */
+
 .bw-lvs-dot {
     position: relative;
     flex: none;
@@ -191,7 +182,7 @@
     white-space: nowrap;
 }
 
-/* Refresh button — independent rotate/scale transitions */
+
 .bw-lvs-refresh {
     display: inline-grid;
     place-items: center;
@@ -242,9 +233,7 @@
     outline-offset: 3px;
 }
 
-/* ============================================================
-   Bento grid
-   ============================================================ */
+
 .bw-lvs-bento {
     display: grid;
     grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
@@ -260,7 +249,7 @@
 .bw-lvs-tile--small[data-tile="forks"]        { grid-area: fo; }
 .bw-lvs-tile--small[data-tile="contributors"] { grid-area: co; }
 
-/* ---- Tile base ---- */
+
 .bw-lvs-tile {
     --i: 0;
     --mx: 50%;
@@ -293,7 +282,7 @@
     translate: 0 0;
 }
 
-/* Cursor-follow spotlight */
+
 .bw-lvs-tile::before {
     content: '';
     position: absolute;
@@ -328,7 +317,7 @@
     }
 }
 
-/* ---- Tile internals ---- */
+
 .bw-lvs-tile-top {
     display: flex;
     align-items: center;
@@ -386,7 +375,7 @@
     animation: bw-ls-flip 0.65s var(--ls-ease-out) both;
 }
 
-/* ---- Downloads hero tile ---- */
+
 .bw-lvs-hero-row {
     display: flex;
     align-items: baseline;
@@ -458,7 +447,7 @@
 .bw-lvs-bar-a { background: var(--ls-text); }
 .bw-lvs-bar-p { background: rgba(255, 255, 255, 0.42); }
 
-/* ---- Releases tile ---- */
+
 .bw-lvs-rel {
     display: flex;
     align-items: center;
@@ -500,7 +489,7 @@
     color: #ffffff;
 }
 
-/* ---- Small tiles ---- */
+
 .bw-lvs-tile--small {
     min-height: 172px;
 }
@@ -524,7 +513,7 @@
     text-overflow: ellipsis;
 }
 
-/* ---- Footer line ---- */
+
 .bw-lvs-foot {
     display: flex;
     align-items: center;
@@ -564,9 +553,7 @@
     animation: bw-ls-ttl var(--ls-ttl, 600000ms) linear forwards;
 }
 
-/* ============================================================
-   Data states
-   ============================================================ */
+
 #bw-live-section[data-state="loading"] .bw-lvs-num {
     color: transparent;
     background-image: linear-gradient(
@@ -591,7 +578,7 @@
     opacity: 0.3;
 }
 
-/* Screen-reader status */
+
 .bw-lvs-sr {
     position: absolute;
     width: 1px;
@@ -605,9 +592,7 @@
     border: 0;
 }
 
-/* ============================================================
-   Container queries — the section responds to its own width
-   ============================================================ */
+
 @container (max-width: 940px) {
     .bw-lvs-bento {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -673,9 +658,7 @@
     }
 }
 
-/* ============================================================
-   Proof-band in-place counters (existing Framer cells)
-   ============================================================ */
+
 .bw-ls-proof-num {
     display: inline-block;
     font-variant-numeric: tabular-nums;
@@ -686,9 +669,7 @@
     animation: bw-ls-flip 0.65s var(--ls-ease-out) both;
 }
 
-/* ============================================================
-   Keyframes
-   ============================================================ */
+
 @keyframes bw-ls-spin {
     to { rotate: 360deg; }
 }
@@ -725,9 +706,7 @@
     }
 }
 
-/* ============================================================
-   Page-level responsive padding
-   ============================================================ */
+
 @media (max-width: 1199.98px) {
     #bw-live-section {
         padding: 104px 32px 88px;
@@ -740,9 +719,7 @@
     }
 }
 
-/* ============================================================
-   Fallbacks & preferences
-   ============================================================ */
+
 @supports not (background: color-mix(in oklab, #000 90%, #fff)) {
     @media (hover: hover) {
         .bw-lvs-tile:hover {

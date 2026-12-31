@@ -1,52 +1,27 @@
-/* ============================================================
-   BeatWave × OpenTune — landing art direction (Monochrome Edition)
-   ============================================================
-   Loaded LAST on index.html (after landing.css and
-   landing-redesign-patch.css). Pure restyle layer:
 
-   · Archivo variable type — condensed heavy display headings
-   · Painted section grounds: .t-tint (neutral) / .t-night / .t-light
-   · Hero: copy left, stage right, ink install block
-   · Ticker marquee, border-row features, split FAQ,
-     giant condensed outro wordmark, flat pill buttons
 
-   DOM ids/classes, JS hooks (loader curtain, FAQ accordion,
-   mobile dock, terminal, scramble, counters) and the
-   View-Transitions ripple theme toggle are untouched —
-   only their paint changes.
-   ============================================================ */
 
-/* ============================================================
-   1. Tokens
-   ============================================================ */
 :root {
-    /* BeatWave neutral at "cover-art" strength — the single accent */
+    
     --tint: #ffffff;
-    --ot-ink: #000000;      /* near-black used on the neutral ground     */
+    --ot-ink: #000000;      
     --ot-ink-soft: #1a1a1a;
-    --ot-snow: #f4f4f4;     /* light ground, dark theme                 */
-    --ot-night: #000000;    /* dark ground                              */
+    --ot-snow: #f4f4f4;     
+    --ot-night: #000000;    
 
-    /* One typeface does everything — wdth 62–125, wght 100–900 */
+    
     --font: 'Archivo', 'Helvetica Neue', Arial, ui-sans-serif, system-ui, sans-serif;
     --font-display: 'Archivo', 'Helvetica Neue', Arial, ui-sans-serif, system-ui, sans-serif;
     --font-body: 'Archivo', 'Helvetica Neue', Arial, ui-sans-serif, system-ui, sans-serif;
 
-    /* --grad-brand was left undefined after the "no gradients"
-       flattening, so every CTA using it (loader fill, dock player,
-       donate, primary download) rendered transparent. Resolve it
-       to flat tint so they read as solid pills. */
+    
     --grad-brand: var(--tint);
 }
 
 html, body { background: var(--ot-night); }
 html.light-theme, body.light-theme { background: #fafafa; }
 
-/* overflow-x: hidden on body/#app-dynamic-render turns them into
-   scroll containers (overflow-y computes to auto) and silently
-   breaks every position:sticky descendant — nav, split FAQ head,
-   pinned showcase stages. clip makes the same horizontal cut for
-   the full-bleed grounds without creating a scrollport. */
+
 body,
 #app-dynamic-render { overflow-x: clip; }
 
@@ -61,9 +36,7 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-display); font-stretch: 74%; }
 h1, h2 { font-weight: 800; letter-spacing: -0.022em; line-height: 0.96; }
 h3, h4 { font-weight: 750; letter-spacing: -0.008em; line-height: 1.22; }
 
-/* ============================================================
-   2. Painted grounds
-   ============================================================ */
+
 .t-tint, .t-night, .t-light {
     position: relative;
     z-index: 0;
@@ -91,7 +64,7 @@ body.light-theme .t-night::before { background: #fafafa; }
 html.light-theme .t-light::before,
 body.light-theme .t-light::before { background: #efeff0; }
 
-/* ---- Neutral ground: ink type, identical in both themes ---- */
+
 .t-tint,
 .crate-section {
     --text-hi: #000000;
@@ -114,7 +87,7 @@ body.light-theme .t-light::before { background: #efeff0; }
     color: var(--text-hi);
 }
 
-/* ---- Snow ground (and night-ground flipped to day in light mode) ---- */
+
 .t-light,
 html.light-theme .t-night,
 body.light-theme .t-night {
@@ -139,7 +112,7 @@ body.light-theme .t-night {
 }
 .t-night { color: var(--text-hi); }
 
-/* ---- Ground rhythm: same-colour neighbours lose one padded side ---- */
+
 .hero.t-tint {
     padding-block: clamp(40px, 6vw, 72px) clamp(56px, 8vw, 104px);
 }
@@ -156,9 +129,7 @@ footer.t-night {
     padding-block: clamp(40px, 5vw, 60px) calc(44px + env(safe-area-inset-bottom, 0px));
 }
 
-/* ============================================================
-   3. Split section heads (OpenTune "head.split")
-   ============================================================ */
+
 .section-header {
     align-items: flex-start;
     text-align: left;
@@ -208,9 +179,7 @@ footer.t-night {
     color: var(--text-mid);
 }
 
-/* ============================================================
-   4. Nav — tint at rest → frosted tint (raised) → solid (past hero)
-   ============================================================ */
+
 nav:not(.mobile-dock) {
     --text-hi: #000000;
     --text-mid: #262626;
@@ -284,7 +253,7 @@ nav:not(.mobile-dock) .nav-links-desktop a.nav-sync:hover {
     background: var(--bg-card);
 }
 
-/* Web Player CTA — ink pill on tint / tint pill on dark. */
+
 nav:not(.mobile-dock) .nav-cta {
     background: var(--ot-ink) !important;
     color: var(--tint) !important;
@@ -302,15 +271,13 @@ body.light-theme nav:not(.mobile-dock).solid .nav-cta {
     color: #ffffff !important;
 }
 
-/* Readline — flat neutral progress line, no glow */
+
 #scroll-tracker {
     background: var(--violet-deep);
     box-shadow: none;
 }
 
-/* ============================================================
-   5. Hero — copy left, stage right, ink install block
-   ============================================================ */
+
 .hero.t-tint {
     max-width: var(--container);
     display: grid;
@@ -397,7 +364,7 @@ body.light-theme nav:not(.mobile-dock).solid .nav-cta {
     box-shadow: 0 0 8px rgba(0, 0, 0, 0.5);
 }
 
-/* Stage paint */
+
 .hero.t-tint .hero-logo { mix-blend-mode: normal; filter: none; }
 .hero.t-tint .hero-logo-glow {
     background: radial-gradient(circle at center,
@@ -409,7 +376,7 @@ body.light-theme nav:not(.mobile-dock).solid .nav-cta {
     background: linear-gradient(to top, rgba(0, 0, 0, 0.92), rgba(0, 0, 0, 0.38));
 }
 
-/* CTAs — flat ink pill + outlined pills (OpenTune btn-ink / btn-line) */
+
 .t-tint .btn-chroma-download {
     background: var(--ot-ink);
     color: var(--tint);
@@ -438,7 +405,7 @@ body.light-theme nav:not(.mobile-dock).solid .nav-cta {
     box-shadow: none;
 }
 
-/* Install block — one ink well instead of three glass cards */
+
 .t-tint #download-container-context {
     background: var(--ot-ink);
     border-radius: 30px;
@@ -489,9 +456,7 @@ body.light-theme nav:not(.mobile-dock).solid .nav-cta {
     max-width: none;
 }
 
-/* ============================================================
-   6. Fact ticker
-   ============================================================ */
+
 .ticker {
     position: relative;
     z-index: 0;
@@ -548,9 +513,7 @@ body.light-theme .ticker {
     to { transform: translateX(calc(-50% - clamp(14px, 2vw, 28px))); }
 }
 
-/* ============================================================
-   7. Gallery head + chip
-   ============================================================ */
+
 .gallery-head {
     text-align: left;
     display: flex;
@@ -571,9 +534,7 @@ body.light-theme .ticker {
 }
 .gallery-head .section-title { max-width: 15ch; }
 
-/* ============================================================
-   8. Features — border-top rows, flat icons, no card lift
-   ============================================================ */
+
 .bento-grid {
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: clamp(24px, 3.5vw, 56px);
@@ -660,9 +621,7 @@ body.light-theme .ticker {
     box-shadow: 0 14px 30px -14px rgba(255, 255, 255, 0.3);
 }
 
-/* ============================================================
-   9. Story + tribute
-   ============================================================ */
+
 .story-section-box {
     background: transparent;
     border: 0;
@@ -696,9 +655,7 @@ body.light-theme .ticker {
     color: var(--text-hi);
 }
 
-/* ============================================================
-   10. FAQ — sticky split head, border rows, plus marker
-   ============================================================ */
+
 .faq-section {
     display: grid;
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
@@ -755,9 +712,7 @@ body.light-theme .ticker {
     color: var(--text-mid);
 }
 
-/* ============================================================
-   11. Support
-   ============================================================ */
+
 .donate-btn {
     background: var(--tint);
     color: var(--ot-ink);
@@ -770,9 +725,7 @@ body.light-theme .ticker {
     box-shadow: 0 14px 30px -14px rgba(255, 255, 255, 0.3);
 }
 
-/* ============================================================
-   12. Walkthrough — giant step numerals on the neutral ground
-   ============================================================ */
+
 .walkthrough-section > .section-title { margin-bottom: clamp(30px, 4vw, 52px); }
 .walkthrough-box {
     background: transparent;
@@ -820,9 +773,7 @@ body.light-theme .ticker {
     max-width: 66ch;
 }
 
-/* ============================================================
-   13. Team
-   ============================================================ */
+
 .team-section > .section-label { margin-bottom: 8px; }
 .team-heading {
     text-align: left;
@@ -834,9 +785,7 @@ body.light-theme .ticker {
     margin-bottom: clamp(30px, 4vw, 46px);
 }
 
-/* ============================================================
-   14. Outro wordmark + footer
-   ============================================================ */
+
 .site-bottom-wordmark {
     font-family: var(--font);
     font-stretch: 66%;
@@ -848,8 +797,7 @@ body.light-theme .ticker {
     -webkit-text-stroke: 0;
     text-align: center;
 }
-/* The light-theme night-ground token block sets `color` directly on the
-   section at (0,2,1) — re-assert the flat tint for the wordmark there. */
+
 html.light-theme .site-bottom-wordmark,
 body.light-theme .site-bottom-wordmark { color: var(--tint); }
 footer.t-night {
@@ -865,9 +813,7 @@ footer.t-night > p { margin: 0; font-size: 0.8rem; color: var(--text-lo); }
 .footer-mii { margin: 0; }
 .footer-actions { justify-content: flex-end; }
 
-/* ============================================================
-   15. Responsive
-   ============================================================ */
+
 @media (max-width: 1020px) {
     .faq-section { grid-template-columns: minmax(0, 1fr); }
     .faq-section .section-header {
@@ -918,9 +864,7 @@ footer.t-night > p { margin: 0; font-size: 0.8rem; color: var(--text-lo); }
     .footer-actions { justify-content: flex-start; }
 }
 
-/* ============================================================
-   16. Reduced motion
-   ============================================================ */
+
 @media (prefers-reduced-motion: reduce) {
     .ticker { overflow-x: auto; }
     .ticker-track {
@@ -934,9 +878,7 @@ footer.t-night > p { margin: 0; font-size: 0.8rem; color: var(--text-lo); }
     .ticker-list[aria-hidden="true"] { display: none; }
 }
 
-/* ============================================================
-   17. Pinned screenshot rail — scroll-locked horizontal strip
-   ============================================================ */
+
 :target { scroll-margin-top: calc(var(--ot-nav-h, 72px) + 12px); }
 
 .gallery-section .workspace-gallery-hub {
@@ -1000,7 +942,7 @@ footer.t-night > p { margin: 0; font-size: 0.8rem; color: var(--text-lo); }
     color: var(--text-lo);
 }
 
-/* Locked mode — stage sticks under the nav, scroll slides the rail */
+
 .gallery-section .workspace-gallery-hub.pinned .pin-stage {
     position: sticky;
     top: var(--ot-nav-h, 72px);
@@ -1016,9 +958,7 @@ footer.t-night > p { margin: 0; font-size: 0.8rem; color: var(--text-lo); }
 }
 .gallery-section .workspace-gallery-hub.pinned .rail { will-change: transform; }
 
-/* ============================================================
-   18. Lyrics showcase — word-synced karaoke well + style pills
-   ============================================================ */
+
 .bento-card--lyrics {
     grid-column: span 12;
     display: grid;
@@ -1059,7 +999,7 @@ footer.t-night > p { margin: 0; font-size: 0.8rem; color: var(--text-lo); }
 .pill.on { background: var(--tint); border-color: var(--tint); color: var(--ot-ink); }
 .pill:focus-visible { outline: 2px solid var(--tint); outline-offset: 2px; }
 
-/* The well stays a dark player panel in both themes */
+
 .well.lyr {
     position: relative;
     display: grid;
@@ -1124,9 +1064,7 @@ footer.t-night > p { margin: 0; font-size: 0.8rem; color: var(--text-lo); }
     100% { transform: translateY(0) scale(1); }
 }
 
-/* ============================================================
-   19. Artwork colour chapter — 320vh pinned cover deck
-   ============================================================ */
+
 @property --wash {
     syntax: '<color>';
     inherits: true;
@@ -1240,7 +1178,7 @@ footer.t-night > p { margin: 0; font-size: 0.8rem; color: var(--text-lo); }
 .cardx:nth-child(3) { transform: translate(17%, 13%) scale(0.89) rotate(6.5deg); }
 .cardx:nth-child(4) { transform: translate(23%, 18%) scale(0.84) rotate(9.5deg); }
 .cardx:nth-child(5) { transform: translate(29%, 23%) scale(0.79) rotate(12.5deg); }
-/* Bottom scrim so the meta line stays legible over any artwork */
+
 .cardx::after {
     content: "";
     position: absolute;
@@ -1253,7 +1191,7 @@ footer.t-night > p { margin: 0; font-size: 0.8rem; color: var(--text-lo); }
 .cardx.past { opacity: 0; transform: translate(-8%, -7%) scale(0.95) rotate(-4deg); }
 .cardx.on { opacity: 1; z-index: 5; transform: none; box-shadow: 0 40px 90px -20px color-mix(in srgb, var(--wash, #ffffff) 55%, transparent), 0 0 0 1px color-mix(in srgb, var(--wash, #ffffff) 30%, transparent); }
 
-/* Cover layers: gradient fallback (z0) → artwork (z1) → scrim (z2) → text (z3) */
+
 .cover {
     position: absolute;
     inset: 0;
@@ -1335,9 +1273,7 @@ footer.t-night > p { margin: 0; font-size: 0.8rem; color: var(--text-lo); }
         linear-gradient(198deg, #777777 0%, #1a1a1a 95%);
 }
 
-/* ============================================================
-   22. Phone preview — single device, crossfading screens
-   ============================================================ */
+
 .gallery-section {
     min-height: 520vh;
 }
@@ -1487,9 +1423,7 @@ footer.t-night > p { margin: 0; font-size: 0.8rem; color: var(--text-lo); }
     .phone-showcase { position: static !important; height: auto !important; }
 }
 
-/* ============================================================
-   20. Feature responsive
-   ============================================================ */
+
 @media (max-width: 1000px) {
     .bento-card--lyrics { grid-template-columns: minmax(0, 1fr); }
     .well.lyr { min-height: clamp(240px, 46vw, 320px); }
@@ -1525,7 +1459,7 @@ footer.t-night > p { margin: 0; font-size: 0.8rem; color: var(--text-lo); }
     .cover-meta b { font-size: clamp(1.5rem, 6vw, 2rem); }
 }
 
-/* Short viewports can't host a full sticky stage — unpin cleanly */
+
 @media (max-height: 620px) {
     .crate-section { height: auto; }
     .crate-stage {
@@ -1536,9 +1470,7 @@ footer.t-night > p { margin: 0; font-size: 0.8rem; color: var(--text-lo); }
     }
 }
 
-/* ============================================================
-   21. Feature reduced motion
-   ============================================================ */
+
 @media (prefers-reduced-motion: reduce) {
     .k-line, .cardx, .crate-steps li, .pill { transition: none !important; }
     .style-bounce .wrd.sung { animation: none; }

@@ -1,10 +1,6 @@
-/* ============================================================
-   BeatWave shared accessibility & preference layer
-   Loaded last on every page. Works with side-prefs.js to expose
-   an in-page Performance Mode toggle and respects OS settings.
-   ============================================================ */
 
-/* ---- Skip link (first focusable element on every page) ---- */
+
+
 .bw-skip {
   position: fixed;
   top: 12px;
@@ -27,7 +23,7 @@
   outline-offset: 3px;
 }
 
-/* ---- Visible keyboard focus everywhere ---- */
+
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
   outline: 3px solid #7dd3fc !important;
   outline-offset: 3px !important;
@@ -37,8 +33,7 @@ a:focus-visible img {
   outline-offset: 3px;
 }
 
-/* ---- Landing: platform cards now use <p> so the page has one h1.
-       Keep the Framer value typography after the tag change. ---- */
+
 .bw-free-label {
   margin: 0;
   font-family: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
@@ -48,7 +43,7 @@ a:focus-visible img {
   letter-spacing: -0.048em;
 }
 
-/* ---- Performance Mode toggle (injected by site-prefs.js) ---- */
+
 .bw-perf-toggle {
   position: fixed;
   left: 16px;
@@ -97,7 +92,7 @@ a:focus-visible img {
   }
 }
 
-/* ---- OS reduced motion ---- */
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
@@ -112,7 +107,7 @@ a:focus-visible img {
   }
 }
 
-/* ---- In-page Performance Mode ---- */
+
 html[data-perf="on"] {
   scroll-behavior: auto !important;
 }
@@ -134,7 +129,7 @@ html[data-perf="on"] #bw-scroll-progress {
   display: none !important;
 }
 
-/* ---- Reduced transparency ---- */
+
 @media (prefers-reduced-transparency: reduce) {
   *,
   *::before,
@@ -150,7 +145,7 @@ html[data-perf="on"] #bw-scroll-progress {
   }
 }
 
-/* ---- High contrast ---- */
+
 @media (prefers-contrast: more) {
   :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
     outline-width: 4px !important;
@@ -171,7 +166,7 @@ html[data-perf="on"] #bw-scroll-progress {
   }
 }
 
-/* ---- Forced colors (Windows High Contrast) ---- */
+
 @media (forced-colors: active) {
   *,
   *::before,
@@ -211,7 +206,7 @@ html[data-perf="on"] #bw-scroll-progress {
   }
 }
 
-/* ---- Touch devices: skip hover-only affordances ---- */
+
 @media (hover: none) {
   .bw-perf-toggle:hover {
     background: rgba(12, 12, 16, 0.86);
@@ -223,7 +218,7 @@ html[data-perf="on"] #bw-scroll-progress {
   }
 }
 
-/* ---- Print ---- */
+
 @media print {
   .bw-perf-toggle,
   .bw-skip,

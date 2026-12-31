@@ -1,5 +1,3 @@
-// BeatWave Cloud Connect Web Player Controller
-// YouTube API keys are injected at build time via config.js (from env). Never hardcode.
 let keys = (typeof firebaseConfigs !== 'undefined' && Array.isArray(firebaseConfigs.youtubeApiKeys))
     ? firebaseConfigs.youtubeApiKeys.slice()
     : [];
@@ -8,7 +6,6 @@ let keyIndex = 0;
 let db = null;
 let adminDb = null;
 
-// Initialize HLS Background Video
 function initBackgroundVideo() {
     const video = document.getElementById('bg-video');
     if (!video) return;
@@ -35,10 +32,9 @@ function initBackgroundVideo() {
     }
 }
 
-// Automatically Fetch Downloads from GitHub
 async function fetchGithubDownloads() {
     try {
-        const response = await fetch('https://api.github.com/repos/beatlabs790/beatwave/releases');
+        const response = await fetch('https://api.github.com/repos/vortexapps67/BeatWave/releases');
         if (!response.ok) return;
         const releases = await response.json();
         let totalDownloads = 0;
@@ -52,12 +48,10 @@ async function fetchGithubDownloads() {
             }
         });
         if (totalDownloads > 0) {
-            // Update admin panel input value
             const input = document.getElementById('admin-downloads-input');
             if (input) {
                 input.value = totalDownloads;
             }
-            // Update database ref for downloads dynamically if user is admin or if we want it synced
             if (adminDb) {
                 adminDb.ref('downloads').set(totalDownloads);
             }
@@ -67,21 +61,17 @@ async function fetchGithubDownloads() {
     }
 }
 
-// Initialize using config.js variables
 if (typeof firebaseConfigs !== 'undefined') {
-    // Initialize Admin Database for Maintenance checks and configuration details
     const adminApp = firebase.initializeApp(firebaseConfigs.adminConfig, "adminApp");
     adminDb = adminApp.database();
     setupAdminListenersAndUI();
 
-    // Initialize Player Database for Room Castings
     const playerApp = firebase.initializeApp(firebaseConfigs.playerConfig);
     db = playerApp.database();
 } else {
     console.error("Firebase configurations not found! Ensure config.js is loaded.");
 }
 
-// Live broadcast toast creator
 function showLiveToast(message) {
     const existing = document.querySelectorAll('.live-broadcast-toast');
     existing.forEach(t => t.remove());
@@ -96,39 +86,37 @@ function showLiveToast(message) {
         </div>
     `;
     document.body.appendChild(toast);
-    
+
     setTimeout(() => toast.classList.add('toast-show'), 100);
-    
+
     setTimeout(() => {
         toast.classList.remove('toast-show');
         setTimeout(() => toast.remove(), 500);
     }, 7000);
 }
 
-// Countdown variables
 let countdownInterval = null;
 function startCountdownTimerLoop(targetTime) {
     stopCountdownTimerLoop();
-    
+
     const tick = () => {
         const remaining = Math.max(0, Math.floor((targetTime - Date.now()) / 1000));
         const timerValNode = document.getElementById('countdown-timer');
-        
+
         if (remaining <= 0) {
             stopCountdownTimerLoop();
             if (timerValNode) timerValNode.innerText = "00:00";
-            // Automatically trigger maintenance screen lockout!
             const mScreen = document.getElementById('maintenance-screen');
             if (mScreen) mScreen.classList.remove('maintenance-hidden');
             document.getElementById('countdown-banner').style.display = 'none';
             return;
         }
-        
+
         const mins = Math.floor(remaining / 60).toString().padStart(2, '0');
         const secs = (remaining % 60).toString().padStart(2, '0');
         if (timerValNode) timerValNode.innerText = `${mins}:${secs}`;
     };
-    
+
     tick();
     countdownInterval = setInterval(tick, 1000);
 }
@@ -142,10 +130,8 @@ function stopCountdownTimerLoop() {
 function setupAdminListenersAndUI() {
     if (!adminDb) return;
 
-    // Initialize Admin modal events and tabs
     setupAdminModalHandlers();
 
-    // 1. Maintenance mode checking
     adminDb.ref('maintenance').on('value', snapshot => {
         const isMaintenance = snapshot.val() || false;
         const mScreen = document.getElementById('maintenance-screen');
@@ -158,14 +144,13 @@ function setupAdminListenersAndUI() {
         if (toggle) toggle.checked = isMaintenance;
     });
 
-    // 2. Announcement Listener
     adminDb.ref('announcementActive').on('value', activeSnap => {
         const isActive = activeSnap.val() || false;
         adminDb.ref('announcement').on('value', textSnap => {
             const text = textSnap.val() || "";
             const banner = document.getElementById('announcement-banner');
             const textNode = document.getElementById('announcement-text');
-            
+
             if (isActive && text.trim() !== "") {
                 textNode.innerText = text;
                 banner.classList.remove('announcement-hidden');
@@ -180,7 +165,6 @@ function setupAdminListenersAndUI() {
         });
     });
 
-    // 3. Populate rest of admin panel config
     adminDb.ref('downloads').on('value', snap => {
         const input = document.getElementById('admin-downloads-input');
         if (input) input.value = snap.val() || 235;
@@ -194,7 +178,6 @@ function setupAdminListenersAndUI() {
         if (input) input.value = snap.val() || "";
     });
 
-    // 4. Broadcast Message Listener
     adminDb.ref('broadcastMessage').on('value', snapshot => {
         const val = snapshot.val();
         if (val && val.text && val.ts) {
@@ -204,18 +187,17 @@ function setupAdminListenersAndUI() {
         }
     });
 
-    // 5. Countdown Listener
     adminDb.ref('maintenanceCountdown').on('value', snapshot => {
         const val = snapshot.val();
         const banner = document.getElementById('countdown-banner');
-        
+
         const toggle = document.getElementById('admin-countdown-toggle');
         const reasonInput = document.getElementById('admin-countdown-reason');
-        
+
         if (val) {
             if (toggle) toggle.checked = val.active || false;
             if (reasonInput) reasonInput.value = val.msg || "";
-            
+
             if (val.active && val.targetTime) {
                 if (banner) banner.style.display = 'flex';
                 const msgNode = document.getElementById('countdown-msg');
@@ -231,7 +213,6 @@ function setupAdminListenersAndUI() {
         }
     });
 
-    // 6. API Keys pool listener - reassigns keys pool dynamically
     adminDb.ref('apiKeys').on('value', snapshot => {
         const dbKeys = snapshot.val();
         if (dbKeys) {
@@ -240,77 +221,74 @@ function setupAdminListenersAndUI() {
         }
     });
 
-    // 7. Featured Catalog shelf listener
     adminDb.ref('featuredCatalog').on('value', snapshot => {
         const tracks = snapshot.val();
         const shelf = document.getElementById('featuredShelf');
         const grid = document.getElementById('featuredGrid');
         if (!shelf || !grid) return;
-        
+
         if (!tracks) {
             shelf.classList.add('hidden');
             return;
         }
-        
+
         shelf.classList.remove('hidden');
         grid.innerHTML = Object.keys(tracks).map(key => {
             const t = tracks[key];
-            const titleSought = t.title.replace(/"/g, '&quot;').replace(/'/g, '\\\'');                
+            const titleSought = t.title.replace(/"/g, '&quot;').replace(/'/g, '\\\'');
             const trackArtist = t.artist.replace(/"/g, '&quot;').replace(/'/g, '\\\'');
             return `
-                <div class="glass p-4 rounded-2xl cursor-pointer hover-card transition group relative flex flex-col h-full" onclick="loadMusic('${t.videoId}', '${titleSought}', '${t.artUrl}', '${trackArtist}')">                                        
+                <div class="glass p-4 rounded-2xl cursor-pointer hover-card transition group relative flex flex-col h-full" onclick="loadMusic('${t.videoId}', '${titleSought}', '${t.artUrl}', '${trackArtist}')">
                     <div class="relative overflow-hidden rounded-xl mb-4 aspect-square">
-                        <img src="${t.artUrl}" class="w-full h-full object-cover group-hover:scale-105 transition shadow-lg">                                        
+                        <img src="${t.artUrl}" class="w-full h-full object-cover group-hover:scale-105 transition shadow-lg">
                         <button onclick="pushTrackToQueueArray('${t.videoId}', '${titleSought}', '${t.artUrl}', '${trackArtist}', event)" class="absolute bottom-2 right-2 w-8 h-8 bg-black/80 hover:bg-white hover:text-black rounded-lg backdrop-blur-md flex items-center justify-center border border-white/10 text-white opacity-0 group-hover:opacity-100 transition transform translate-y-1 group-hover:translate-y-0" title="Add to Queue">
                             <i class="fa-solid fa-plus text-xs"></i>
                         </button>
                     </div>
-                    <div class="font-bold line-clamp-2 text-sm text-white flex-1">${t.title}</div>                                        
-                    <div class="text-[10px] text-zinc-500 font-bold uppercase mt-2 tracking-widest truncate">${t.artist}</div>                                
+                    <div class="font-bold line-clamp-2 text-sm text-white flex-1">${t.title}</div>
+                    <div class="text-[10px] text-zinc-500 font-bold uppercase mt-2 tracking-widest truncate">${t.artist}</div>
                 </div>
             `;
         }).join('');
     });
 }
 
-// Tab Navigation click handlers
 function setupTabNavigation() {
     const tabs = document.querySelectorAll('.admin-tab-btn');
     tabs.forEach(tab => {
         tab.addEventListener('click', () => {
             tabs.forEach(t => t.classList.remove('active'));
             tab.classList.add('active');
-            
+
             const tabName = tab.getAttribute('data-tab');
             const contents = document.querySelectorAll('.admin-tab-content');
             contents.forEach(c => c.classList.add('admin-tab-hidden'));
-            
+
             document.getElementById(`admin-tab-${tabName}`).classList.remove('admin-tab-hidden');
         });
     });
 }
 
-// Setup Cast Monitor loop (queries player DB `/rooms`)
 let playerDbRoomsRef = null;
 function setupCastMonitorListener() {
     if (!db) return;
     if (playerDbRoomsRef) playerDbRoomsRef.off();
     playerDbRoomsRef = db.ref('rooms');
-    
+
     playerDbRoomsRef.on('value', snapshot => {
         const rooms = snapshot.val();
         const listContainer = document.getElementById('admin-rooms-list');
         if (!listContainer) return;
-        
+
         if (!rooms) {
             listContainer.innerHTML = '<p class="text-xs text-zinc-500 font-bold py-4 text-center">No active cast rooms.</p>';
             return;
         }
-        
+
         let listHtml = '';
         Object.keys(rooms).forEach(roomName => {
             const room = rooms[roomName];
-            const clientCount = room.clients ? Object.keys(room.clients).length : 1; 
+            const clientCount = room.clients ? Object.keys(room.clients).length : 1;
             listHtml += `
                 <div class="admin-list-item">
                     <span>📡 <strong>${roomName.toUpperCase()}</strong> (${clientCount} nodes)</span>
@@ -329,19 +307,18 @@ window.terminateCastRoom = function(roomName) {
         .catch(err => alert("Error closing room: " + err.message));
 };
 
-// Setup Music Catalog Listener
 function setupFeaturedCatalogListener() {
     if (!adminDb) return;
     adminDb.ref('featuredCatalog').on('value', snapshot => {
         const tracks = snapshot.val();
         const listContainer = document.getElementById('admin-catalog-list');
         if (!listContainer) return;
-        
+
         if (!tracks) {
             listContainer.innerHTML = '<p class="text-xs text-zinc-500 font-bold py-4 text-center">No tracks featured.</p>';
             return;
         }
-        
+
         let listHtml = '';
         Object.keys(tracks).forEach(key => {
             const t = tracks[key];
@@ -362,19 +339,18 @@ window.deleteFeaturedTrack = function(key) {
         .catch(err => alert("Error deleting track: " + err.message));
 };
 
-// Setup API Key Rotator list
 function setupApiKeysListener() {
     if (!adminDb) return;
     adminDb.ref('apiKeys').on('value', snapshot => {
         const keysVal = snapshot.val();
         const listContainer = document.getElementById('admin-keys-list');
         if (!listContainer) return;
-        
+
         if (!keysVal) {
             listContainer.innerHTML = '<p class="text-xs text-zinc-500 font-bold py-4 text-center">Using fallback hardcoded API keys.</p>';
             return;
         }
-        
+
         let listHtml = '';
         Object.keys(keysVal).forEach(index => {
             const keyString = keysVal[index];
@@ -437,13 +413,12 @@ function setupAdminModalHandlers() {
 
     const handleLogin = async () => {
         const inputHash = await hashText(passInput.value.trim());
-        // Cryptographic one-way hash: plaintext password is never revealed in frontend code
         if (inputHash === '006657998771eb1ef75d0a26f8824af99da8bf4f7261d3a4d896708286a618eb') {
             loginView.classList.add('admin-step-hidden');
             dashboardView.classList.remove('admin-step-hidden');
             document.getElementById('admin-tabs').classList.remove('admin-tab-hidden');
             errorNode.innerText = '';
-            
+
             setupTabNavigation();
             setupCastMonitorListener();
             setupFeaturedCatalogListener();
@@ -481,7 +456,6 @@ function setupAdminModalHandlers() {
         });
     });
 
-    // Add Music Track
     const addMusicBtn = document.getElementById('admin-music-add-btn');
     addMusicBtn.addEventListener('click', () => {
         if (!adminDb) return;
@@ -489,12 +463,12 @@ function setupAdminModalHandlers() {
         const title = document.getElementById('admin-music-title').value.trim();
         const artist = document.getElementById('admin-music-artist').value.trim();
         const artUrl = document.getElementById('admin-music-arturl').value.trim();
-        
+
         if (!vId || !title || !artist) {
             alert("Please fill out Video ID, Title, and Artist!");
             return;
         }
-        
+
         adminDb.ref('featuredCatalog').push({
             videoId: vId,
             title: title,
@@ -509,28 +483,26 @@ function setupAdminModalHandlers() {
         }).catch(err => alert("Error: " + err.message));
     });
 
-    // Add API Key
     const addKeyBtn = document.getElementById('admin-key-add-btn');
     addKeyBtn.addEventListener('click', () => {
         if (!adminDb) return;
         const keyInput = document.getElementById('admin-key-input');
         const newKey = keyInput.value.trim();
         if (!newKey) return;
-        
+
         adminDb.ref('apiKeys').push(newKey).then(() => {
             keyInput.value = '';
             alert("API key added!");
         }).catch(err => alert("Error: " + err.message));
     });
 
-    // Send Alert Broadcast
     const sendAlertBtn = document.getElementById('admin-alert-send-btn');
     const alertStatus = document.getElementById('admin-alert-status');
     sendAlertBtn.addEventListener('click', () => {
         if (!adminDb) return;
         const alertMsg = document.getElementById('admin-alert-message').value.trim();
         if (!alertMsg) return;
-        
+
         adminDb.ref('broadcastMessage').set({
             text: alertMsg,
             ts: Date.now()
@@ -541,7 +513,6 @@ function setupAdminModalHandlers() {
         }).catch(err => alert("Error: " + err.message));
     });
 
-    // Save Countdown schedule
     const saveCountdownBtn = document.getElementById('admin-countdown-save-btn');
     const countdownStatus = document.getElementById('admin-countdown-status');
     saveCountdownBtn.addEventListener('click', () => {
@@ -549,9 +520,9 @@ function setupAdminModalHandlers() {
         const active = document.getElementById('admin-countdown-toggle').checked;
         const minutes = parseInt(document.getElementById('admin-countdown-minutes').value) || 5;
         const reason = document.getElementById('admin-countdown-reason').value.trim() || "Maintenance Scheduled";
-        
+
         const targetTime = Date.now() + (minutes * 60 * 1000);
-        
+
         adminDb.ref('maintenanceCountdown').set({
             active: active,
             targetTime: targetTime,
@@ -563,7 +534,6 @@ function setupAdminModalHandlers() {
     });
 }
 
-// Announcement Banner close
 const annBanner = document.getElementById('announcement-banner');
 const annClose = document.getElementById('announcement-close');
 if (annClose && annBanner) {
@@ -581,7 +551,6 @@ let playQueueArray = [], activeQueueIndex = -1;
 let autoplayEngineActive = true, crossfadeDurationSeconds = 0, crossfadeTriggeredFlag = false;
 let crossfadeIntervalPoller = null, timelineProgressPoller = null;
 
-// BeatWave Sync Collaborative Engine State
 let syncRoomId = null;
 let isSyncHost = false;
 let syncClientId = localStorage.getItem('beatwave-client-id') || ('web_' + Math.random().toString(36).substring(2, 9));
@@ -597,98 +566,98 @@ let syncQueueRef = null;
 let syncIgnoreRemoteLoop = false;
 let currentPlayingId = null;
 
-async function fetchWithRetry(url) {                        
-    try {                                
-        const currentKey = keys[keyIndex];                                
-        const targetUrl = url.replace(/key=[^&]+/, `key=${currentKey}`);                                                
-        const response = await fetch(targetUrl);                                
+async function fetchWithRetry(url) {
+    try {
+        const currentKey = keys[keyIndex];
+        const targetUrl = url.replace(/key=[^&]+/, `key=${currentKey}`);
+        const response = await fetch(targetUrl);
         const data = await response.json();
-        if (data.error && (data.error.errors[0].reason === 'quotaExceeded' || data.error.code === 400 || data.error.code === 403)) {                                        
-            console.warn(`Key #${keyIndex + 1} threshold reached. Rotating fallback layers...`);                                                            
-            if (keyIndex < keys.length - 1) {                                                
-                keyIndex++;                                                
-                return fetchWithRetry(url);                                        
-            } else {                                                
-                throw new Error("All API manifestations exhausted.");                                        
-            }                                
-        }                                
-        return data;                        
-    } catch (error) {                                
-        console.error("Fetch instance mismatch:", error);                                
-        if (keyIndex < keys.length - 1) {                                        
-            keyIndex++;                                        
-            return fetchWithRetry(url);                                
-        }                                
-        return null;                        
-    }                
+        if (data.error && (data.error.errors[0].reason === 'quotaExceeded' || data.error.code === 400 || data.error.code === 403)) {
+            console.warn(`Key #${keyIndex + 1} threshold reached. Rotating fallback layers...`);
+            if (keyIndex < keys.length - 1) {
+                keyIndex++;
+                return fetchWithRetry(url);
+            } else {
+                throw new Error("All API manifestations exhausted.");
+            }
+        }
+        return data;
+    } catch (error) {
+        console.error("Fetch instance mismatch:", error);
+        if (keyIndex < keys.length - 1) {
+            keyIndex++;
+            return fetchWithRetry(url);
+        }
+        return null;
+    }
 }
 
-function initConnect() {                        
+function initConnect() {
     if (!db) {
         alert("Firebase connection is initializing, please try again in a moment.");
         return;
     }
-    const room = prompt("Enter Cast Room Name:");                        
-    if (!room) return;                        
-    currentRoom = room.toLowerCase();                        
-    const choice = confirm("MOUNT ENVIRONMENT AS TV RECEIVER?\n\n[OK] = TV Monitor Mode\n[Cancel] = Mobile Control Client");                                    
-    if (choice) {                                
-        isTV = true;                 
-        document.getElementById('tvMode').classList.add('active');                
-        const roomBadge = document.getElementById('tvRoomTag');                
-        roomBadge.innerText = `ROOM ACCESS ID: ${currentRoom.toUpperCase()}`;                
-        roomBadge.classList.remove('hidden');                                
-        const innerIframeTarget = document.getElementById('player-hidden-container');                
-        document.getElementById('player-wrapper-tv').appendChild(innerIframeTarget);                
-        innerIframeTarget.classList.remove('opacity-0', 'pointer-events-none', 'w-1', 'h-1');                
+    const room = prompt("Enter Cast Room Name:");
+    if (!room) return;
+    currentRoom = room.toLowerCase();
+    const choice = confirm("MOUNT ENVIRONMENT AS TV RECEIVER?\n\n[OK] = TV Monitor Mode\n[Cancel] = Mobile Control Client");
+    if (choice) {
+        isTV = true;
+        document.getElementById('tvMode').classList.add('active');
+        const roomBadge = document.getElementById('tvRoomTag');
+        roomBadge.innerText = `ROOM ACCESS ID: ${currentRoom.toUpperCase()}`;
+        roomBadge.classList.remove('hidden');
+        const innerIframeTarget = document.getElementById('player-hidden-container');
+        document.getElementById('player-wrapper-tv').appendChild(innerIframeTarget);
+        innerIframeTarget.classList.remove('opacity-0', 'pointer-events-none', 'w-1', 'h-1');
         innerIframeTarget.className = "w-full h-full object-cover";
-        db.ref('rooms/' + currentRoom).on('value', s => {                     
-            if (s.val()?.lastCmd) handleCommand(s.val().lastCmd);                 
-        });                        
-    } else {                                
-        isTV = false;                 
-        document.getElementById('activeDevice').classList.replace('text-zinc-600', 'text-blue-500');                                
-        document.getElementById('deviceName').innerText = "Casting to: " + currentRoom;                        
-    }                
+        db.ref('rooms/' + currentRoom).on('value', s => {
+            if (s.val()?.lastCmd) handleCommand(s.val().lastCmd);
+        });
+    } else {
+        isTV = false;
+        document.getElementById('activeDevice').classList.replace('text-zinc-600', 'text-blue-500');
+        document.getElementById('deviceName').innerText = "Casting to: " + currentRoom;
+    }
 }
 
-function sendRemoteCommand(type, data = null) {                        
-    if (!currentRoom) { if (type === 'PLAY_PAUSE') toggleLocalPlay(); return; }                        
-    if (db) db.ref('rooms/' + currentRoom).update({ lastCmd: { type, data, ts: Date.now() } });                
+function sendRemoteCommand(type, data = null) {
+    if (!currentRoom) { if (type === 'PLAY_PAUSE') toggleLocalPlay(); return; }
+    if (db) db.ref('rooms/' + currentRoom).update({ lastCmd: { type, data, ts: Date.now() } });
 }
 
-function handleCommand(cmd) {                        
-    if (Date.now() - cmd.ts > 10000) return;                        
-    if (cmd.type === 'PLAY_PAUSE') toggleLocalPlay();                        
-    if (cmd.type === 'LOAD') loadMusic(cmd.data.id, cmd.data.t, cmd.data.img, cmd.data.a, true);                        
-    if (cmd.type === 'TOGGLE_VIDEO') document.body.className = cmd.data ? 'h-screen flex flex-col mode-video' : 'h-screen flex flex-col mode-audio';                
+function handleCommand(cmd) {
+    if (Date.now() - cmd.ts > 10000) return;
+    if (cmd.type === 'PLAY_PAUSE') toggleLocalPlay();
+    if (cmd.type === 'LOAD') loadMusic(cmd.data.id, cmd.data.t, cmd.data.img, cmd.data.a, true);
+    if (cmd.type === 'TOGGLE_VIDEO') document.body.className = cmd.data ? 'h-screen flex flex-col mode-video' : 'h-screen flex flex-col mode-audio';
 }
 
-function toggleVideoMode() {                        
-    videoEnabled = !videoEnabled;                        
-    document.getElementById('videoToggle').innerText = `Video: ${videoEnabled ? 'On' : 'Off'}`;                        
-    sendRemoteCommand('TOGGLE_VIDEO', videoEnabled);                
+function toggleVideoMode() {
+    videoEnabled = !videoEnabled;
+    document.getElementById('videoToggle').innerText = `Video: ${videoEnabled ? 'On' : 'Off'}`;
+    sendRemoteCommand('TOGGLE_VIDEO', videoEnabled);
 }
 
-const tag = document.createElement('script');         
-tag.src = "https://www.youtube.com/iframe_api";                
-document.body.appendChild(tag);                        
+const tag = document.createElement('script');
+tag.src = "https://www.youtube.com/iframe_api";
+document.body.appendChild(tag);
 
-function onYouTubeIframeAPIReady() {             
-    player = new YT.Player('player', {                 
-        height: '100%',                 
-        width: '100%',                 
-        playerVars: { 'autoplay': 1, 'controls': 0, 'rel': 0, 'showinfo': 0, 'iv_load_policy': 3 },                 
-        events: {                     
-            'onStateChange': onPlayerStateChange                 
-        }             
-    });         
-}                        
+function onYouTubeIframeAPIReady() {
+    player = new YT.Player('player', {
+        height: '100%',
+        width: '100%',
+        playerVars: { 'autoplay': 1, 'controls': 0, 'rel': 0, 'showinfo': 0, 'iv_load_policy': 3 },
+        events: {
+            'onStateChange': onPlayerStateChange
+        }
+    });
+}
 
 function onPlayerStateChange(e) {
     playState = (e.data == YT.PlayerState.PLAYING);
     document.getElementById('playIcon').className = playState ? 'fa-solid fa-pause' : 'fa-solid fa-play ml-0.5';
-    
+
     if (e.data == YT.PlayerState.PLAYING) {
         crossfadeTriggeredFlag = false;
         startPlaybackMonitoring();
@@ -718,7 +687,7 @@ function startTimelineTrackerEngine() {
         if (!player || typeof player.getCurrentTime !== 'function' || typeof player.getDuration !== 'function') return;
         const currentTime = player.getCurrentTime() || 0;
         const duration = player.getDuration() || 0;
-        
+
         if (duration > 0) {
             const percentage = (currentTime / duration) * 100;
             document.getElementById('progressTimelineFill').style.width = `${percentage}%`;
@@ -741,7 +710,7 @@ window.seekTrackTimeline = function(event) {
     const clickPositionX = event.clientX - rect.left;
     const percentage = Math.max(0, Math.min(1, clickPositionX / rect.width));
     const duration = player.getDuration();
-    
+
     if (duration > 0) {
         const destinationTargetTime = percentage * duration;
         player.seekTo(destinationTargetTime, true);
@@ -758,7 +727,7 @@ window.toggleTheaterMode = function(shouldActivate) {
     const modal = document.getElementById('theater-viewframe');
     const hiddenContainer = document.getElementById('player-hidden-container');
     const mainVideoMount = document.getElementById('theaterVideoMount');
-    
+
     if (shouldActivate) {
         modal.classList.add('active-frame');
         mainVideoMount.appendChild(hiddenContainer);
@@ -802,9 +771,9 @@ function executeAudioCrossfadeEngine() {
     }, stepInterval);
 }
 
-window.toggleLocalPlay = function() {             
-    if(!player || typeof player.pauseVideo !== 'function') return;            
-    playState ? player.pauseVideo() : player.playVideo();         
+window.toggleLocalPlay = function() {
+    if(!player || typeof player.pauseVideo !== 'function') return;
+    playState ? player.pauseVideo() : player.playVideo();
 }
 
 window.toggleAutoplayConfig = function(isActive) { autoplayEngineActive = isActive; }
@@ -815,13 +784,13 @@ window.updateCrossfadeConfig = function(val) {
     if (playState) startPlaybackMonitoring();
 }
 
-window.loadMusic = function(id, t, img, a, remoteBypass = false) {                        
-    const parsedTitle = t.replace(/"/g, '&quot;').replace(/'/g, '&#39;');            
+window.loadMusic = function(id, t, img, a, remoteBypass = false) {
+    const parsedTitle = t.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     const parsedArtist = a.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
     const trackingAsset = { id, t: parsedTitle, img, a: parsedArtist };
     const existingMatchIndex = playQueueArray.findIndex(item => item.id === id);
-    
+
     if (existingMatchIndex === -1) {
         playQueueArray.push(trackingAsset);
         updateQueueInterfaceDisplay();
@@ -829,7 +798,7 @@ window.loadMusic = function(id, t, img, a, remoteBypass = false) {
 
     if (!remoteBypass && currentRoom && !isTV) {
         sendRemoteCommand('LOAD', { id, t: parsedTitle, img, a: parsedArtist });
-        document.getElementById('nowArt').src = img;                 
+        document.getElementById('nowArt').src = img;
         document.getElementById('nowTitle').innerText = parsedTitle;
         document.getElementById('nowArtistLabel').innerText = parsedArtist;
         return;
@@ -843,35 +812,33 @@ window.loadMusic = function(id, t, img, a, remoteBypass = false) {
     document.getElementById('theaterTrackTitle').innerText = parsedTitle;
     document.getElementById('theaterTrackArtist').innerText = parsedArtist;
 
-    if (isTV) {                                
-        player.loadVideoById(id);                                
-        document.getElementById('tvArt').src = img;                                
-        document.getElementById('tvTitle').innerText = parsedTitle;                                
-        document.getElementById('tvArtist').innerText = parsedArtist;                        
-    } else {                                
-        player.loadVideoById(id);                                
-        document.getElementById('nowArt').src = img;                 
-        document.getElementById('nowTitle').innerText = parsedTitle;                        
-        document.getElementById('nowArtistLabel').innerText = parsedArtist;                        
+    if (isTV) {
+        player.loadVideoById(id);
+        document.getElementById('tvArt').src = img;
+        document.getElementById('tvTitle').innerText = parsedTitle;
+        document.getElementById('tvArtist').innerText = parsedArtist;
+    } else {
+        player.loadVideoById(id);
+        document.getElementById('nowArt').src = img;
+        document.getElementById('nowTitle').innerText = parsedTitle;
+        document.getElementById('nowArtistLabel').innerText = parsedArtist;
     }
 
-    // Broadcast track change across BeatWave Sync room
     if (syncRoomId && !remoteBypass && !syncIgnoreRemoteLoop) {
         broadcastSyncPlayback(true, 0);
         sendSyncSystemMessage(`🎶 Now playing: ${parsedTitle}`);
-    }                
+    }
 }
 
 window.pushTrackToQueueArray = function(id, t, img, a, eventNode) {
     if (eventNode) eventNode.stopPropagation();
-    const parsedTitle = t.replace(/"/g, '&quot;').replace(/'/g, '&#39;');            
+    const parsedTitle = t.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     const parsedArtist = a.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-    
+
     if (playQueueArray.some(item => item.id === id)) return;
     playQueueArray.push({ id, t: parsedTitle, img, a: parsedArtist });
     updateQueueInterfaceDisplay();
 
-    // Broadcast collaborative queue to BeatWave Sync room
     if (syncRoomId && !syncIgnoreRemoteLoop) {
         broadcastSyncQueue();
         sendSyncSystemMessage(`➕ ${syncUserName} added "${parsedTitle}" to the queue`);
@@ -948,12 +915,12 @@ window.triggerPageSearch = async function() {
     const query = document.getElementById('searchPageInput').value.trim();
     if (!query) return;
     switchPage('search');
-    
-    const grid = document.getElementById('searchGrid');                        
-    grid.innerHTML = '<div class="col-span-full py-20 text-center"><i class="fa-solid fa-circle-notch fa-spin text-4xl text-white"></i></div>';                                                
-    const data = await fetchWithRetry(`https://www.googleapis.com/youtube/v3/search?part=snippet&maxResults=18&q=${encodeURIComponent(query)}&type=video&key=${keys[keyIndex]}`);                        
-    if (data && data.items) render(data.items, 'searchGrid');                        
-    else grid.innerHTML = '<p class="col-span-full text-center text-zinc-500">Service threshold timed out. Verify rotation manifest.</p>';                
+
+    const grid = document.getElementById('searchGrid');
+    grid.innerHTML = '<div class="col-span-full py-20 text-center"><i class="fa-solid fa-circle-notch fa-spin text-4xl text-white"></i></div>';
+    const data = await fetchWithRetry(`https://www.googleapis.com/youtube/v3/search?part=snippet&maxResults=18&q=${encodeURIComponent(query)}&type=video&key=${keys[keyIndex]}`);
+    if (data && data.items) render(data.items, 'searchGrid');
+    else grid.innerHTML = '<p class="col-span-full text-center text-zinc-500">Service threshold timed out. Verify rotation manifest.</p>';
 }
 
 window.triggerQuickFilter = function(query) {
@@ -964,22 +931,22 @@ window.triggerQuickFilter = function(query) {
     }
 }
 
-function render(items, gridId) {                        
-    document.getElementById(gridId).innerHTML = items.map(i => {                
-        const titleSought = i.snippet.title.replace(/"/g, '&quot;').replace(/'/g, '\\\'');                
-        const trackArtist = i.snippet.channelTitle.replace(/"/g, '&quot;').replace(/'/g, '\\\'');                                
-        return `                                
-            <div class="glass p-4 rounded-2xl cursor-pointer hover-card transition group relative flex flex-col h-full" onclick="loadMusic('${i.id.videoId}', '${titleSought}', '${i.snippet.thumbnails.high.url}', '${trackArtist}')">                                        
+function render(items, gridId) {
+    document.getElementById(gridId).innerHTML = items.map(i => {
+        const titleSought = i.snippet.title.replace(/"/g, '&quot;').replace(/'/g, '\\\'');
+        const trackArtist = i.snippet.channelTitle.replace(/"/g, '&quot;').replace(/'/g, '\\\'');
+        return `
+            <div class="glass p-4 rounded-2xl cursor-pointer hover-card transition group relative flex flex-col h-full" onclick="loadMusic('${i.id.videoId}', '${titleSought}', '${i.snippet.thumbnails.high.url}', '${trackArtist}')">
                 <div class="relative overflow-hidden rounded-xl mb-4 aspect-square">
-                    <img src="${i.snippet.thumbnails.high.url}" class="w-full h-full object-cover group-hover:scale-105 transition shadow-lg">                                        
+                    <img src="${i.snippet.thumbnails.high.url}" class="w-full h-full object-cover group-hover:scale-105 transition shadow-lg">
                     <button onclick="pushTrackToQueueArray('${i.id.videoId}', '${titleSought}', '${i.snippet.thumbnails.high.url}', '${trackArtist}', event)" class="absolute bottom-2 right-2 w-8 h-8 bg-black/80 hover:bg-white hover:text-black rounded-lg backdrop-blur-md flex items-center justify-center border border-white/10 text-white opacity-0 group-hover:opacity-100 transition transform translate-y-1 group-hover:translate-y-0" title="Add to Queue">
                         <i class="fa-solid fa-plus text-xs"></i>
                     </button>
                 </div>
-                <div class="font-bold line-clamp-2 text-sm text-white flex-1">${i.snippet.title}</div>                                        
-                <div class="text-[10px] text-zinc-500 font-bold uppercase mt-2 tracking-widest truncate">${i.snippet.channelTitle}</div>                                
-            </div>                        
-        `}).join('');                
+                <div class="font-bold line-clamp-2 text-sm text-white flex-1">${i.snippet.title}</div>
+                <div class="text-[10px] text-zinc-500 font-bold uppercase mt-2 tracking-widest truncate">${i.snippet.channelTitle}</div>
+            </div>
+        `}).join('');
 }
 
 window.switchPage = function(pageId) {
@@ -1011,7 +978,7 @@ function setDynamicAmbientBlur(coverUrl, fallbackSeed) {
         setDynamicThemeFallback(fallbackSeed);
         return;
     }
-    
+
     const img = new Image();
     img.crossOrigin = "anonymous";
     img.src = coverUrl + (coverUrl.includes('?') ? '&' : '?') + 't=' + Date.now();
@@ -1022,10 +989,10 @@ function setDynamicAmbientBlur(coverUrl, fallbackSeed) {
             canvas.height = 10;
             const ctx = canvas.getContext('2d');
             ctx.drawImage(img, 0, 0, 10, 10);
-            
+
             const imgData = ctx.getImageData(0, 0, 10, 10).data;
             let r = 0, g = 0, b = 0, count = 0;
-            
+
             for (let i = 0; i < imgData.length; i += 4) {
                 if (imgData[i+3] < 50) continue;
                 r += imgData[i];
@@ -1033,13 +1000,13 @@ function setDynamicAmbientBlur(coverUrl, fallbackSeed) {
                 b += imgData[i+2];
                 count++;
             }
-            
+
             if (count === 0) throw new Error("No solid pixels detected");
-            
+
             r = Math.floor(r / count);
             g = Math.floor(g / count);
             b = Math.floor(b / count);
-            
+
             const color = `rgb(${r}, ${g}, ${b})`;
             document.documentElement.style.setProperty('--accent', color);
             document.documentElement.style.setProperty('--accent-glow', `rgba(${r}, ${g}, ${b}, 0.35)`);
@@ -1068,7 +1035,7 @@ window.applyAudioPreset = function(preset) {
     btns.forEach(b => {
         b.className = "eq-preset-btn px-4 py-2.5 rounded-xl border border-white/5 bg-zinc-900 text-xs text-zinc-300 font-bold transition hover:bg-white/10";
     });
-    
+
     const activeBtn = document.querySelector(`.eq-preset-btn[data-preset="${preset}"]`);
     if (activeBtn) {
         activeBtn.className = "eq-preset-btn active px-4 py-2.5 rounded-xl border border-white/5 bg-white/5 text-xs text-zinc-300 font-bold transition hover:bg-white/10";
@@ -1087,30 +1054,30 @@ window.startCastingRoomNode = function(asTV = false) {
         alert("Please enter a valid Cast Room ID.");
         return;
     }
-    
+
     currentRoom = roomVal;
-    
+
     if (asTV) {
-        isTV = true;                 
-        document.getElementById('tvMode').classList.add('active');                
-        const roomBadge = document.getElementById('tvRoomTag');                
-        roomBadge.innerText = `ROOM ACCESS ID: ${currentRoom.toUpperCase()}`;                
-        roomBadge.classList.remove('hidden');                                
-        const innerIframeTarget = document.getElementById('player-hidden-container');                
-        document.getElementById('player-wrapper-tv').appendChild(innerIframeTarget);                
-        innerIframeTarget.classList.remove('opacity-0', 'pointer-events-none', 'w-1', 'h-1');                
+        isTV = true;
+        document.getElementById('tvMode').classList.add('active');
+        const roomBadge = document.getElementById('tvRoomTag');
+        roomBadge.innerText = `ROOM ACCESS ID: ${currentRoom.toUpperCase()}`;
+        roomBadge.classList.remove('hidden');
+        const innerIframeTarget = document.getElementById('player-hidden-container');
+        document.getElementById('player-wrapper-tv').appendChild(innerIframeTarget);
+        innerIframeTarget.classList.remove('opacity-0', 'pointer-events-none', 'w-1', 'h-1');
         innerIframeTarget.className = "w-full h-full object-cover";
-        
-        db.ref('rooms/' + currentRoom).on('value', s => {                     
-            if (s.val()?.lastCmd) handleCommand(s.val().lastCmd);                 
+
+        db.ref('rooms/' + currentRoom).on('value', s => {
+            if (s.val()?.lastCmd) handleCommand(s.val().lastCmd);
         });
-        
+
         document.getElementById('castStatusIndicator').className = "w-3 h-3 rounded-full bg-emerald-500 animate-pulse";
         document.getElementById('castStatusText').className = "text-xs font-bold text-emerald-400";
         document.getElementById('castStatusText').innerText = `Active Receiver (Room: ${currentRoom.toUpperCase()})`;
         document.getElementById('castDisconnectBtn').classList.remove('hidden');
     } else {
-        isTV = false;                 
+        isTV = false;
         db.ref('rooms/' + currentRoom).update({
             active: true,
             lastUpdated: Date.now()
@@ -1119,7 +1086,7 @@ window.startCastingRoomNode = function(asTV = false) {
             document.getElementById('castStatusText').className = "text-xs font-bold text-emerald-400";
             document.getElementById('castStatusText').innerText = `Casting Controller Active (Room: ${currentRoom.toUpperCase()})`;
             document.getElementById('castDisconnectBtn').classList.remove('hidden');
-            
+
             document.getElementById('activeDevice').className = "flex items-center gap-3 px-4 py-2 rounded-full bg-blue-500/10 text-blue-400 font-bold text-[9px] uppercase tracking-widest transition";
             document.getElementById('deviceName').innerText = "Casting to: " + currentRoom.toUpperCase();
         }).catch(err => {
@@ -1134,50 +1101,47 @@ window.disconnectCastingNode = function() {
             document.getElementById('tvMode').classList.remove('active');
             const roomBadge = document.getElementById('tvRoomTag');
             roomBadge.classList.add('hidden');
-            
+
             const innerIframeTarget = document.getElementById('player-hidden-container');
             document.body.appendChild(innerIframeTarget);
             innerIframeTarget.className = "absolute pointer-events-none opacity-0 left-0 top-0 w-1 h-1 overflow-hidden z-0";
-            
+
             db.ref('rooms/' + currentRoom).off('value');
         }
-        
+
         document.getElementById('castStatusIndicator').className = "w-3 h-3 rounded-full bg-zinc-700 animate-pulse";
         document.getElementById('castStatusText').className = "text-xs font-bold text-zinc-500";
         document.getElementById('castStatusText').innerText = "Not casting";
         document.getElementById('castDisconnectBtn').classList.add('hidden');
-        
+
         document.getElementById('activeDevice').className = "flex items-center gap-3 px-4 py-2 rounded-full bg-zinc-900/50 text-zinc-600 font-bold text-[9px] uppercase tracking-widest transition";
         document.getElementById('deviceName').innerText = "Local Device";
-        
+
         currentRoom = null;
         isTV = false;
     }
 };
 
-// ==========================================================================
-// BEATWAVE SYNC COLLABORATIVE ENGINE & LIVE CHAT CONTROLLER
-// ==========================================================================
 
 window.openSyncModal = function() {
     const modal = document.getElementById('syncRoomModal');
     if (!modal) return;
     modal.classList.add('active');
-    
+
     const joinView = document.getElementById('syncModalJoinView');
     const activeView = document.getElementById('syncModalActiveView');
-    
+
     if (syncRoomId) {
         joinView.classList.add('hidden');
         activeView.classList.remove('hidden');
         document.getElementById('syncModalActiveRoomText').innerText = syncRoomId.toUpperCase();
-        
+
         const roleBadge = document.getElementById('syncModalRoleBadge');
         if (roleBadge) {
             roleBadge.className = isSyncHost ? 'sync-role-badge sync-role-host' : 'sync-role-badge sync-role-guest';
             roleBadge.innerText = isSyncHost ? 'HOST' : 'GUEST';
         }
-        
+
         const appDeepLink = document.getElementById('syncModalAppDeepLink');
         if (appDeepLink) {
             appDeepLink.href = `beatwave://sync?room=${encodeURIComponent(syncRoomId)}`;
@@ -1198,13 +1162,13 @@ window.closeSyncModal = function() {
 window.toggleSyncChatDrawer = function(forceState = null) {
     const drawer = document.getElementById('syncChatDrawer');
     if (!drawer) return;
-    
+
     if (forceState !== null) {
         syncChatDrawerOpen = forceState;
     } else {
         syncChatDrawerOpen = !syncChatDrawerOpen;
     }
-    
+
     if (syncChatDrawerOpen) {
         drawer.classList.add('open');
         syncUnreadMessagesCount = 0;
@@ -1215,7 +1179,7 @@ window.toggleSyncChatDrawer = function(forceState = null) {
         }
         const input = document.getElementById('syncChatInput');
         if (input) input.focus();
-        
+
         const container = document.getElementById('syncChatMessages');
         if (container) container.scrollTop = container.scrollHeight;
     } else {
@@ -1246,32 +1210,31 @@ window.joinSyncRoom = function(roomCode, asHost = false) {
         alert("Connecting to database, please try again in a moment.");
         return;
     }
-    
+
     const cleanRoom = roomCode.toUpperCase().replace(/[^A-Z0-9_-]/g, '');
     if (!cleanRoom) return;
-    
+
     if (syncRoomId && syncRoomId !== cleanRoom) {
         leaveSyncRoom();
     }
-    
+
     syncRoomId = cleanRoom;
     isSyncHost = asHost;
-    
+
     const pill = document.getElementById('syncStatusPill');
     const roomNameText = document.getElementById('syncRoomNameText');
     const roleBadge = document.getElementById('syncRoleBadge');
-    
+
     if (pill && roomNameText && roleBadge) {
         pill.classList.remove('hidden');
         roomNameText.innerText = syncRoomId;
         roleBadge.className = isSyncHost ? 'sync-role-badge sync-role-host' : 'sync-role-badge sync-role-guest';
         roleBadge.innerText = isSyncHost ? 'HOST' : 'GUEST';
     }
-    
+
     const chatRoomName = document.getElementById('syncChatRoomName');
     if (chatRoomName) chatRoomName.innerText = syncRoomId;
-    
-    // Register presence in Firebase RTDB
+
     const clientRef = db.ref(`sync_rooms/${syncRoomId}/listeners/${syncClientId}`);
     clientRef.set({
         name: syncUserName,
@@ -1280,16 +1243,13 @@ window.joinSyncRoom = function(roomCode, asHost = false) {
         lastSeen: Date.now()
     });
     clientRef.onDisconnect().remove();
-    
-    // Attach real-time listeners for room state
+
     setupSyncRoomListeners();
-    
-    // System join broadcast
+
     sendSyncSystemMessage(`${syncUserName} joined the room.`);
-    
+
     showLiveToast(`Connected to Sync Room: ${syncRoomId} (${isSyncHost ? 'Host' : 'Guest'})`);
-    
-    // Update URL query parameter without full reload
+
     const url = new URL(window.location);
     url.searchParams.set('sync', syncRoomId);
     window.history.replaceState({}, '', url);
@@ -1297,7 +1257,7 @@ window.joinSyncRoom = function(roomCode, asHost = false) {
 
 window.leaveSyncRoom = function() {
     if (!syncRoomId) return;
-    
+
     if (db) {
         db.ref(`sync_rooms/${syncRoomId}/listeners/${syncClientId}`).remove();
         if (syncPlaybackRef) syncPlaybackRef.off();
@@ -1305,19 +1265,19 @@ window.leaveSyncRoom = function() {
         if (syncListenersRef) syncListenersRef.off();
         if (syncQueueRef) syncQueueRef.off();
     }
-    
+
     sendSyncSystemMessage(`${syncUserName} left the room.`);
     showLiveToast(`Disconnected from Sync Room ${syncRoomId}`);
-    
+
     syncRoomId = null;
     isSyncHost = false;
-    
+
     const pill = document.getElementById('syncStatusPill');
     if (pill) pill.classList.add('hidden');
-    
+
     closeSyncModal();
     toggleSyncChatDrawer(false);
-    
+
     const url = new URL(window.location);
     url.searchParams.delete('sync');
     url.searchParams.delete('room');
@@ -1340,40 +1300,36 @@ window.copySyncRoomLink = function() {
 
 function setupSyncRoomListeners() {
     if (!db || !syncRoomId) return;
-    
-    // 1. Listeners presence counter
+
     syncListenersRef = db.ref(`sync_rooms/${syncRoomId}/listeners`);
     syncListenersRef.on('value', snapshot => {
         const listeners = snapshot.val() || {};
         const count = Object.keys(listeners).length;
-        
+
         const countText = `${count} listener${count === 1 ? '' : 's'}`;
         const headerCountNode = document.getElementById('syncListenersCount');
         const chatCountNode = document.getElementById('syncChatListenerCount');
         const modalCountNode = document.getElementById('syncModalListenersText');
-        
+
         if (headerCountNode) headerCountNode.innerText = `${count}`;
         if (chatCountNode) chatCountNode.innerText = `${countText} online`;
         if (modalCountNode) modalCountNode.innerText = `${countText} Connected`;
     });
-    
-    // 2. Playback State Synchronization
+
     syncPlaybackRef = db.ref(`sync_rooms/${syncRoomId}/playback`);
     syncPlaybackRef.on('value', snapshot => {
         const playback = snapshot.val();
         if (!playback) return;
-        
+
         if (playback.updatedBy === syncClientId) return;
-        
+
         syncIgnoreRemoteLoop = true;
-        
-        // Synchronize track selection
+
         if (playback.videoId && playback.videoId !== currentPlayingId) {
             currentPlayingId = playback.videoId;
             loadMusic(playback.videoId, playback.title, playback.artUrl, playback.artist, true);
         }
-        
-        // Synchronize play / pause state
+
         if (player && typeof player.getPlayerState === 'function') {
             const isPlayerPlaying = player.getPlayerState() === YT.PlayerState.PLAYING;
             if (playback.isPlaying && !isPlayerPlaying) {
@@ -1381,23 +1337,21 @@ function setupSyncRoomListeners() {
             } else if (!playback.isPlaying && isPlayerPlaying) {
                 player.pauseVideo();
             }
-            
-            // Synchronize seek position with drift threshold
+
             if (playback.isPlaying && typeof player.getCurrentTime === 'function') {
                 const elapsedSinceUpdate = (Date.now() - playback.updatedAt) / 1000;
                 const expectedCurrentTime = playback.currentTime + elapsedSinceUpdate;
                 const localCurrentTime = player.getCurrentTime() || 0;
-                
+
                 if (Math.abs(expectedCurrentTime - localCurrentTime) > 2.5) {
                     player.seekTo(expectedCurrentTime, true);
                 }
             }
         }
-        
+
         setTimeout(() => { syncIgnoreRemoteLoop = false; }, 300);
     });
-    
-    // 3. Collaborative Queue Synchronization
+
     syncQueueRef = db.ref(`sync_rooms/${syncRoomId}/queue`);
     syncQueueRef.on('value', snapshot => {
         const queueData = snapshot.val();
@@ -1406,8 +1360,7 @@ function setupSyncRoomListeners() {
             updateQueueInterfaceDisplay();
         }
     });
-    
-    // 4. In-Room Live Chat Stream
+
     const chatContainer = document.getElementById('syncChatMessages');
     if (chatContainer) {
         chatContainer.innerHTML = `
@@ -1416,7 +1369,7 @@ function setupSyncRoomListeners() {
             </div>
         `;
     }
-    
+
     syncChatRef = db.ref(`sync_rooms/${syncRoomId}/chat`);
     syncChatRef.limitToLast(50).on('child_added', snapshot => {
         const msg = snapshot.val();
@@ -1427,11 +1380,11 @@ function setupSyncRoomListeners() {
 
 function broadcastSyncPlayback(isPlaying = null, seekTime = null) {
     if (!syncRoomId || !db || syncIgnoreRemoteLoop) return;
-    
+
     const currentTrack = playQueueArray[activeQueueIndex] || {};
     const currentTime = (seekTime !== null) ? seekTime : (player && typeof player.getCurrentTime === 'function' ? player.getCurrentTime() : 0);
     const playingState = (isPlaying !== null) ? isPlaying : playState;
-    
+
     db.ref(`sync_rooms/${syncRoomId}/playback`).set({
         videoId: currentTrack.id || currentPlayingId || '',
         title: currentTrack.t || document.getElementById('nowTitle')?.innerText || '',
@@ -1465,12 +1418,12 @@ window.handleSendSyncChatMessage = function(event) {
         showLiveToast("Join a Sync Room first to send chat messages!");
         return;
     }
-    
+
     const input = document.getElementById('syncChatInput');
     if (!input) return;
     const text = input.value.trim();
     if (!text) return;
-    
+
     db.ref(`sync_rooms/${syncRoomId}/chat`).push({
         sender: syncUserName,
         senderId: syncClientId,
@@ -1487,15 +1440,15 @@ window.handleSendSyncChatMessage = function(event) {
 function appendSyncChatMessage(msg) {
     const container = document.getElementById('syncChatMessages');
     if (!container) return;
-    
+
     const isSelf = msg.senderId === syncClientId;
     const isSystem = msg.isSystem || msg.sender === 'System';
-    
+
     const msgEl = document.createElement('div');
     msgEl.className = isSystem ? 'chat-msg-item chat-msg-system' : (isSelf ? 'chat-msg-item chat-msg-self' : 'chat-msg-item chat-msg-peer');
-    
+
     const timeStr = new Date(msg.timestamp || Date.now()).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-    
+
     if (isSystem) {
         msgEl.innerHTML = `<div class="chat-bubble">${msg.text}</div>`;
     } else {
@@ -1509,10 +1462,10 @@ function appendSyncChatMessage(msg) {
             <div class="chat-bubble">${escapeHtml(msg.text)}</div>
         `;
     }
-    
+
     container.appendChild(msgEl);
     container.scrollTop = container.scrollHeight;
-    
+
     if (!syncChatDrawerOpen && !isSelf) {
         syncUnreadMessagesCount++;
         const badge = document.getElementById('syncUnreadBadge');
@@ -1532,17 +1485,14 @@ function escapeHtml(text) {
     return div.innerHTML;
 }
 
-window.onload = async () => {                         
+window.onload = async () => {
     const progressNode = document.getElementById('loadingProgressFillNode');
     if(progressNode) progressNode.style.width = '50%';
 
-    // Initialize HLS Background video
     initBackgroundVideo();
 
-    // Auto-fetch download counts from GitHub Release API
     fetchGithubDownloads();
 
-    // Multipage routing initial loading
     const initialHash = location.hash.replace('#', '') || 'discover';
     switchPage(initialHash);
     window.addEventListener('hashchange', () => {
@@ -1550,7 +1500,6 @@ window.onload = async () => {
         switchPage(hash);
     });
 
-    // Liquid theme toggle controller
     const liquidBtn = document.getElementById('liquidToggleBtn');
     const isLightInit = document.body.classList.contains('light-theme');
     if (liquidBtn) {
@@ -1566,13 +1515,12 @@ window.onload = async () => {
             localStorage.setItem('beatwave-theme', isLightNow ? 'light' : 'dark');
         });
     }
-    
+
     const searchInput = document.getElementById('searchPageInput');
     if (searchInput) {
         searchInput.addEventListener('keypress', e => { if (e.key === 'Enter') triggerPageSearch(); });
     }
 
-    // Auto-join sync room if specified in URL parameters (?sync=XYZ or ?room=XYZ)
     const urlParams = new URLSearchParams(window.location.search);
     const syncParam = urlParams.get('sync') || urlParams.get('room');
     if (syncParam) {
@@ -1587,7 +1535,6 @@ window.onload = async () => {
         if(loader) loader.classList.add('fade-out');
     }, 100);
 
-    // Fetch trending music asynchronously in the background
     fetchWithRetry(`https://www.googleapis.com/youtube/v3/search?part=snippet&maxResults=12&q=trending+music&type=video&key=${keys[0]}`)
         .then(data => {
             if (data && data.items) render(data.items, 'trendingGrid');

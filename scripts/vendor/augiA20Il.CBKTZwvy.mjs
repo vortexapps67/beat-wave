@@ -6,12 +6,12 @@ function t(e, t) {
       { hash: `91nucm`, mediaQuery: `(min-width: 810px) and (max-width: 1199.98px)` },
       { hash: `1plc6w3`, mediaQuery: `(max-width: 809.98px)` },
     ],
-    description: `Stream millions of songs for free with zero ads, zero tracking, and no account required. Beautiful web player and Android app by Vortex Apps.`,
+    description: `BeatWave is a free, open-source (GPL-3.0), ad-free music player for Android, Windows PC and the web. Stream from YouTube Music with word-synced lyrics, offline downloads, FLAC support and no account required.`,
     elements: {},
     robots: `max-image-preview:large`,
     serializationId: `framer-ZKE9F`,
     socialImage: `../../assets/misc/lqk22srk5ONTtUIaORm3UXY12qQ.png`,
-    title: `BeatWave | Free, Ad-Free Music Streaming by VortexApps`,
+    title: `BeatWave — Free, Ad-Free Music Player for Android, PC & Web`,
     viewport: `width=device-width`,
   };
 }

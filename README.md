@@ -11,11 +11,11 @@ A free, open-source (GPL-3.0), ad-free music player from [VortexApps](https://vo
 
 | Platform | Current version | Where |
 | --- | --- | --- |
-| Android | v6.1.1 (APK, 63.30 MB, 18 Oct 2026) | [GitHub Releases](https://github.com/vortexapps67/BeatWave/releases/latest) · [Download page](https://beatwave.beatlabs.dev/subpages/download.html) |
-| Windows PC | v2.0.0 (zip, 31.31 MB, 22 Aug 2026) | [beatwavepc releases](https://github.com/vortexapps67/beatwavepc/releases/latest) · [beatwavepc.vercel.app](https://beatwavepc.vercel.app) |
-| Web | Always current | [beatwave.beatlabs.dev/web.html](https://beatwave.beatlabs.dev/web.html) |
+| Android | v6.1.1 (APK, 63.30 MB, 18 Oct 2026) | [GitHub Releases](https://github.com/vortexapps67/BeatWave/releases/latest) · [Download page](https://beatwave.de5.net/download.html) |
+| Windows PC | v3.0.1 (setup exe, 221.16 MB, 31 Dec 2026) | [beatwave-pc releases](https://github.com/arshhpersonal18/beatwave-pc/releases/latest) · [beatwavepc.vercel.app](https://beatwavepc.vercel.app) |
+| Web | Always current | [beatwave.de5.net/web.html](https://beatwave.de5.net/web.html) |
 
-This repository holds the website, the web player and the Android app sources. BeatWave PC lives in [vortexapps67/beatwavepc](https://github.com/vortexapps67/beatwavepc).
+This repository holds the website, the web player and the Android app sources. BeatWave PC lives in [arshhpersonal18/beatwave-pc](https://github.com/arshhpersonal18/beatwave-pc).
 
 ## Features
 
@@ -52,7 +52,7 @@ This repository holds the website, the web player and the Android app sources. B
 
 ### Android
 
-1. Download `beatwave-v6.1.1-gms.apk` from [GitHub Releases](https://github.com/vortexapps67/BeatWave/releases/latest) or the [download page](https://beatwave.beatlabs.dev/subpages/download.html). The checksum is listed on the download page.
+1. Download `beatwave-v6.1.1-gms.apk` from [GitHub Releases](https://github.com/vortexapps67/BeatWave/releases/latest) or the [download page](https://beatwave.de5.net/download.html). The checksum is listed on the download page.
 2. Allow your browser or file manager to install unknown apps when Android asks.
 3. Open the APK, confirm the install and allow notifications for playback controls.
 4. Requires Android 8.0 (API 26) or newer.
@@ -61,11 +61,11 @@ Updates install over the existing app. The GMS build includes Google Cast suppor
 
 ### Windows PC
 
-Download the latest zip from [beatwavepc releases](https://github.com/vortexapps67/beatwavepc/releases/latest), verify its SHA-256 checksum (listed on the [download page](https://beatwave.beatlabs.dev/subpages/download.html)), extract it to a folder you can write to and run BeatWave. SmartScreen may ask for confirmation because the build is not code-signed.
+Download the latest `beatwavepc-setup.exe` from [beatwave-pc releases](https://github.com/arshhpersonal18/beatwave-pc/releases/latest), verify its SHA-256 checksum (listed on the [download page](https://beatwave.de5.net/download.html)), run the installer and choose whether to install for all users or only you. BeatWave PC requires 300MB+ of free space and the ability to run `beatwavepc-setup.exe`. SmartScreen may ask for confirmation because the build is not code-signed.
 
 ### Web player
 
-Open [beatwave.beatlabs.dev/web.html](https://beatwave.beatlabs.dev/web.html) in a current browser. Nothing to install.
+Open [beatwave.de5.net/web.html](https://beatwave.de5.net/web.html) in a current browser. Nothing to install.
 
 ## Building from source
 
@@ -132,15 +132,16 @@ The settings dashboard in `beatwave-admin.js` unlocks in the browser by comparin
 
 ## Privacy
 
-BeatWave needs no account and runs no ads, analytics or tracking. Preferences, web-player storage and Android downloads stay on the device. See the [Privacy Policy](https://beatwave.beatlabs.dev/privacy-policy.html) and [Terms & Conditions](https://beatwave.beatlabs.dev/terms.html).
+BeatWave needs no account and runs no ads, analytics or tracking. Preferences, web-player storage and Android downloads stay on the device. See the [Privacy Policy](https://beatwave.de5.net/privacy-policy.html) and [Terms & Conditions](https://beatwave.de5.net/terms.html).
 
 ## Community and support
 
 - Discord: [discord.gg/spbuDTePSR](https://discord.gg/spbuDTePSR)
 - Issues: [github.com/vortexapps67/BeatWave/issues](https://github.com/vortexapps67/BeatWave/issues)
-- Help centre: [beatwave.beatlabs.dev/subpages/help.html](https://beatwave.beatlabs.dev/subpages/help.html)
+- Help centre: [beatwave.de5.net/help.html](https://beatwave.de5.net/help.html)
 - Email: [beatwave@gmail.com](mailto:beatwave@gmail.com)
-- Developers: [beatwave.beatlabs.dev/developers.html](https://beatwave.beatlabs.dev/developers.html) — VortexApps, Patna, India: Akshansh Sinha and Aarav Sharma
+- Developers: [beatwave.de5.net/developers.html](https://beatwave.de5.net/developers.html) — VortexApps, Patna, India: Akshansh Sinha and Aarav Sharma
+- Credits: [beatwave.de5.net/credits.html](https://beatwave.de5.net/credits.html)
 - Support the project: [vortexapps.vercel.app](https://vortexapps.vercel.app) · [Instagram @vortex.apps](https://instagram.com/vortex.apps)
 
 ## Special thanks

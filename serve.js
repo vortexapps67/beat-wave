@@ -167,7 +167,6 @@ async function main() {
     catch { respond(400,'Invalid request path'); return; }
     const requested = path.resolve(root, '.' + pathname);
     if (!inside(requested)) { respond(403,'Forbidden'); return; }
-    // Always redirect legacy /pricing routes to the Developers page
     if (/^\/(?:subpages\/)?pricing(?:\.html)?\/?$/i.test(pathname)) {
       res.writeHead(302, { 'Location': '/developers.html', 'Cache-Control': 'no-store' });
       res.end();

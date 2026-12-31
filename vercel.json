@@ -12,7 +12,8 @@
     { "source": "/download", "destination": "/download.html", "permanent": false },
     { "source": "/features", "destination": "/features.html", "permanent": false },
     { "source": "/updates", "destination": "/updates.html", "permanent": false },
-    { "source": "/help", "destination": "/help.html", "permanent": false }
+    { "source": "/help", "destination": "/help.html", "permanent": false },
+    { "source": "/credits", "destination": "/credits.html", "permanent": false }
   ],
   "headers": [
     {
@@ -48,6 +49,20 @@
     {
       "source": "/beatwave3d/(.*)\\.(js|css)",
       "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=86400" }
+      ]
+    },
+    {
+      "source": "/llms.txt",
+      "headers": [
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=86400" }
+      ]
+    },
+    {
+      "source": "/llms-full.txt",
+      "headers": [
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
         { "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=86400" }
       ]
     }

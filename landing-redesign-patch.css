@@ -1,8 +1,6 @@
-/* ============================================================
-   BeatWave — redesign patch (Monochrome Edition)
-   ============================================================ */
 
-/* ---------- Section headers ---------- */
+
+
 .section-header {
     display: flex;
     flex-direction: column;
@@ -15,7 +13,7 @@
     margin-bottom: 0;
 }
 
-/* ---------- Card / hero polish ---------- */
+
 .bento-card {
     transition: transform var(--t-med), border-color var(--t-med), background var(--t-med), box-shadow var(--t-med);
     will-change: transform;
@@ -37,9 +35,7 @@
     box-shadow: var(--shadow-md);
 }
 
-/* ============================================================
-   Theme toggle — circular ripple
-   ============================================================ */
+
 ::view-transition-old(root),
 ::view-transition-new(root) {
     animation: none;
@@ -55,7 +51,7 @@ html.theme-ripple::view-transition-group(*) {
     animation: none;
 }
 
-/* Graceful fallback for browsers without View Transitions */
+
 @supports not (view-transition-name: root) {
     ::view-transition-old(root),
     ::view-transition-new(root) {
@@ -63,7 +59,7 @@ html.theme-ripple::view-transition-group(*) {
     }
 }
 
-/* Toggle icon spin on theme change */
+
 @keyframes themeSpin {
     0%   { transform: rotate(0deg) scale(1); }
     55%  { transform: rotate(190deg) scale(0.75); }
@@ -80,7 +76,7 @@ html.theme-ripple::view-transition-group(*) {
     }
 }
 
-/* Keep view transitions quiet under reduced-motion */
+
 @media (prefers-reduced-motion: reduce) {
     ::view-transition-old(root),
     ::view-transition-new(root) {

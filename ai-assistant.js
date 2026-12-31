@@ -1,5 +1,4 @@
 (function() {
-    // 1. Inject Styles (AI Chatbot + Cookie Consent Banner)
     const styleEl = document.createElement('style');
     styleEl.innerHTML = `
         #beatwave-ai-container {
@@ -46,7 +45,7 @@
             background: #18181b;
             box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
         }
-        
+
         #beatwave-ai-window {
             position: absolute;
             bottom: 75px;
@@ -70,7 +69,7 @@
             transform: scale(0.9) translateY(20px);
             pointer-events: none;
         }
-        
+
         body.light-theme #beatwave-ai-window {
             background: rgba(255, 255, 255, 0.95);
             border: 1px solid rgba(0, 0, 0, 0.1);
@@ -158,7 +157,7 @@
         body.light-theme #chat-close-btn:hover {
             color: #09090b;
         }
-        
+
         .chat-messages {
             flex: 1;
             padding: 20px;
@@ -214,7 +213,7 @@
             background: #09090b;
             color: #ffffff;
         }
-        
+
         .quick-chips {
             display: flex;
             flex-wrap: wrap;
@@ -248,7 +247,7 @@
             border-color: #09090b;
             color: #ffffff;
         }
-        
+
         .chat-input-area {
             padding: 14px 18px;
             background: rgba(255, 255, 255, 0.02);
@@ -331,7 +330,7 @@
             40% { transform: scale(1); }
         }
 
-        /* --- COOKIE CONSENT STYLING --- */
+
         #beatwave-cookie-consent {
             position: fixed;
             bottom: 30px;
@@ -439,7 +438,7 @@
             border-color: #09090b;
             color: #09090b;
         }
-        
+
         @media (max-width: 500px) {
             #beatwave-ai-container {
                 bottom: calc(84px + env(safe-area-inset-bottom, 0px));
@@ -465,7 +464,6 @@
     `;
     document.head.appendChild(styleEl);
 
-    // 2. Inject HTML Structure (Wand bubble + chatbot panel + cookie consent panel)
     const container = document.createElement('div');
     container.id = 'beatwave-ai-container';
     container.innerHTML = `
@@ -504,9 +502,7 @@
                 </button>
             </div>
         </div>
-
-        <!-- Cookie Consent Overlay Banner -->
-        <div id="beatwave-cookie-consent" class="cookie-hidden">
+<div id="beatwave-cookie-consent" class="cookie-hidden">
             <div class="cookie-content">
                 <i class="fa-solid fa-cookie-bite cookie-icon"></i>
                 <p>BeatWave uses local database configurations and cookies to synchronize cast rooms, Decoders, and preferences. Read our <a href="terms.html">Terms</a> &amp; <a href="privacy-policy.html">Privacy</a>.</p>
@@ -519,7 +515,6 @@
     `;
     document.body.appendChild(container);
 
-    // 3. UI Selectors
     const aiBtn = document.getElementById('beatwave-ai-btn');
     const aiWindow = document.getElementById('beatwave-ai-window');
     const closeBtn = document.getElementById('chat-close-btn');
@@ -527,12 +522,10 @@
     const inputField = document.getElementById('chat-input-field');
     const messagesContainer = document.getElementById('chat-messages-container');
 
-    // Cookie Selectors
     const cookieBanner = document.getElementById('beatwave-cookie-consent');
     const acceptBtn = document.getElementById('cookie-accept-btn');
     const declineBtn = document.getElementById('cookie-decline-btn');
 
-    // Toggle Chat Visibility
     aiBtn.addEventListener('click', () => {
         aiWindow.classList.toggle('chat-hidden');
         if (!aiWindow.classList.contains('chat-hidden')) {
@@ -544,19 +537,15 @@
         aiWindow.classList.add('chat-hidden');
     });
 
-    // Handle Sending Message
     const handleSend = () => {
         const query = inputField.value.trim();
         if (!query) return;
 
-        // Render User Message
         appendMessage(query, 'user-bubble');
         inputField.value = '';
 
-        // Render Typing Indicator
         const typingIndicator = showTypingIndicator();
 
-        // Query Local Brain & Stream Answer
         setTimeout(() => {
             typingIndicator.remove();
             const response = generateAIResponse(query);
@@ -569,7 +558,6 @@
         if (e.key === 'Enter') handleSend();
     });
 
-    // Chip click delegation
     messagesContainer.addEventListener('click', (e) => {
         if (e.target.classList.contains('quick-chip-btn')) {
             const question = e.target.getAttribute('data-question');
@@ -578,7 +566,6 @@
         }
     });
 
-    // --- Cookie Consent Logic ---
     if (!localStorage.getItem('beatwave-cookie-choice')) {
         setTimeout(() => {
             cookieBanner.classList.remove('cookie-hidden');
@@ -595,9 +582,7 @@
         cookieBanner.classList.add('cookie-hidden');
     });
 
-    // 4. Helper Functions
     function appendMessage(text, className) {
-        // Remove existing chips if present to clean view
         const oldChips = messagesContainer.querySelector('.quick-chips');
         if (oldChips && className === 'user-bubble') {
             oldChips.remove();
@@ -606,7 +591,7 @@
         const bubble = document.createElement('div');
         bubble.className = `chat-bubble ${className}`;
         bubble.innerHTML = formatMarkdown(text);
-        
+
         messagesContainer.appendChild(bubble);
         messagesContainer.scrollTop = messagesContainer.scrollHeight;
         return bubble;
@@ -629,7 +614,7 @@
         const bubble = appendMessage('', 'ai-bubble');
         let currentText = '';
         let charIndex = 0;
-        
+
         inputField.disabled = true;
         sendBtn.disabled = true;
 
@@ -677,16 +662,15 @@
             .replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" target="_blank" style="color: #00d2ff; text-decoration: underline;">$1</a>');
     }
 
-    // 5. Intelligent Knowledge Base Matcher
     function generateAIResponse(q) {
         const query = q.toLowerCase();
 
         if (query.includes('what is') || query.includes('about') || query.includes('beatwave') && !query.includes('cast') && !query.includes('built')) {
             return `**BeatWave** is a standalone, free, and open-source audio client for Android environments natively designed by **Vortex Apps**.\n\nKey features include:\n- Seamless local decoding (supports MP3, FLAC, WAV, etc.)\n- A beautiful, hardware-accelerated glassmorphism design system\n- No ads, trackers, or commercial telemetry\n- A built-in "Listen Together" sync caster engine.`;
         }
-        
+
         if (query.includes('install') || query.includes('download') || query.includes('setup') || query.includes('get start') || query.includes('apk') || query.includes('sideload')) {
-            return `Setting up BeatWave on Android is simple:\n\n1. Click the **Get BeatWave** button on the home page landing slider to jump directly to our release tags on [GitHub Releases](https://github.com/beatlabs790/beatwave/releases).\n2. Download the latest standalone **APK** file.\n3. Open the downloaded file and click **Install**. You might need to allow 'Install from Unknown Sources' in your Android Settings since this is a secure, direct FOSS build.\n4. Open the app and authorize local storage access to index your music!`;
+            return `Setting up BeatWave on Android is simple:\n\n1. Click the **Get BeatWave** button on the home page landing slider to jump directly to our release tags on [GitHub Releases](https://github.com/vortexapps67/BeatWave/releases).\n2. Download the latest standalone **APK** file.\n3. Open the downloaded file and click **Install**. You might need to allow 'Install from Unknown Sources' in your Android Settings since this is a secure, direct FOSS build.\n4. Open the app and authorize local storage access to index your music!`;
         }
 
         if (query.includes('creator') || query.includes('dev') || query.includes('developer') || query.includes('architect') || query.includes('built') || query.includes('who made') || query.includes('author') || query.includes('akshansh') || query.includes('aarav') || query.includes('vortex')) {

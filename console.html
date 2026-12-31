@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, nofollow">
+  <meta name="robots" content="noindex, nofollow, noarchive">
   <title>BeatWave — Console</title>
   <link rel="icon" type="image/png" href="./assets/images/beatwave-logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./beatwave3d/admin.css?v=1">
+  <link rel="stylesheet" href="./beatwave3d/admin.css?v=2">
 </head>
 <body>
   <section id="gate" class="gate" aria-label="Console sign in">
@@ -92,7 +92,7 @@
         <div class="grid-2">
           <div class="field span-2">
             <label for="f-ticker-text">Ticker message</label>
-            <textarea id="f-ticker-text" placeholder="BeatWave v6.1.1 (Android) &amp; v2.0 (PC) are live on GitHub Releases"></textarea>
+            <textarea id="f-ticker-text" placeholder="BeatWave v6.1.1 (Android) &amp; v3.0.1 (PC) are live on GitHub Releases"></textarea>
           </div>
           <div class="field span-2">
             <label for="f-ticker-link">Ticker destination URL</label>
@@ -124,12 +124,33 @@
             <input id="f-release-sub" type="text" placeholder="Download on">
           </div>
           <div class="field">
-            <label for="f-pc-url">PC download URL</label>
+            <label for="f-pc-url">PC site URL</label>
             <input id="f-pc-url" type="url" placeholder="https://beatwavepc.vercel.app">
           </div>
           <div class="field">
             <label for="f-pc-repo">PC GitHub repo</label>
-            <input id="f-pc-repo" type="url" placeholder="https://github.com/vortexapps67/beatwavepc">
+            <input id="f-pc-repo" type="url" placeholder="https://github.com/arshhpersonal18/beatwave-pc">
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="h-next">
+        <div class="panel-head">
+          <h2 id="h-next">Next update dates</h2>
+          <p class="panel-note">Shown on the download and updates pages. Leave a date empty to display ???.</p>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="f-next-app">BeatWave App (Android)</label>
+            <input id="f-next-app" type="date">
+          </div>
+          <div class="field">
+            <label for="f-next-web">BeatWave Web Player</label>
+            <input id="f-next-web" type="date">
+          </div>
+          <div class="field">
+            <label for="f-next-pc">BeatWave PC (Windows)</label>
+            <input id="f-next-pc" type="date">
           </div>
         </div>
       </section>
@@ -137,6 +158,7 @@
       <section class="panel" aria-labelledby="h-team">
         <div class="panel-head">
           <h2 id="h-team">Developers &amp; team roster</h2>
+          <p class="panel-note">The “Helped with in BeatWave” field appears on the Credits page.</p>
           <button id="add-member-btn" type="button" class="btn">Add member</button>
         </div>
         <div id="team-rows" class="team-rows"></div>
@@ -147,6 +169,6 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="./config.js?v=5"></script>
-  <script src="./beatwave3d/admin.js?v=5"></script>
+  <script src="./beatwave3d/admin.js?v=6"></script>
 </body>
 </html>

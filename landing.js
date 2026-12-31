@@ -1,11 +1,5 @@
-/* ============================================================
-   BeatWave Landing — page logic
-   Extracted from the original inline script; behavior preserved.
-   Perf patches: reduced grid density on mobile, rAF-batched
-   cursor glow, static-count capture before unobserve.
-   ============================================================ */
 
-// ---------- Clipboard helpers ----------
+
 function copyToClipboard(textToCopy, textElementId, iconElementId, originalText, successMsg) {
     navigator.clipboard.writeText(textToCopy).then(() => {
         const textNode = document.getElementById(textElementId);
@@ -38,7 +32,6 @@ window.copyHashToClipboard = function () {
     );
 };
 
-// ---------- Loader ----------
 function initWavyLoader() {
     const anchor = document.getElementById('wavy-text-anchor');
     if (!anchor) return;
@@ -65,7 +58,6 @@ function initProgressBarEngine(onComplete) {
         if (!startTimestamp) startTimestamp = timestamp;
         const elapsed = timestamp - startTimestamp;
         const linearProgress = Math.min(1, elapsed / duration);
-        // easeOutCubic for organic acceleration and smooth deceleration into 100%
         const progress = 1 - Math.pow(1 - linearProgress, 3);
         const currentPct = Math.round(progress * 100);
 
@@ -86,7 +78,6 @@ function initProgressBarEngine(onComplete) {
     requestAnimationFrame(step);
 }
 
-// ---------- Firebase: admin + listeners ----------
 let adminDb = null;
 
 if (typeof firebaseConfigs !== 'undefined') {
@@ -123,7 +114,6 @@ function showLiveToast(message) {
     }, 7000);
 }
 
-// ---------- Countdown ----------
 let countdownInterval = null;
 function startCountdownTimerLoop(targetTime) {
     stopCountdownTimerLoop();
@@ -152,11 +142,9 @@ function stopCountdownTimerLoop() {
     if (countdownInterval) { clearInterval(countdownInterval); countdownInterval = null; }
 }
 
-// ---------- Database listeners ----------
 function setupDatabaseListeners() {
     if (!adminDb) return;
 
-    // 1. Maintenance
     adminDb.ref('maintenance').on('value', snapshot => {
         const isMaintenance = snapshot.val() || false;
         const mScreen = document.getElementById('maintenance-screen');
@@ -165,7 +153,6 @@ function setupDatabaseListeners() {
         if (toggle) toggle.checked = isMaintenance;
     });
 
-    // 2. Announcement
     adminDb.ref('announcementActive').on('value', activeSnap => {
         const isActive = activeSnap.val() || false;
         adminDb.ref('announcement').on('value', textSnap => {
@@ -189,7 +176,6 @@ function setupDatabaseListeners() {
         });
     });
 
-    // 3. Downloads counter
     adminDb.ref('downloads').on('value', snapshot => {
         const downloadsVal = snapshot.val() || 235;
         const counterNode = document.getElementById('animatedCounterNode');
@@ -203,7 +189,6 @@ function setupDatabaseListeners() {
         if (input) input.value = downloadsVal;
     });
 
-    // 4. Download button text/link
     adminDb.ref('downloadText').on('value', textSnap => {
         const text = textSnap.val() || "Get BeatWave v4.0 (GitHub Build Hub)";
         const btn = document.getElementById('downloadButtonMain');
@@ -216,14 +201,13 @@ function setupDatabaseListeners() {
     });
 
     adminDb.ref('downloadLink').on('value', linkSnap => {
-        const link = linkSnap.val() || "https://github.com/beatlabs790/beatwave/releases/tag/v4.0";
+        const link = linkSnap.val() || "https://github.com/vortexapps67/BeatWave/releases/latest";
         const btn = document.getElementById('downloadButtonMain');
         if (btn) btn.href = link;
         const input = document.getElementById('admin-btnlink-input');
         if (input) input.value = link;
     });
 
-    // 5. Broadcast messages
     adminDb.ref('broadcastMessage').on('value', snapshot => {
         const val = snapshot.val();
         if (val && val.text && val.ts && Date.now() - val.ts < 15000) {
@@ -231,7 +215,6 @@ function setupDatabaseListeners() {
         }
     });
 
-    // 6. Maintenance countdown
     adminDb.ref('maintenanceCountdown').on('value', snapshot => {
         const val = snapshot.val();
         const banner = document.getElementById('countdown-banner');
@@ -258,7 +241,6 @@ function setupDatabaseListeners() {
     });
 }
 
-// ---------- Admin tabs ----------
 function setupTabNavigation() {
     const tabs = document.querySelectorAll('.admin-tab-btn');
     tabs.forEach(tab => {
@@ -272,7 +254,6 @@ function setupTabNavigation() {
     });
 }
 
-// ---------- Cast monitor ----------
 let playerDbRoomsRef = null;
 function setupCastMonitorListener() {
     if (typeof firebaseConfigs === 'undefined' || typeof firebase === 'undefined') return;
@@ -320,7 +301,6 @@ window.terminateCastRoom = function (roomName) {
     }
 };
 
-// ---------- Featured catalog ----------
 function setupFeaturedCatalogListener() {
     if (!adminDb) return;
     adminDb.ref('featuredCatalog').on('value', snapshot => {
@@ -352,7 +332,6 @@ window.deleteFeaturedTrack = function (key) {
         .catch(err => alert("Error deleting track: " + err.message));
 };
 
-// ---------- API keys ----------
 function setupApiKeysListener() {
     if (!adminDb) return;
     adminDb.ref('apiKeys').on('value', snapshot => {
@@ -385,7 +364,6 @@ window.deleteApiKey = function (index) {
         .catch(err => alert("Error removing key: " + err.message));
 };
 
-// ---------- Admin modal ----------
 function setupAdminModalHandlers() {
     const adminModal = document.getElementById('admin-modal');
     if (!adminModal) return;
@@ -425,7 +403,6 @@ function setupAdminModalHandlers() {
 
     const handleLogin = async () => {
         const inputHash = await hashText(passInput.value.trim());
-        // Cryptographic one-way hash: plaintext password is never revealed in frontend code
         if (inputHash === '006657998771eb1ef75d0a26f8824af99da8bf4f7261d3a4d896708286a618eb') {
             loginView.classList.add('admin-step-hidden');
             dashboardView.classList.remove('admin-step-hidden');
@@ -442,7 +419,6 @@ function setupAdminModalHandlers() {
     loginSubmit.addEventListener('click', handleLogin);
     passInput.addEventListener('keypress', e => { if (e.key === 'Enter') handleLogin(); });
 
-    // Save configs
     saveBtn.addEventListener('click', () => {
         if (!adminDb) return;
         const isMaintenance = document.getElementById('admin-maintenance-toggle').checked;
@@ -469,7 +445,6 @@ function setupAdminModalHandlers() {
         });
     });
 
-    // Add music
     document.getElementById('admin-music-add-btn').addEventListener('click', () => {
         if (!adminDb) return;
         const vId = document.getElementById('admin-music-videoid').value.trim();
@@ -491,7 +466,6 @@ function setupAdminModalHandlers() {
         }).catch(err => alert("Error: " + err.message));
     });
 
-    // Add API key
     document.getElementById('admin-key-add-btn').addEventListener('click', () => {
         if (!adminDb) return;
         const keyInput = document.getElementById('admin-key-input');
@@ -503,7 +477,6 @@ function setupAdminModalHandlers() {
         }).catch(err => alert("Error: " + err.message));
     });
 
-    // Broadcast alert
     document.getElementById('admin-alert-send-btn').addEventListener('click', () => {
         if (!adminDb) return;
         const alertMsg = document.getElementById('admin-alert-message').value.trim();
@@ -516,7 +489,6 @@ function setupAdminModalHandlers() {
         }).catch(err => alert("Error: " + err.message));
     });
 
-    // Countdown schedule
     document.getElementById('admin-countdown-save-btn').addEventListener('click', () => {
         if (!adminDb) return;
         const active = document.getElementById('admin-countdown-toggle').checked;
@@ -534,14 +506,12 @@ function setupAdminModalHandlers() {
     });
 }
 
-// ---------- Announcement close ----------
 const annBanner = document.getElementById('announcement-banner');
 const annClose = document.getElementById('announcement-close');
 if (annClose && annBanner) {
     annClose.addEventListener('click', () => annBanner.classList.add('announcement-hidden'));
 }
 
-// ---------- Theme System ----------
 function applyTheme(theme, persist) {
     const isLight = theme === 'light';
     if (isLight) {
@@ -552,7 +522,6 @@ function applyTheme(theme, persist) {
         document.body.classList.remove('light-theme');
     }
 
-    // Keep native UI (scrollbars, form controls, caret) in sync with the theme
     document.documentElement.style.colorScheme = isLight ? 'light' : 'dark';
 
     if (persist) {
@@ -561,7 +530,6 @@ function applyTheme(theme, persist) {
         } catch (e) {}
     }
 
-    // Sync all theme toggle icons across desktop navbar, mobile header, side menu, and floating rail
     document.querySelectorAll('.theme-toggle-btn, #themeToggleBtn').forEach(btn => {
         const icon = btn.querySelector('i');
         if (icon) {
@@ -570,7 +538,6 @@ function applyTheme(theme, persist) {
         btn.setAttribute('aria-pressed', isLight ? 'true' : 'false');
         btn.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
         btn.title = isLight ? 'Switch to dark mode' : 'Switch to light mode';
-        // Kick a quick icon spin so the toggle feels physical (only on user toggle)
         if (icon) {
             icon.classList.remove('theme-spin');
             if (persist) {
@@ -580,14 +547,12 @@ function applyTheme(theme, persist) {
         }
     });
 
-    // Sync browser theme-color meta tag for mobile status bars
     const metaThemeColor = document.querySelector('meta[name="theme-color"]');
     if (metaThemeColor) {
         metaThemeColor.setAttribute('content', isLight ? '#fafafa' : '#000000');
     }
 }
 
-// Circular ripple reveal from the clicked toggle button — mirrors cosmictaser.de5.net
 function toggleThemeWithRipple(event) {
     const currentIsLight = document.body.classList.contains('light-theme') ||
                            document.documentElement.classList.contains('light-theme');
@@ -639,12 +604,10 @@ function toggleThemeWithRipple(event) {
 }
 
 function initThemeSystem() {
-    // Read saved theme or detect from document element (set by head script)
     const savedTheme = localStorage.getItem('beatwave-theme') ||
         (document.documentElement.classList.contains('light-theme') ? 'light' : 'dark');
     applyTheme(savedTheme, false);
 
-    // Global event delegation for all theme toggle buttons
     document.addEventListener('click', (e) => {
         const toggleBtn = e.target.closest('.theme-toggle-btn, #themeToggleBtn');
         if (toggleBtn) {
@@ -656,7 +619,6 @@ function initThemeSystem() {
 
 initThemeSystem();
 
-// ---------- Side menu ----------
 document.body.addEventListener('click', function (e) {
     if (e.target.closest('.menu-trigger, .menu-trigger-f')) {
         e.preventDefault();
@@ -670,7 +632,6 @@ function toggleMenu() {
     document.body.style.overflow = menu && menu.classList.contains('active') ? 'hidden' : '';
 }
 
-// Close side menu on backdrop tap (mobile) via Escape
 document.addEventListener('keydown', e => {
     if (e.key === 'Escape') {
         const menu = document.getElementById('sideMenu');
@@ -678,7 +639,6 @@ document.addEventListener('keydown', e => {
     }
 });
 
-// ---------- FAQ accordions ----------
 function setupFaqAccordions() {
     document.querySelectorAll('.faq-wrapper-node').forEach(node => {
         const trigger = node.querySelector('.faq-trigger-tab');
@@ -699,7 +659,6 @@ function setupFaqAccordions() {
     });
 }
 
-// ---------- Gallery carousel ----------
 let activeFrameIndex = 0;
 let galleryRotationInterval = null;
 
@@ -733,7 +692,6 @@ function resetGalleryRotationTimer() {
     }, 3500);
 }
 
-// ---------- Odometer ----------
 function runOdometerAnimation() {
     const counterElement = document.getElementById('animatedCounterNode');
     if (!counterElement) return;
@@ -752,7 +710,6 @@ function runOdometerAnimation() {
     requestAnimationFrame(updateCounter);
 }
 
-// ---------- Terminal typing ----------
 const termLines = [
     { text: "system_status --verify-integrity", isCmd: true },
     { text: "[SUCCESS] UI rendering thread matched structural asset bounds.", isCmd: false },
@@ -794,7 +751,6 @@ async function typeTerminal() {
     term.appendChild(finalP);
 }
 
-// ---------- Text scramble ----------
 class TextScramble {
     constructor(el) {
         this.el = el;
@@ -836,7 +792,6 @@ class TextScramble {
     randomChar() { return this.chars[Math.floor(Math.random() * this.chars.length)]; }
 }
 
-// ---------- Particle wave field (perf-tuned) ----------
 function buildPermutationTable(seed) {
     const table = new Uint8Array(256);
     for (let i = 0; i < 256; i++) table[i] = i;
@@ -915,7 +870,6 @@ function initParticles() {
     isMobile = window.innerWidth <= 768;
 
     lines = [];
-    // Perf: high-efficiency spacing (56px on mobile for ~100 points, 16px/12px on desktop)
     const spacing = isMobile ? 56 : (window.innerWidth < 1200 ? 16 : 12);
 
     const totalLines = Math.ceil(canvas.width / spacing) + 4;
@@ -940,7 +894,6 @@ function animateParticles(time = 0) {
     ctx.strokeStyle = isLight ? 'rgba(0, 0, 0, 0.06)' : 'rgba(255, 255, 255, 0.08)';
     ctx.lineWidth = 1;
 
-    // Mobile ultra-fast liquid wave: zero mouse calculations, pure 60fps performance
     if (isMobile) {
         for (let i = 0; i < lines.length; i++) {
             const points = lines[i];
@@ -1014,7 +967,6 @@ function animateParticles(time = 0) {
 
 let animationFrameId = null;
 
-// Pause the field when the tab is hidden (battery saver)
 document.addEventListener('visibilitychange', () => {
     if (!canvas) return;
     if (document.hidden) {
@@ -1024,7 +976,6 @@ document.addEventListener('visibilitychange', () => {
     }
 });
 
-// ---------- Mouse + cursor glow ----------
 let transformUpdatePending = false;
 window.addEventListener('mousemove', (e) => {
     if (!canvas) return;
@@ -1061,7 +1012,6 @@ window.addEventListener('resize', () => {
     resizeTimeout = setTimeout(initParticles, 300);
 });
 
-// ---------- Scroll reveal + tracker ----------
 let activeScrollObserver = null;
 let scrollPending = false;
 let textScrambleInstance = null;
@@ -1104,7 +1054,6 @@ function refreshRenderObservers() {
         setTimeout(rotateScramble, 3200);
     }
 
-    // Bento card 3D tilt (desktop only)
     const cardsList = document.querySelectorAll('.bento-card');
     cardsList.forEach(card => {
         if (card.classList.contains('bento-card--lyrics')) return;
@@ -1122,7 +1071,6 @@ function refreshRenderObservers() {
         });
     });
 
-    // Terminal observer
     if ('IntersectionObserver' in window) {
         activeScrollObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
@@ -1139,8 +1087,7 @@ function refreshRenderObservers() {
     scrollReveal();
 }
 
-// ---------- Boot ----------
-/* ── Smooth scroll — JS with nav offset ─────────────────── */
+
 let lenis = null;
 
 function initSmoothScroll() {
@@ -1173,7 +1120,6 @@ function initSmoothScroll() {
                 const top = target.getBoundingClientRect().top + window.scrollY - offset;
                 window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
             }
-            // update mobile dock active state
             document.querySelectorAll('.dock-item').forEach(d => d.classList.remove('active'));
             const dockMatch = document.querySelector(`.dock-item[href="${hash}"]`);
             if (dockMatch) dockMatch.classList.add('active');
@@ -1181,7 +1127,7 @@ function initSmoothScroll() {
     });
 }
 
-/* ── Antigravity / parallax scroll (Desktop only, clamped) ── */
+
 function initAntigravity() {
     if (prefersReducedMotion || window.innerWidth <= 768) return;
     const els = document.querySelectorAll('[data-ag]');
@@ -1192,7 +1138,6 @@ function initAntigravity() {
         const sy = window.scrollY;
         els.forEach(el => {
             const factor = parseFloat(el.dataset.ag) || 0.05;
-            // Clamp displacement to prevent elements drifting out of view
             const offset = Math.max(-30, -sy * factor);
             el.style.transform = `translateY(${offset}px)`;
         });
@@ -1205,7 +1150,6 @@ function initAntigravity() {
 }
 
 
-/* ── Curtain reveal ─────────────────────────────────────── */
 function buildCurtainPanels() {
     const screen = document.getElementById('loading-screen');
     const container = document.getElementById('curtain-container');
@@ -1224,20 +1168,16 @@ function triggerCurtainReveal(onDone) {
         return;
     }
 
-    // 1. Instantly release pointer-events and guarantee background transparency
     screen.classList.add('revealing');
     screen.style.background = 'transparent';
 
-    // 2. Fade & progressively blur out the logo overlay smoothly
     if (overlay) overlay.classList.add('fade-out-logo');
 
-    // 3. Lift the seamless curtain upward like a luxury stage reveal (zero lines, zero slices)
     setTimeout(() => {
         if (inner) {
             inner.style.transform = 'translateY(-100%)';
         }
 
-        // 4. Smoothly hide screen container after curtain completes its sweep
         setTimeout(() => {
             screen.classList.add('fade-out');
             setTimeout(() => {
@@ -1256,7 +1196,6 @@ function startApp() {
     if (!prefersReducedMotion) {
         animateParticles();
     } else {
-        // Static render, no animation loop
         animateParticlesOnce();
     }
 
@@ -1265,7 +1204,6 @@ function startApp() {
     buildCurtainPanels();
     initAntigravity();
 
-    // Progress bar runs for 3 s, then curtain reveals
     initProgressBarEngine(() => {
         triggerCurtainReveal(() => runOdometerAnimation());
     });
@@ -1273,7 +1211,6 @@ function startApp() {
 
 function animateParticlesOnce() {
     if (!ctx || !canvas) return;
-    // Draw one static frame
     const isLight = document.body.classList.contains('light-theme');
     ctx.strokeStyle = isLight ? 'rgba(0, 0, 0, 0.06)' : 'rgba(255, 255, 255, 0.1)';
     ctx.lineWidth = 1;
@@ -1290,12 +1227,7 @@ function animateParticlesOnce() {
     }
 }
 
-/* ── Nav ground state (OpenTune restyle) ─────────────────────
-   Paints the sticky nav in three states, purely via classes:
-     · (none)   solid tint — seamless with the tint hero
-     · raised   frosted tint — scrolling within the hero
-     · solid    dark (light theme: frosted white) — past the hero
-   Complements the ripple theme toggle; no styles are set inline. */
+
 (function initNavGroundState() {
     const navEl = document.querySelector('nav:not(.mobile-dock)');
     const heroEl = document.querySelector('.hero');
@@ -1306,7 +1238,6 @@ function animateParticlesOnce() {
     function updateNavGround() {
         navTicking = false;
         const y = window.scrollY || document.documentElement.scrollTop || 0;
-        // Hero bottom edge in viewport space — robust against transforms
         const heroBottom = heroEl.getBoundingClientRect().bottom;
         const navH = navEl.offsetHeight;
         const pastHero = heroBottom <= navH;
@@ -1324,14 +1255,7 @@ function animateParticlesOnce() {
     updateNavGround();
 })();
 
-/* ── Showcase features (Opentune port) ───────────────────────
-   · Phone preview — single device, crossfading screens on a
-     timer, advance on click, 3D tilt on hover
-   · Artwork colour chapter — sticky cover deck, the section
-     wash follows the active sleeve
-   · Word-synced lyrics demo — rAF sweep + style pills
-   Additive: every hook is guarded and reduced-motion falls
-   back to a static composition. */
+
 (function initShowcaseScroll() {
     const hub = document.querySelector('.gallery-section .workspace-gallery-hub');
     const stage = hub && hub.querySelector('.pin-stage');
@@ -1343,7 +1267,6 @@ function animateParticlesOnce() {
     const steps = crate ? Array.prototype.slice.call(crate.querySelectorAll('.crate-steps li')) : [];
     const navEl = document.querySelector('nav:not(.mobile-dock)');
     const dockEl = document.querySelector('.mobile-dock');
-    // Cover washes — must match the .sw swatches in the markup
     const TINTS = ['#d2536b', '#7d68ff', '#17a2c6', '#e0447f', '#f0a13c'];
     if (!hub && !crate) return;
 
@@ -1413,7 +1336,6 @@ function animateParticlesOnce() {
         document.fonts.ready.then(layout).catch(function () {});
     }
     layout();
-    // Poll so the artwork chapter stays in sync even when rAF/scroll events are throttled
     if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         setInterval(update, 120);
     }
@@ -1492,7 +1414,6 @@ function animateParticlesOnce() {
         }
     }
 
-    // Style pills — only the paint mechanism changes
     let activeBtn = bar ? bar.querySelector('.pill.on') : null;
     function applyStyle(name) { kar.className = 'karaoke style-' + name; }
     if (bar) {
@@ -1507,10 +1428,8 @@ function animateParticlesOnce() {
     }
     applyStyle((activeBtn && activeBtn.getAttribute('data-style')) || 'karaoke');
 
-    // Static fill for reduced motion — first line sung, the rest waiting
     if (still) { paint(lines[0].dur); return; }
 
-    // Run only while the well is near the viewport
     let visible = true;
     if ('IntersectionObserver' in window) {
         visible = false;
@@ -1528,11 +1447,7 @@ function animateParticlesOnce() {
     })(performance.now());
 })();
 
-/* ── Phone preview showcase (scroll-locked) ─────────────────
-   One device, five screens. The phone stays pinned while the
-   section scrolls; scroll progress drives the active screen.
-   Click a dot/arrow to jump (and scroll to that screen's
-   position). Hover tilts the device toward the cursor. */
+
 (function initPhoneShowcase() {
     const root = document.getElementById('phone-showcase');
     const phone = document.getElementById('phone');
@@ -1596,7 +1511,6 @@ function animateParticlesOnce() {
         window.scrollTo({ top: docTop + p * range, behavior: reduced ? 'auto' : 'smooth' });
     }
 
-    // Click controls — jump and scroll to that screen's position
     if (prevBtn) prevBtn.addEventListener('click', function () { scrollToScreen((idx - 1 + n) % n); });
     if (nextBtn) nextBtn.addEventListener('click', function () { scrollToScreen((idx + 1) % n); });
     dots.forEach(function (d) {
@@ -1606,7 +1520,6 @@ function animateParticlesOnce() {
         });
     });
 
-    // Hover tilt
     phone.addEventListener('pointerenter', function () {});
     phone.addEventListener('pointerleave', function () { phone.style.transform = ''; });
     phone.addEventListener('pointermove', function (e) {
@@ -1617,7 +1530,6 @@ function animateParticlesOnce() {
         phone.style.transform = 'rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
     });
 
-    // Keyboard
     root.setAttribute('tabindex', '0');
     root.addEventListener('keydown', function (e) {
         if (e.key === 'ArrowLeft') { scrollToScreen((idx - 1 + n) % n); e.preventDefault(); }
@@ -1634,13 +1546,10 @@ function animateParticlesOnce() {
 })();
 
 
-/* ── GitHub downloads sync ──────────────────────────────────
-   Keeps the landing-page download counter in sync with the
-   GitHub release download counts (same source as web.js). */
 (function initGithubDownloads() {
     async function fetchGithubDownloads() {
         try {
-            const response = await fetch('https://api.github.com/repos/beatlabs790/beatwave/releases');
+            const response = await fetch('https://api.github.com/repos/vortexapps67/BeatWave/releases');
             if (!response.ok) return;
             const releases = await response.json();
             let totalDownloads = 0;

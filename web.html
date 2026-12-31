@@ -4,33 +4,98 @@
     <meta charset="UTF-8">        
     <meta name="viewport" content="width=device-width, initial-scale=1.0">        
     
-    <!-- Primary SEO Optimization -->
     <title>BeatWave — Web Player</title>
-    <meta name="description" content="Stream and queue music in the BeatWave Web Player with word-synced lyrics, cast rooms and zero ads. No account required. Open source by VortexApps.">
-    <meta name="robots" content="index, follow, max-image-preview:large">
-    <link rel="canonical" href="https://beatwave.de5.net/web.html">
-    <!-- Open Graph / Twitter -->
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="BeatWave">
-    <meta property="og:url" content="https://beatwave.de5.net/web.html">
-    <meta property="og:title" content="BeatWave Web Player — Stream Music Ad-Free">
-    <meta property="og:description" content="Stream and queue music in the BeatWave Web Player with word-synced lyrics, cast rooms and zero ads. No account required. Open source by VortexApps.">
-    <meta property="og:image" content="https://beatwave.de5.net/assets/images/beatwave-og.jpg">
-    <meta property="og:image:width" content="1344">
-    <meta property="og:image:height" content="756">
-    <meta property="og:image:alt" content="BeatWave — free, ad-free music streaming on Android, PC and the web">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="BeatWave Web Player — Stream Music Ad-Free">
-    <meta name="twitter:description" content="Stream and queue music in the BeatWave Web Player with word-synced lyrics, cast rooms and zero ads. No account required. Open source by VortexApps.">
-    <meta name="twitter:image" content="https://beatwave.de5.net/assets/images/beatwave-og.jpg">
-    <meta name="twitter:image:alt" content="BeatWave — free, ad-free music streaming on Android, PC and the web">
-    <meta name="theme-color" content="#050507">
-    <meta name="color-scheme" content="dark">
+    
     <link rel="icon" type="image/png" href="assets/images/beatwave-logo.png">
     <link rel="apple-touch-icon" href="assets/images/beatwave-logo.png">
-    <script type="application/ld+json">
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">        
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>        
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>        
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@1.6.13"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <script src="config.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="theme.css?v=4">
+    <link rel="stylesheet" href="web.css?v=4">
+    <link rel="stylesheet" href="tw.css?v=1">
+    <link rel="stylesheet" href="site-a11y.css?v=1">
+    <script src="site-prefs.js?v=1" defer></script>
+
+<link rel="stylesheet" href="beatwave3d/page-transitions.css?v=1">
+<script src="beatwave3d/page-transitions.js?v=4" defer></script>
+<link rel="stylesheet" href="beatwave3d/site-shell.css?v=4">
+<script src="beatwave3d/site-shell.js?v=5" defer></script>
+  <script src="./beatwave3d/firestore-sync.js?v=3" defer></script>
+
+  <meta name="description" content="Stream and queue music in the BeatWave Web Player with word-synced lyrics, cast rooms and zero ads. No account required. Open source by VortexApps.">
+  <meta name="keywords" content="BeatWave web player, browser music player, ad-free streaming, synced lyrics, cast rooms, Listen Together, open source">
+  <meta name="author" content="VortexApps">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="application-name" content="BeatWave">
+  <meta name="apple-mobile-web-app-title" content="BeatWave">
+  <meta name="theme-color" content="#050507">
+  <meta name="color-scheme" content="dark">
+  <meta name="geo.region" content="IN-BR">
+  <meta name="geo.placename" content="Patna, India">
+  <meta name="geo.position" content="25.5941;85.1376">
+  <meta name="ICBM" content="25.5941, 85.1376">
+  <link rel="canonical" href="https://beatwave.de5.net/web.html">
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://beatwave.de5.net/llms.txt">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BeatWave">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:url" content="https://beatwave.de5.net/web.html">
+  <meta property="og:title" content="BeatWave Web Player — Stream Music Ad-Free">
+  <meta property="og:description" content="Stream and queue music in the BeatWave Web Player with word-synced lyrics, cast rooms and zero ads. No account required. Open source by VortexApps.">
+  <meta property="og:image" content="https://beatwave.de5.net/assets/images/beatwave-og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1344">
+  <meta property="og:image:height" content="756">
+  <meta property="og:image:alt" content="BeatWave — free, ad-free music streaming on Android, PC and the web">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="BeatWave Web Player — Stream Music Ad-Free">
+  <meta name="twitter:description" content="Stream and queue music in the BeatWave Web Player with word-synced lyrics, cast rooms and zero ads. No account required. Open source by VortexApps.">
+  <meta name="twitter:image" content="https://beatwave.de5.net/assets/images/beatwave-og.jpg">
+  <meta name="twitter:image:alt" content="BeatWave — free, ad-free music streaming on Android, PC and the web">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
+      "@type": "Organization",
+      "@id": "https://beatwave.de5.net/#organization",
+      "name": "VortexApps",
+      "url": "https://vortexapps.vercel.app",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://beatwave.de5.net/assets/images/beatwave-logo.png"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Patna",
+        "addressRegion": "Bihar",
+        "addressCountry": "IN"
+      },
+      "sameAs": [
+        "https://github.com/vortexapps67/BeatWave",
+        "https://github.com/arshhpersonal18/beatwave-pc"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://beatwave.de5.net/#website",
+      "name": "BeatWave",
+      "url": "https://beatwave.de5.net/",
+      "inLanguage": "en",
+      "description": "BeatWave is a free, open-source, ad-free music player for Android, Windows PC and the web.",
+      "publisher": {
+        "@id": "https://beatwave.de5.net/#organization"
+      }
+    },
+    {
       "@type": "WebApplication",
       "@id": "https://beatwave.de5.net/web.html#webapp",
       "name": "BeatWave Web Player",
@@ -46,58 +111,73 @@
         "priceCurrency": "USD"
       },
       "isPartOf": {
+        "@id": "https://beatwave.de5.net/#website"
+      },
+      "publisher": {
+        "@id": "https://beatwave.de5.net/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://beatwave.de5.net/web.html#webpage",
+      "url": "https://beatwave.de5.net/web.html",
+      "name": "BeatWave — Web Player",
+      "description": "Stream and queue music in the BeatWave Web Player with word-synced lyrics, cast rooms and zero ads. No account required. Open source by VortexApps.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://beatwave.de5.net/#website"
+      },
+      "about": {
         "@type": "SoftwareApplication",
         "name": "BeatWave",
+        "applicationCategory": "MusicApplication",
+        "operatingSystem": "Android, Windows, Web browser",
         "url": "https://beatwave.de5.net/"
       },
       "publisher": {
-        "@type": "Organization",
-        "name": "VortexApps",
-        "url": "https://vortexapps.vercel.app"
-      }
+        "@id": "https://beatwave.de5.net/#organization"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://beatwave.de5.net/assets/images/beatwave-og.jpg",
+        "width": 1344,
+        "height": 756
+      },
+      "dateModified": "2026-12-31"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://beatwave.de5.net/web.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://beatwave.de5.net/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Web Player",
+          "item": "https://beatwave.de5.net/web.html"
+        }
+      ]
     }
-    </script>
-
-    <!-- Stylesheets and Libraries -->
-            
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">        
-    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>        
-    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>        
-    <script src="https://cdn.jsdelivr.net/npm/hls.js@1.6.13"></script>
-    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
-    <script src="config.js"></script>
-
-    <!-- Design system + typography -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="theme.css?v=4">
-    <link rel="stylesheet" href="web.css?v=4">
-    <link rel="stylesheet" href="tw.css?v=1">
-    <link rel="stylesheet" href="site-a11y.css?v=1">
-    <script src="site-prefs.js?v=1" defer></script>
-
-<link rel="stylesheet" href="beatwave3d/page-transitions.css?v=1">
-<script src="beatwave3d/page-transitions.js?v=4" defer></script>
-<link rel="stylesheet" href="beatwave3d/site-shell.css?v=4">
-<script src="beatwave3d/site-shell.js?v=4" defer></script>
-  <script src="./beatwave3d/firestore-sync.js?v=1" defer></script>
+  ]
+}</script>
 </head>
 <body class="h-screen flex flex-col mode-audio select-none">
     <a class="bw-skip" href="#main">Skip to content</a>
 
-    <!-- Video Background -->
     <div id="video-background-container">
         <video id="bg-video" autoplay loop muted playsinline></video>
     </div>
 
-    <!-- Maintenance Countdown Banner -->
     <div id="countdown-banner">
         <i class="fa-solid fa-clock-rotate-left"></i>
         <span>Scheduled Maintenance: Offline lock in <strong id="countdown-timer">00:00</strong> (<span id="countdown-msg">core engine upgrade</span>)</span>
     </div>
 
-    <!-- Announcement Banner -->
     <div id="announcement-banner" class="announcement-hidden">
         <div class="announcement-content">
             <span class="announcement-pulse-dot"></span>
@@ -106,7 +186,6 @@
         <button id="announcement-close">&times;</button>
     </div>
 
-    <!-- Maintenance Mode Screen -->
     <div id="maintenance-screen" class="maintenance-hidden">
         <button id="maintenance-admin-btn" class="admin-float-btn" aria-label="Admin Access">
             <i class="fa-solid fa-lock"></i>
@@ -121,7 +200,6 @@
         </div>
     </div>
 
-    <!-- Admin Panel Modal -->
     <div id="admin-modal" class="admin-modal-hidden">
         <div class="admin-modal-backdrop"></div>
         <div class="admin-modal-content">
@@ -139,7 +217,6 @@
                 <p id="admin-login-error" class="admin-error-msg"></p>
             </div>
 
-            <!-- Tab Buttons Container -->
             <div id="admin-tabs" class="admin-tabs-container admin-tab-hidden">
                 <button class="admin-tab-btn active" data-tab="dashboard">🎛️ Configs</button>
                 <button class="admin-tab-btn" data-tab="rooms">📡 Casts</button>
@@ -149,7 +226,7 @@
             </div>
 
             <div id="admin-dashboard-view" class="admin-step admin-step-hidden">
-                <!-- Tab: Configs -->
+                
                 <div id="admin-tab-dashboard" class="admin-tab-content">
                     <div class="admin-field">
                         <label class="admin-switch-label">
@@ -193,7 +270,6 @@
                     <button id="admin-save-btn" class="admin-primary-btn w-full">Save Configurations</button>
                 </div>
 
-                <!-- Tab: Cast Monitor -->
                 <div id="admin-tab-rooms" class="admin-tab-content admin-tab-hidden">
                     <p class="field-desc mb-3">Live room database monitor. Terminating a room will instantly disconnect casting nodes.</p>
                     <div id="admin-rooms-list" class="admin-list-container">
@@ -201,7 +277,6 @@
                     </div>
                 </div>
 
-                <!-- Tab: Music Catalog -->
                 <div id="admin-tab-catalog" class="admin-tab-content admin-tab-hidden">
                     <p class="field-desc mb-3">Add featured music elements directly to the web player front-page playlist shelf.</p>
                     <div class="admin-field mb-2">
@@ -229,7 +304,6 @@
                     </div>
                 </div>
 
-                <!-- Tab: API Keys Pool -->
                 <div id="admin-tab-apikeys" class="admin-tab-content admin-tab-hidden">
                     <p class="field-desc mb-3">Manage YouTube API keys to dynamically resolve quota limits.</p>
                     <div class="admin-field mb-3">
@@ -247,7 +321,6 @@
                     </div>
                 </div>
 
-                <!-- Tab: Alerts and Countdown Scheduler -->
                 <div id="admin-tab-alerts" class="admin-tab-content admin-tab-hidden">
                     <div class="admin-field mb-3">
                         <label><strong>Live Broadcaster Alert</strong></label>
@@ -289,7 +362,6 @@
         </div>
     </div>
 
-    <!-- Loading Screen -->
     <div id="loading-screen">
         <img src="beatwave%20new%20new.png" alt="BeatWave Logo" class="w-24 h-24 rounded-full mix-blend-screen animate-pulse drop-shadow-[0_0_24px_rgba(255,255,255,0.25)]">
         <div class="text-sm font-bold tracking-widest text-zinc-400 font-mono uppercase">BeatWave Web is now loading...</div>
@@ -298,7 +370,6 @@
         </div>
     </div>
 
-    <!-- Immersive Theater Mode Viewframe -->
     <div id="theater-viewframe" class="fixed inset-0 bg-black/95 z-40 transform scale-95 translate-y-4 opacity-0 pointer-events-none transition-all duration-500 ease-out flex flex-col items-center justify-center p-8">
         <div class="absolute top-6 left-8 flex items-center gap-3">
             <img src="beatwave%20new%20new.png" class="w-8 h-8 rounded-lg object-cover" alt="BeatWave Logo">
@@ -314,7 +385,6 @@
         </div>
     </div>
 
-    <!-- TV Cast Mode Panel -->
     <div id="tvMode" class="hidden">                
         <div class="absolute top-10 left-10 flex items-center gap-4">                        
             <img src="beatwave%20new%20new.png" class="logo-img" alt="BeatWave Logo">                        
@@ -328,7 +398,6 @@
         <div class="absolute bottom-10 text-zinc-600 text-[10px] uppercase font-bold tracking-widest">Powered by Vortex Apps <span class="text-zinc-400">@vortex.apps</span></div>        
     </div>
 
-    <!-- Main Application Shell -->
     <div class="flex flex-1 overflow-hidden relative z-10">                
         <aside class="w-20 md:w-64 flex flex-col p-6 space-y-8 z-20 apple-aside apple-glass">                        
             <div class="flex items-center gap-3">                                
@@ -369,7 +438,7 @@
             <header class="h-20 px-8 flex items-center justify-between border-b border-zinc-900/10 bg-transparent backdrop-blur-md z-30">                                
                 <div class="flex items-center gap-4">
                     <div class="text-zinc-400 text-xs font-extrabold tracking-widest font-mono uppercase hidden sm:block">BeatWave Cloud Player Node</div>
-                    <!-- Sync Live Status Pill (clickable to manage room) -->
+                    
                     <div id="syncStatusPill" onclick="openSyncModal()" class="sync-status-pill hidden">
                         <span class="sync-pulse-dot"></span>
                         <span>Sync: <strong id="syncRoomNameText" class="text-cyan-400 font-mono">---</strong></span>
@@ -379,13 +448,12 @@
                 </div>
 
                 <div class="flex items-center gap-3">
-                    <!-- Sync Quick Host / Join Button -->
+                    
                     <button id="syncQuickConnectBtn" onclick="openSyncModal()" class="px-3.5 py-2 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 text-xs font-bold text-cyan-400 transition flex items-center gap-2">
                         <i class="fa-solid fa-tower-broadcast"></i>
                         <span class="hidden md:inline">Sync Room</span>
                     </button>
 
-                    <!-- Live Chat Drawer Toggle Button -->
                     <button id="syncChatOpenBtn" onclick="toggleSyncChatDrawer()" class="sync-chat-trigger-btn">
                         <i class="fa-solid fa-comments text-cyan-400"></i>
                         <span class="hidden md:inline">Chat</span>
@@ -400,7 +468,7 @@
             </header>                        
             
             <div class="flex-1 overflow-y-auto p-8 no-scrollbar pb-40">                                
-                <!-- Page: Discover -->
+                
                 <div id="discoverView" class="page-view">
                     <div class="mb-8 flex items-center gap-3 overflow-x-auto no-scrollbar py-2">
                         <button onclick="triggerQuickFilter('lofi chill')" class="px-5 py-2 rounded-full bg-zinc-900/50 border border-white/5 text-xs font-bold text-zinc-300 hover:bg-zinc-800 transition whitespace-nowrap">☕ Lofi Ambient</button>
@@ -409,7 +477,6 @@
                         <button onclick="triggerQuickFilter('phonk')" class="px-5 py-2 rounded-full bg-zinc-900/50 border border-white/5 text-xs font-bold text-zinc-300 hover:bg-zinc-800 transition whitespace-nowrap">🚗 Phonk Drive</button>
                     </div>
                     
-                    <!-- Featured Playlist Shelf -->
                     <div id="featuredShelf" class="hidden mb-12">
                         <h2 class="text-3xl font-black mb-8 flex items-center gap-3 text-white featured-title">
                             <i class="fa-solid fa-star text-amber-500 animate-pulse text-2xl"></i> Featured Playlist
@@ -421,7 +488,6 @@
                     <div id="trendingGrid" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6"></div>
                 </div>                                
                 
-                <!-- Page: Search -->
                 <div id="searchView" class="page-view hidden">
                     <div class="mb-8 max-w-xl">
                         <h2 class="text-3xl font-black mb-4">Search Catalog</h2>
@@ -436,7 +502,6 @@
                     </div>
                 </div>
 
-                <!-- Page: Casting -->
                 <div id="castView" class="page-view hidden">
                     <div class="max-w-2xl">
                         <h2 class="text-3xl font-black mb-4 flex items-center gap-2"><i class="fa-solid fa-desktop text-white"></i> Cloud casting center</h2>
@@ -467,7 +532,6 @@
                     </div>
                 </div>
 
-                <!-- Page: Queue & Audio Presets -->
                 <div id="queueView" class="page-view hidden">
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
                         <div class="glass p-6 rounded-2xl flex flex-col">
@@ -481,7 +545,7 @@
                         </div>
 
                         <div class="space-y-6">
-                            <!-- Audio presets / Equalizer -->
+                            
                             <div class="glass p-6 rounded-2xl">
                                 <h3 class="text-lg font-black mb-3"><i class="fa-solid fa-sliders text-white"></i> Ambient audio preset EQ</h3>
                                 <p class="text-xs text-zinc-400 mb-6">Change theme presets and toggle dynamic audio acoustics.</p>
@@ -494,7 +558,6 @@
                                 </div>
                             </div>
 
-                            <!-- Autoplay and crossfade controls -->
                             <div class="glass p-6 rounded-2xl">
                                 <h3 class="text-lg font-black mb-3"><i class="fa-solid fa-circle-nodes text-zinc-400"></i> Playback preferences</h3>
                                 <div class="space-y-4">
@@ -521,7 +584,6 @@
         </main>
     </div>
 
-    <!-- Apple Player Footer Controller -->
     <footer class="apple-footer px-8 flex flex-col justify-center absolute bottom-0 z-50 gap-2">                
         <div class="w-full flex items-center gap-3">
             <span id="progressTimeCurrent" class="text-[10px] font-mono font-bold text-zinc-500 w-8 text-right">0:00</span>
@@ -555,12 +617,10 @@
         </div>
     </footer>
     
-    <!-- Hidden player node -->
     <div id="player-hidden-container" class="absolute pointer-events-none opacity-0 left-0 top-0 w-1 h-1 overflow-hidden z-0">        
         <div id="player"></div>    
     </div>
 
-    <!-- In-Room Live Chat Drawer -->
     <div id="syncChatDrawer">
         <div class="sync-chat-header">
             <div class="flex items-center gap-2.5">
@@ -598,7 +658,6 @@
         </div>
     </div>
 
-    <!-- Sync Room Connect / Manage Modal -->
     <div id="syncRoomModal">
         <div class="sync-modal-backdrop" onclick="closeSyncModal()"></div>
         <div class="sync-modal-content">
@@ -615,7 +674,6 @@
                 <button onclick="closeSyncModal()" class="text-zinc-400 hover:text-white transition" aria-label="Close Sync Modal"><i class="fa-solid fa-xmark text-base"></i></button>
             </div>
 
-            <!-- When NOT in room -->
             <div id="syncModalJoinView">
                 <p class="text-xs text-zinc-400 mb-4 leading-relaxed">
                     Listen to music with friends in sync, share a collaborative queue, and chat in real-time.
@@ -642,7 +700,6 @@
                 </div>
             </div>
 
-            <!-- When IN room -->
             <div id="syncModalActiveView" class="hidden">
                 <div class="p-4 rounded-2xl bg-zinc-950/60 border border-white/5 mb-6 text-center">
                     <div class="text-[10px] uppercase font-bold text-zinc-500 tracking-widest mb-1 font-mono">Current Live Room</div>
@@ -679,7 +736,6 @@
         </div>
     </div>
 
-    <!-- SVG Gooey Filter for switches -->
     <svg xmlns="http://www.w3.org/2000/svg" version="1.1" style="display:none;">
       <defs>
         <filter id="liquid-gooey">

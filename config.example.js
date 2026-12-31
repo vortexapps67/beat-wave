@@ -1,9 +1,5 @@
-/**
- * config.example.js
- * Template configuration for BeatWave.
- * In production/local development, config.js is automatically generated from .env
- * using `node build-config.js` or via GitHub Actions Secrets.
- */
+
+
 const firebaseConfigs = {
   firebaseConfig: {
     apiKey: "YOUR_FIREBASE_API_KEY",

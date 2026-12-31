@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BeatWave — Credits</title>
+  <link rel="icon" type="image/png" href="./assets/images/beatwave-logo.png">
+  <link rel="apple-touch-icon" href="./assets/images/beatwave-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./site-a11y.css?v=1">
+  <link rel="stylesheet" href="./beatwave3d/page-transitions.css?v=1">
+  <link rel="stylesheet" href="./beatwave3d/site-shell.css?v=4">
+  <link rel="stylesheet" href="./beatwave3d/subpage.css?v=2">
+  <style>
+    .bw-credit-person{display:inline-flex;align-items:center;gap:14px;color:var(--bw-ink);text-decoration:none;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:clamp(1.35rem,2vw,1.6rem);font-weight:700;letter-spacing:-.02em;line-height:1.1}
+    .bw-credit-person:hover span{text-decoration:underline;text-underline-offset:5px}
+    .bw-credit-logo{width:48px;height:48px;padding:5px;border-radius:13px;background:#fff;object-fit:contain;flex:0 0 auto;border:1px solid rgba(255,255,255,.24);box-sizing:border-box}
+    .bw-credit-card h3{margin:0 0 12px}
+    .bw-credit-dev h3{margin:0 0 4px;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:1.35rem;font-weight:600;letter-spacing:-.02em;color:var(--bw-ink)}
+    .bw-sub-content .bw-credit-role{margin:0 0 12px;font-size:13px;color:var(--bw-mute)}
+    .bw-sub-content .bw-credit-work{margin:0 0 12px;color:#f5f5f7c2}
+    .bw-credit-work strong{color:#fff}
+    .bw-credit-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+    .bw-credit-project{display:inline-block;color:var(--bw-ink);text-decoration:none;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:1.3rem;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+    .bw-credit-project:hover{text-decoration:underline;text-underline-offset:5px}
+    .bw-credit-links a{font-size:13px;font-weight:500;color:var(--bw-ink);text-decoration:underline;text-underline-offset:4px}
+    .bw-credit-loading{grid-column:1/-1;margin:0;color:var(--bw-soft)}
+  </style>
+  <script src="./site-prefs.js?v=1" defer></script>
+  <script src="./beatwave3d/page-transitions.js?v=4" defer></script>
+  <script src="./beatwave3d/site-shell.js?v=5" defer></script>
+  <script src="./beatwave3d/firestore-sync.js?v=3" defer></script>
+  
+  <meta name="description" content="BeatWave credits: Android inspiration from Convx and PC inspiration from Bitchord, plus the developers credited in Firebase Firestore for their work on BeatWave.">
+  <meta name="keywords" content="BeatWave credits, BeatWave inspiration, Convx, Bitchord, BeatWave developers, VortexApps team">
+  <meta name="author" content="VortexApps">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="application-name" content="BeatWave">
+  <meta name="apple-mobile-web-app-title" content="BeatWave">
+  <meta name="theme-color" content="#050507">
+  <meta name="color-scheme" content="dark">
+  <meta name="geo.region" content="IN-BR">
+  <meta name="geo.placename" content="Patna, India">
+  <meta name="geo.position" content="25.5941;85.1376">
+  <meta name="ICBM" content="25.5941, 85.1376">
+  <link rel="canonical" href="https://beatwave.de5.net/credits.html">
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://beatwave.de5.net/llms.txt">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BeatWave">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:url" content="https://beatwave.de5.net/credits.html">
+  <meta property="og:title" content="BeatWave Credits — Inspiration &amp; Developers">
+  <meta property="og:description" content="BeatWave credits: Android inspiration from Convx and PC inspiration from Bitchord, plus the developers credited in Firebase Firestore for their work on BeatWave.">
+  <meta property="og:image" content="https://beatwave.de5.net/assets/images/beatwave-og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1344">
+  <meta property="og:image:height" content="756">
+  <meta property="og:image:alt" content="BeatWave — free, ad-free music streaming on Android, PC and the web">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="BeatWave Credits — Inspiration &amp; Developers">
+  <meta name="twitter:description" content="BeatWave credits: Android inspiration from Convx and PC inspiration from Bitchord, plus the developers credited in Firebase Firestore for their work on BeatWave.">
+  <meta name="twitter:image" content="https://beatwave.de5.net/assets/images/beatwave-og.jpg">
+  <meta name="twitter:image:alt" content="BeatWave — free, ad-free music streaming on Android, PC and the web">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://beatwave.de5.net/#organization",
+      "name": "VortexApps",
+      "url": "https://vortexapps.vercel.app",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://beatwave.de5.net/assets/images/beatwave-logo.png"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Patna",
+        "addressRegion": "Bihar",
+        "addressCountry": "IN"
+      },
+      "sameAs": [
+        "https://github.com/vortexapps67/BeatWave",
+        "https://github.com/arshhpersonal18/beatwave-pc"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://beatwave.de5.net/#website",
+      "name": "BeatWave",
+      "url": "https://beatwave.de5.net/",
+      "inLanguage": "en",
+      "description": "BeatWave is a free, open-source, ad-free music player for Android, Windows PC and the web.",
+      "publisher": {
+        "@id": "https://beatwave.de5.net/#organization"
+      }
+    },
+    {
+      "@type": "AboutPage",
+      "@id": "https://beatwave.de5.net/credits.html#webpage",
+      "url": "https://beatwave.de5.net/credits.html",
+      "name": "BeatWave — Credits",
+      "description": "BeatWave credits: Android inspiration from Convx and PC inspiration from Bitchord, plus the developers credited in Firebase Firestore for their work on BeatWave.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://beatwave.de5.net/#website"
+      },
+      "about": {
+        "@type": "SoftwareApplication",
+        "name": "BeatWave",
+        "applicationCategory": "MusicApplication",
+        "operatingSystem": "Android, Windows, Web browser",
+        "url": "https://beatwave.de5.net/"
+      },
+      "publisher": {
+        "@id": "https://beatwave.de5.net/#organization"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://beatwave.de5.net/assets/images/beatwave-og.jpg",
+        "width": 1344,
+        "height": 756
+      },
+      "dateModified": "2026-12-31"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://beatwave.de5.net/credits.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://beatwave.de5.net/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Credits",
+          "item": "https://beatwave.de5.net/credits.html"
+        }
+      ]
+    }
+  ]
+}</script>
+</head>
+<body class="bw-sub">
+  <a class="bw-skip" href="#main">Skip to content</a>
+  <div id="bw-sub-progress" aria-hidden="true"></div>
+  <canvas id="bw-sub-canvas" aria-hidden="true"></canvas>
+  <div id="bw-sub-scrim" aria-hidden="true"></div>
+
+  <div class="bw-pill-nav-wrap">
+    <nav class="bw-pill-nav" aria-label="Primary">
+      <a class="bw-pill-brand" href="./index.html">
+        <img src="./assets/images/beatwave-logo.png" alt="BeatWave" width="28" height="28">
+        <span>BeatWave</span>
+      </a>
+      <div class="bw-pill-links">
+        <a href="./features.html">Features</a>
+        <a href="./developers.html">Developers</a>
+        <a href="./updates.html">GitHub</a>
+        <a href="./credits.html" class="active" aria-current="page">Credits</a>
+      </div>
+      <a class="bw-pill-cta" href="https://github.com/vortexapps67/BeatWave/" target="_blank" rel="noopener">Open source ↗</a>
+    </nav>
+  </div>
+
+  <main id="main" class="bw-sub-main" tabindex="-1">
+    <section class="bw-sub-hero">
+      <h1>Credits</h1>
+      <p class="bw-sub-lede">BeatWave exists because of the people who inspired it and the developers who keep building it. Thank you.</p>
+      <p class="bw-sub-meta">Inspiration and developer credits for BeatWave across Android, PC and Web.</p>
+    </section>
+
+    <div class="bw-sub-content">
+      <h2 data-bw-reveal id="inspiration">Inspiration</h2>
+      <div class="bw-grid" data-bw-reveal>
+        <article class="bw-card bw-credit-card">
+          <p class="bw-card-tag">Android inspiration</p>
+          <h3><a class="bw-credit-person" href="https://cosmictaser.de5.net/convx" target="_blank" rel="noopener"><img class="bw-credit-logo" src="./assets/images/convx-logo.svg" alt="Convx logo" width="48" height="48"><span>Convx</span></a></h3>
+          <p>Convx inspired the Android direction for BeatWave. Visit <a href="https://cosmictaser.de5.net/convx" target="_blank" rel="noopener">cosmictaser.de5.net/convx</a>.</p>
+        </article>
+        <article class="bw-card bw-credit-card">
+          <p class="bw-card-tag">PC inspiration</p>
+          <h3><a class="bw-credit-person" href="https://bitchord.kushagrasingh.in/" target="_blank" rel="noopener"><img class="bw-credit-logo" src="./assets/images/bitchord-logo.svg" alt="Bitchord logo" width="48" height="48"><span>Bitchord</span></a></h3>
+          <p>Bitchord inspired the PC direction for BeatWave. Visit <a href="https://bitchord.kushagrasingh.in/" target="_blank" rel="noopener">bitchord.kushagrasingh.in</a>.</p>
+        </article>
+      </div>
+
+      <h2 data-bw-reveal id="devs">Credits to Devs</h2>
+      <p>Meet the developers who helped build BeatWave and what they contributed. This list loads live from Firebase Firestore.</p>
+      <div id="credits-devs" class="bw-grid" aria-live="polite" aria-busy="true">
+        <p class="bw-credit-loading">Loading developers from Firebase…</p>
+      </div>
+
+      <h2 data-bw-reveal id="thanks">Special thanks</h2>
+      <p>BeatWave stands on the shoulders of these open-source projects and communities.</p>
+      <div class="bw-grid" data-bw-reveal>
+        <article class="bw-card">
+          <h3><a class="bw-credit-project" href="https://github.com/MetrolistGroup/Metrolist" target="_blank" rel="noopener"><span>Metrolist &amp; Vivi Music</span></a></h3>
+          <p>Foundational inspiration and architecture reference.</p>
+          <div class="bw-credit-links"><a href="https://github.com/MetrolistGroup/Metrolist" target="_blank" rel="noopener">Metrolist on GitHub</a><a href="https://github.com/vivizzz007/vivi-music" target="_blank" rel="noopener">Vivi Music on GitHub</a></div>
+        </article>
+        <article class="bw-card">
+          <h3><a class="bw-credit-project" href="https://github.com/koiverse/ArchiveTune" target="_blank" rel="noopener"><span>ArchiveTune</span></a></h3>
+          <p>Material You UI inspiration.</p>
+          <div class="bw-credit-links"><a href="https://github.com/koiverse/ArchiveTune" target="_blank" rel="noopener">ArchiveTune on GitHub</a></div>
+        </article>
+        <article class="bw-card">
+          <h3><a class="bw-credit-project" href="https://better-lyrics.boidu.dev/" target="_blank" rel="noopener"><span>Better Lyrics</span></a></h3>
+          <p>Lyrics enhancement and synchronisation.</p>
+          <div class="bw-credit-links"><a href="https://better-lyrics.boidu.dev/" target="_blank" rel="noopener">better-lyrics.boidu.dev</a></div>
+        </article>
+        <article class="bw-card">
+          <h3><a class="bw-credit-project" href="https://github.com/maxrave-dev/SimpMusic" target="_blank" rel="noopener"><span>SimpMusic</span></a></h3>
+          <p>Lyrics implementation reference.</p>
+          <div class="bw-credit-links"><a href="https://github.com/maxrave-dev/SimpMusic" target="_blank" rel="noopener">SimpMusic on GitHub</a></div>
+        </article>
+        <article class="bw-card">
+          <h3><a class="bw-credit-project" href="https://github.com/aleksey-saenko/MusicRecognizer" target="_blank" rel="noopener"><span>Music Recognizer</span></a></h3>
+          <p>Audio recognition for BeatWave Find.</p>
+          <div class="bw-credit-links"><a href="https://github.com/aleksey-saenko/MusicRecognizer" target="_blank" rel="noopener">Music Recognizer on GitHub</a></div>
+        </article>
+        <article class="bw-card">
+          <h3><a class="bw-credit-project" href="https://github.com/a-edev/Flow" target="_blank" rel="noopener"><span>Flow</span></a></h3>
+          <p>AI queue generation engine for AI Hub.</p>
+          <div class="bw-credit-links"><a href="https://github.com/a-edev/Flow" target="_blank" rel="noopener">Flow on GitHub</a></div>
+        </article>
+        <article class="bw-card">
+          <h3><a class="bw-credit-project" href="https://github.com/ZemerTeam/zemer-cipher" target="_blank" rel="noopener"><span>zemer-cipher</span></a></h3>
+          <p>YouTube cipher deobfuscation and PoToken generation.</p>
+          <div class="bw-credit-links"><a href="https://github.com/ZemerTeam/zemer-cipher" target="_blank" rel="noopener">zemer-cipher on GitHub</a></div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <div class="bw-pill-footer-wrap">
+    <footer class="bw-pill-footer">
+      <a class="bw-pill-brand" href="./index.html">
+        <img src="./assets/images/beatwave-logo.png" alt="BeatWave" width="26" height="26">
+        <span>BeatWave</span>
+      </a>
+      <nav class="bw-pf-links" aria-label="Footer">
+        <a href="./features.html">Features</a>
+        <a href="./developers.html">Developers</a>
+        <a href="./download.html">Download</a>
+        <a href="./credits.html">Credits</a>
+        <a href="./help.html">Help</a>
+        <a href="https://github.com/vortexapps67/BeatWave/" target="_blank" rel="noopener">GitHub</a>
+        <a href="./privacy-policy.html">Privacy</a>
+      </nav>
+      <span class="bw-pf-copy">&copy; 2026 BeatWave by Vortex Apps. GPL-3.0 open source.</span>
+    </footer>
+  </div>
+
+  <script src="./beatwave-admin.js" defer></script>
+  <script src="./credits.js?v=1" defer></script>
+  <script src="./beatwave3d/subpage-bundle.js?v=1" defer></script>
+</body>
+</html>

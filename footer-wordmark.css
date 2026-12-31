@@ -1,9 +1,4 @@
-/* ============================================================
-   BeatWave — particle wordmark under the footer
-   A full-bleed canvas band that renders BEATWAVE as particles.
-   Sits after the sticky footer (order 1003) and slides over it
-   as the final page moment.
-   ============================================================ */
+
 
 #bw-wordmark {
     position: relative;
@@ -34,7 +29,7 @@
     user-select: none;
 }
 
-/* Soft bloom behind the letters so the dots feel lit. */
+
 #bw-wordmark .bw-wm-stage::before {
     content: '';
     position: absolute;
@@ -71,7 +66,7 @@
 }
 
 @media (max-width: 809.98px) {
-    /* Keep more of the footer visible on small screens. */
+    
     #bw-wordmark .bw-wm-stage {
         height: clamp(96px, 22vw, 150px);
     }
