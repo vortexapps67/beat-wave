@@ -462,7 +462,7 @@ function initTeamSync() {
     renderTeam(window.__bwLiveConfig.team);
   }
 
-  // Re-render whenever firestore-sync.js pulls fresh data from beatwave-web
+  // Re-render whenever site-config-sync.js?v=4 pulls fresh data from beatwave-web
   window.addEventListener('bw:config-updated', (e) => {
     const cfg = e.detail;
     if (cfg && Array.isArray(cfg.team) && cfg.team.length) {

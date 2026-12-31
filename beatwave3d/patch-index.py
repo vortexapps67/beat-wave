@@ -28,7 +28,7 @@ HEAD_INJECT = """
 <link rel="stylesheet" href="beatwave3d/site-shell.css?v=4">
 <link rel="stylesheet" href="beatwave3d/page-transitions.css?v=1">
 <script>document.documentElement.classList.add('bw3d-loading');</script>
-<script src="beatwave3d/firestore-sync.js?v=1" defer></script>
+<script src="beatwave3d/site-config-sync.js?v=4" defer></script>
 <script src="beatwave3d/site-shell.js?v=4" defer></script>
 <script src="beatwave3d/page-transitions.js?v=2" defer></script>
 """

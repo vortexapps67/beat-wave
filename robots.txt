@@ -2,9 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /data/
 Disallow: /node_modules/
-Disallow: /console.html
-Disallow: /config.js
-Disallow: /config.json
 Disallow: /api/
 
 Sitemap: https://beatwave.de5.net/sitemap.xml
@@ -29,6 +26,3 @@ User-agent: MistralAI-User
 Allow: /
 Disallow: /data/
 Disallow: /node_modules/
-Disallow: /console.html
-Disallow: /config.js
-Disallow: /config.json

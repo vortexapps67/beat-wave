@@ -1,6 +1,6 @@
 (function () {
-  if (window.__bwFirestoreSync) return;
-  window.__bwFirestoreSync = true;
+  if (window.__bwSiteConfigSync) return;
+  window.__bwSiteConfigSync = true;
 
   var CONFIG_KEY = 'beatwave-site-config-v1';
   var PC_REPO = 'https://github.com/arshhpersonal18/beatwave-pc';
