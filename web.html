@@ -16,11 +16,12 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="theme.css?v=4">
     <link rel="stylesheet" href="web.css?v=4">
     <link rel="stylesheet" href="tw.css?v=1">
     <link rel="stylesheet" href="site-a11y.css?v=1">
+    <link rel="stylesheet" href="web-redesign.css?v=1">
     <script src="site-prefs.js?v=1" defer></script>
 
 <link rel="stylesheet" href="beatwave3d/page-transitions.css?v=1">
@@ -371,7 +372,7 @@
             <h1 class="text-2xl font-extrabold italic tracking-tighter">BEATWAVE <span class="text-white">CONNECT</span></h1>                
         </div>                
         <div id="player-wrapper-tv" class="rounded-3xl overflow-hidden mb-8"></div>                
-        <img id="tvArt" src="" class="w-80 h-80 md:w-[480px] md:h-[480px] rounded-[40px] shadow-2xl mb-10 object-cover bg-zinc-900 border-8 border-white/5 transition-all" alt="TV Album Art">                
+        <img id="tvArt" src="beatwave%20new%20new.png" class="w-80 h-80 md:w-[480px] md:h-[480px] rounded-[40px] shadow-2xl mb-10 object-cover bg-zinc-900 border-8 border-white/5 transition-all" alt="TV Album Art">                
         <h2 id="tvTitle" class="text-4xl md:text-5xl font-black mb-2 px-10 text-center max-w-4xl truncate leading-tight">Waiting for stream...</h2>                
         <p id="tvArtist" class="text-xl md:text-2xl text-white font-bold mb-8 uppercase tracking-[0.4em]"></p>                
         <div id="tvRoomTag" class="px-8 py-3 bg-white/5 rounded-full text-zinc-400 font-mono text-xs border border-white/10 hidden"></div>                
@@ -447,38 +448,53 @@
                 </div>
             </header>                        
             
-            <div class="flex-1 overflow-y-auto p-8 no-scrollbar pb-40">                                
+            <div class="bw-scroll-pane no-scrollbar">                                
                 
+                <div class="bw-hero-bar">
+                    <div>
+                        <h1 class="bw-page-title">Discover</h1>
+                        <p class="bw-page-sub">Free, ad-free streaming from Audius and YouTube.</p>
+                    </div>
+                    <div class="bw-source-switch" role="tablist" aria-label="Music source">
+                        <button type="button" class="bw-source-btn is-active" data-source="all" onclick="setMusicSource('all')">All sources</button>
+                        <button type="button" class="bw-source-btn" data-source="audius" onclick="setMusicSource('audius')">Audius</button>
+                        <button type="button" class="bw-source-btn" data-source="youtube" onclick="setMusicSource('youtube')">YouTube</button>
+                    </div>
+                </div>
                 <div id="discoverView" class="page-view">
-                    <div class="mb-8 flex items-center gap-3 overflow-x-auto no-scrollbar py-2">
-                        <button onclick="triggerQuickFilter('lofi chill')" class="px-5 py-2 rounded-full bg-zinc-900/50 border border-white/5 text-xs font-bold text-zinc-300 hover:bg-zinc-800 transition whitespace-nowrap">☕ Lofi Ambient</button>
-                        <button onclick="triggerQuickFilter('synthwave retro')" class="px-5 py-2 rounded-full bg-zinc-900/50 border border-white/5 text-xs font-bold text-zinc-300 hover:bg-zinc-800 transition whitespace-nowrap">🌌 Retro Synthwave</button>
-                        <button onclick="triggerQuickFilter('gaming mix')" class="px-5 py-2 rounded-full bg-zinc-900/50 border border-white/5 text-xs font-bold text-zinc-300 hover:bg-zinc-800 transition whitespace-nowrap">🎮 High-FPS Gaming</button>
-                        <button onclick="triggerQuickFilter('phonk')" class="px-5 py-2 rounded-full bg-zinc-900/50 border border-white/5 text-xs font-bold text-zinc-300 hover:bg-zinc-800 transition whitespace-nowrap">🚗 Phonk Drive</button>
+                    <div class="bw-chips">
+                        <button onclick="triggerQuickFilter('lofi chill')" class="bw-chip">Lofi Ambient</button>
+                        <button onclick="triggerQuickFilter('synthwave retro')" class="bw-chip">Retro Synthwave</button>
+                        <button onclick="triggerQuickFilter('electronic instrumental')" class="bw-chip">Electronic</button>
+                        <button onclick="triggerQuickFilter('hip hop beats')" class="bw-chip">Hip-Hop Beats</button>
+                        <button onclick="triggerQuickFilter('phonk')" class="bw-chip">Phonk</button>
+                        <button onclick="triggerQuickFilter('acoustic indie')" class="bw-chip">Indie Acoustic</button>
                     </div>
                     
-                    <div id="featuredShelf" class="hidden mb-12">
-                        <h2 class="text-3xl font-black mb-8 flex items-center gap-3 text-white featured-title">
-                            <i class="fa-solid fa-star text-amber-500 animate-pulse text-2xl"></i> Featured Playlist
-                        </h2>
-                        <div id="featuredGrid" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6"></div>
+                    <div id="featuredShelf" class="hidden mb-10">
+                        <h2 class="bw-section-title">Featured Playlist</h2>
+                        <div id="featuredGrid" class="bw-track-grid"></div>
                     </div>
 
-                    <h2 class="text-3xl font-black mb-8 trending-title">Trending Now</h2>
-                    <div id="trendingGrid" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6"></div>
+                    <h2 class="bw-section-title trending-title">Trending Now</h2>
+                    <div id="trendingGrid" class="bw-track-grid"></div>
                 </div>                                
                 
                 <div id="searchView" class="page-view hidden">
-                    <div class="mb-8 max-w-xl">
-                        <h2 class="text-3xl font-black mb-4">Search Catalog</h2>
-                        <div class="flex gap-2">
-                            <input type="text" id="searchPageInput" placeholder="Artists, songs, genres..." class="w-full bg-zinc-900/50 border border-white/5 text-white rounded-2xl py-3 px-6 outline-none focus:ring-2 focus:ring-white/40">
-                            <button onclick="triggerPageSearch()" class="px-6 bg-white hover:bg-zinc-200 text-black font-bold rounded-2xl transition">Search</button>
+                    <div class="mb-8">
+                        <h2 class="bw-section-title" style="font-size:26px;margin-bottom:14px;">Search Catalog</h2>
+                        <div class="bw-search-row">
+                            <input type="text" id="searchPageInput" placeholder="Artists, songs, genres..." class="bw-input" onkeydown="if(event.key==='Enter')triggerPageSearch()">
+                            <button onclick="triggerPageSearch()" class="bw-btn-primary">Search</button>
                         </div>
+                        <p class="bw-page-sub" id="searchSourceNote">Searching Audius (free, no key needed) and YouTube.</p>
                     </div>
-                    <h2 class="text-2xl font-bold mb-6">Search Results</h2>
-                    <div id="searchGrid" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
-                        <p class="text-zinc-500 text-sm">Enter search query to look up tracks.</p>
+                    <h3 class="bw-section-title">Results</h3>
+                    <div id="searchGrid" class="bw-track-grid">
+                        <div class="bw-empty-state">
+                            <h3>Search for a song or artist</h3>
+                            <p>Audius streams full-length independent tracks ad-free right away. Add a YouTube API key in Vercel to include YouTube results.</p>
+                        </div>
                     </div>
                 </div>
 
@@ -583,19 +599,25 @@
                     <div id="nowArtistLabel" class="text-[10px] text-zinc-500 font-medium truncate mt-0.5"></div>
                 </div>                
             </div>                
-            <div id="playerControls" class="flex items-center gap-4">                        
-                <button id="videoToggle" onclick="toggleVideoMode()" class="px-4 py-1.5 rounded-full glass-btn text-[10px] font-bold uppercase tracking-widest">Video: Off</button>                        
-                <button onclick="toggleLocalPlay()" class="w-12 h-12 rounded-full flex items-center justify-center glass-btn text-lg"><i id="playIcon" class="fa-solid fa-play ml-0.5"></i></button>                
-                <button onclick="advanceQueueNext()" class="w-10 h-10 rounded-full flex items-center justify-center glass-btn text-sm" title="Skip Track"><i class="fa-solid fa-forward-step"></i></button>
-                <button onclick="toggleTheaterMode(true)" class="px-4 py-1.5 rounded-full glass-btn text-[10px] font-bold uppercase tracking-widest" title="Expand Video"><i class="fa-solid fa-expand"></i> Theater View</button>
+            <div id="playerControls" class="flex items-center gap-3">                        
+                <button id="videoToggle" onclick="toggleVideoMode()" class="px-3.5 py-1.5 rounded-full glass-btn text-[11px] font-medium">Video: Off</button>
+                <button onclick="playPreviousTrack()" class="w-9 h-9 rounded-full flex items-center justify-center glass-btn text-xs" aria-label="Previous track" title="Previous Track"><i class="fa-solid fa-backward-step"></i></button>
+                <button onclick="toggleLocalPlay()" class="bw-play-btn flex items-center justify-center cursor-pointer" aria-label="Play or pause"><i id="playIcon" class="fa-solid fa-play ml-0.5"></i></button>                
+                <button onclick="advanceQueueNext()" class="w-9 h-9 rounded-full flex items-center justify-center glass-btn text-xs" aria-label="Next track" title="Skip Track"><i class="fa-solid fa-forward-step"></i></button>
+                <button onclick="toggleTheaterMode(true)" class="px-3.5 py-1.5 rounded-full glass-btn text-[11px] font-medium" title="Expand Video"><i class="fa-solid fa-expand"></i> Theater</button>
             </div>                
-            <div class="w-1/3 flex justify-end">                        
-                <div id="activeDevice" class="flex items-center gap-3 px-4 py-2 rounded-full bg-zinc-900/50 text-zinc-600 font-bold text-[9px] uppercase tracking-widest transition">                                
+            <div class="w-1/3 flex items-center justify-end gap-3">
+                <div class="bw-vol-wrap">
+                    <i class="fa-solid fa-volume-high text-xs" aria-hidden="true"></i>
+                    <input type="range" id="volumeSlider" min="0" max="100" value="90" aria-label="Volume" oninput="setPlayerVolume(this.value)">
+                </div>
+                <div id="activeDevice" class="flex items-center gap-2 rounded-full">                                
                     <span id="deviceName">Local Device</span><i class="fa-wifi fa-solid"></i>                        
                 </div>                
             </div>        
         </div>
     </footer>
+    <audio id="bwAudioPlayer" preload="none" crossorigin="anonymous"></audio>
     
     <div id="player-hidden-container" class="absolute pointer-events-none opacity-0 left-0 top-0 w-1 h-1 overflow-hidden z-0">        
         <div id="player"></div>    

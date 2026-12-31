@@ -1480,3 +1480,330 @@ window.onload = async () => {
         });
 };
 
+
+(function initBeatWaveMultiSource() {
+  let activeSource = 'all';
+  let activeEngine = 'youtube';
+  let currentVolume = 0.9;
+  const fallbackArt = 'beatwave%20new%20new.png';
+  const origLoadMusic = window.loadMusic;
+  const origTogglePlay = window.toggleLocalPlay;
+  const origSeek = window.seekTrackTimeline;
+  const origNext = window.advanceQueueNext;
+
+  function audioEl() {
+    return document.getElementById('bwAudioPlayer');
+  }
+
+  function escAttr(str) {
+    return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function escHtml(str) {
+    return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function updateSourceNote() {
+    const note = document.getElementById('searchSourceNote');
+    if (!note) return;
+    if (activeSource === 'audius') note.textContent = 'Searching Audius — free, ad-free independent music (no API key needed).';
+    else if (activeSource === 'youtube') note.textContent = 'Searching YouTube via server-side /api/youtube.';
+    else note.textContent = 'Searching Audius (free, no key needed) and YouTube.';
+  }
+
+  function syncAudioUi() {
+    const el = audioEl();
+    if (!el || activeEngine !== 'audius') return;
+    const dur = el.duration || 0;
+    const cur = el.currentTime || 0;
+    if (dur > 0) {
+      const fill = document.getElementById('progressTimelineFill');
+      const curEl = document.getElementById('progressTimeCurrent');
+      const durEl = document.getElementById('progressTimeDuration');
+      if (fill) fill.style.width = `${(cur / dur) * 100}%`;
+      if (curEl) curEl.textContent = formatTimelineClockString(cur);
+      if (durEl) durEl.textContent = formatTimelineClockString(dur);
+    }
+  }
+
+  function bindAudioEvents() {
+    const el = audioEl();
+    if (!el || el.dataset.bwBound) return;
+    el.dataset.bwBound = '1';
+    el.volume = currentVolume;
+    el.addEventListener('play', () => {
+      if (activeEngine !== 'audius') return;
+      playState = true;
+      const icon = document.getElementById('playIcon');
+      if (icon) icon.className = 'fa-solid fa-pause';
+    });
+    el.addEventListener('pause', () => {
+      if (activeEngine !== 'audius') return;
+      playState = false;
+      const icon = document.getElementById('playIcon');
+      if (icon) icon.className = 'fa-solid fa-play ml-0.5';
+    });
+    el.addEventListener('timeupdate', syncAudioUi);
+    el.addEventListener('loadedmetadata', syncAudioUi);
+    el.addEventListener('ended', () => {
+      if (activeEngine === 'audius') window.advanceQueueNext();
+    });
+    el.addEventListener('error', () => {
+      if (activeEngine === 'audius') {
+        playState = false;
+        const icon = document.getElementById('playIcon');
+        if (icon) icon.className = 'fa-solid fa-play ml-0.5';
+      }
+    });
+  }
+
+  function renderUnifiedTracks(tracks, gridId, emptyTitle, emptyMsg) {
+    const grid = document.getElementById(gridId);
+    if (!grid) return;
+    if (!tracks || !tracks.length) {
+      grid.innerHTML = `<div class="bw-empty-state"><h3>${escHtml(emptyTitle || 'No tracks found')}</h3><p>${escHtml(emptyMsg || 'Try another search query or switch music source.')}</p></div>`;
+      return;
+    }
+    grid.innerHTML = tracks.map((t) => {
+      const id = escAttr(t.id);
+      const title = escAttr(t.title);
+      const artist = escAttr(t.artist);
+      const art = escAttr(t.artwork || fallbackArt);
+      const src = escAttr(t.source || 'youtube');
+      const stream = escAttr(t.streamUrl || '');
+      const badge = t.source === 'audius' ? 'Audius' : 'YouTube';
+      return `
+        <div class="bw-track-card" onclick="playUnifiedTrack('${id}','${title}','${art}','${artist}','${src}','${stream}')">
+          <div class="bw-track-art-wrap">
+            <img src="${art}" class="bw-track-art" alt="${escHtml(t.title)}" loading="lazy" onerror="this.src='${fallbackArt}'">
+            <span class="bw-track-source">${badge}</span>
+            <button type="button" class="bw-track-add" aria-label="Add to queue" title="Add to Queue" onclick="queueUnifiedTrack(event,'${id}','${title}','${art}','${artist}','${src}','${stream}')">
+              <i class="fa-solid fa-plus text-xs"></i>
+            </button>
+          </div>
+          <div class="bw-track-title">${escHtml(t.title)}</div>
+          <div class="bw-track-artist">${escHtml(t.artist)}</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  window.playUnifiedTrack = function(id, title, art, artist, source, streamUrl) {
+    bindAudioEvents();
+    const track = { id, t: title, img: art || fallbackArt, a: artist, source: source || 'youtube', streamUrl: streamUrl || '' };
+    const existing = playQueueArray.findIndex((item) => item.id === id && (item.source || 'youtube') === track.source);
+    if (existing === -1) {
+      playQueueArray.push(track);
+      activeQueueIndex = playQueueArray.length - 1;
+    } else {
+      activeQueueIndex = existing;
+    }
+    updateQueueInterfaceDisplay();
+    currentPlayingId = id;
+
+    const el = audioEl();
+    if (track.source === 'audius' && track.streamUrl && el) {
+      activeEngine = 'audius';
+      try { if (player && typeof player.pauseVideo === 'function') player.pauseVideo(); } catch {}
+      clearInterval(timelineProgressPoller);
+      el.src = track.streamUrl;
+      el.volume = currentVolume;
+      el.play().catch(() => {});
+      const nowArt = document.getElementById('nowArt');
+      const nowTitle = document.getElementById('nowTitle');
+      const nowArtist = document.getElementById('nowArtistLabel');
+      const thTitle = document.getElementById('theaterTrackTitle');
+      const thArtist = document.getElementById('theaterTrackArtist');
+      if (nowArt) nowArt.src = track.img;
+      if (nowTitle) nowTitle.textContent = title;
+      if (nowArtist) nowArtist.textContent = artist;
+      if (thTitle) thTitle.textContent = title;
+      if (thArtist) thArtist.textContent = artist;
+      const fill = document.getElementById('progressTimelineFill');
+      if (fill) fill.style.width = '0%';
+    } else {
+      activeEngine = 'youtube';
+      if (el) { el.pause(); el.removeAttribute('src'); }
+      if (typeof origLoadMusic === 'function') origLoadMusic(id, title, track.img, artist, true);
+    }
+  };
+
+  window.queueUnifiedTrack = function(ev, id, title, art, artist, source, streamUrl) {
+    if (ev) ev.stopPropagation();
+    const src = source || 'youtube';
+    if (playQueueArray.some((item) => item.id === id && (item.source || 'youtube') === src)) return;
+    playQueueArray.push({ id, t: title, img: art || fallbackArt, a: artist, source: src, streamUrl: streamUrl || '' });
+    updateQueueInterfaceDisplay();
+  };
+
+  window.loadMusic = function(id, t, img, a, remoteBypass) {
+    const match = playQueueArray.find((item) => item.id === id && item.source === 'audius' && item.streamUrl);
+    if (match) {
+      window.playUnifiedTrack(match.id, match.t, match.img, match.a, 'audius', match.streamUrl);
+      return;
+    }
+    activeEngine = 'youtube';
+    const el = audioEl();
+    if (el) el.pause();
+    if (typeof origLoadMusic === 'function') origLoadMusic(id, t, img, a, remoteBypass);
+  };
+
+  window.toggleLocalPlay = function() {
+    if (activeEngine === 'audius') {
+      const el = audioEl();
+      if (!el || !el.src) return;
+      el.paused ? el.play().catch(() => {}) : el.pause();
+      return;
+    }
+    if (typeof origTogglePlay === 'function') origTogglePlay();
+  };
+
+  window.seekTrackTimeline = function(event) {
+    if (activeEngine === 'audius') {
+      const el = audioEl();
+      const rail = document.getElementById('progressTimelineRail');
+      if (!el || !rail || !el.duration) return;
+      const rect = rail.getBoundingClientRect();
+      const pct = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+      el.currentTime = pct * el.duration;
+      syncAudioUi();
+      return;
+    }
+    if (typeof origSeek === 'function') origSeek(event);
+  };
+
+  window.advanceQueueNext = function() {
+    if (activeQueueIndex + 1 < playQueueArray.length) {
+      activeQueueIndex++;
+      const next = playQueueArray[activeQueueIndex];
+      if (next.source === 'audius' && next.streamUrl) {
+        window.playUnifiedTrack(next.id, next.t, next.img, next.a, 'audius', next.streamUrl);
+      } else {
+        activeEngine = 'youtube';
+        if (typeof origLoadMusic === 'function') origLoadMusic(next.id, next.t, next.img, next.a, true);
+      }
+      return;
+    }
+    if (typeof origNext === 'function') origNext();
+  };
+
+  window.playPreviousTrack = function() {
+    if (!playQueueArray.length) return;
+    if (activeEngine === 'audius') {
+      const el = audioEl();
+      if (el && el.currentTime > 3) { el.currentTime = 0; syncAudioUi(); return; }
+    }
+    activeQueueIndex = activeQueueIndex > 0 ? activeQueueIndex - 1 : 0;
+    const prev = playQueueArray[activeQueueIndex];
+    if (!prev) return;
+    if (prev.source === 'audius' && prev.streamUrl) {
+      window.playUnifiedTrack(prev.id, prev.t, prev.img, prev.a, 'audius', prev.streamUrl);
+    } else {
+      activeEngine = 'youtube';
+      if (typeof origLoadMusic === 'function') origLoadMusic(prev.id, prev.t, prev.img, prev.a, true);
+    }
+  };
+
+  window.setPlayerVolume = function(val) {
+    const pct = Math.max(0, Math.min(100, Number(val) || 0));
+    currentVolume = pct / 100;
+    const el = audioEl();
+    if (el) el.volume = currentVolume;
+    try { if (player && typeof player.setVolume === 'function') player.setVolume(pct); } catch {}
+  };
+
+  window.setMusicSource = function(src) {
+    activeSource = ['all', 'audius', 'youtube'].includes(src) ? src : 'all';
+    document.querySelectorAll('.bw-source-btn').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.source === activeSource);
+    });
+    updateSourceNote();
+    const input = document.getElementById('searchPageInput');
+    if (input && input.value.trim()) window.triggerPageSearch();
+    else loadDiscoverTrending();
+  };
+
+  async function fetchAudius(query, limit, trending) {
+    const url = trending
+      ? `/api/audius?trending=1&limit=${limit || 18}`
+      : `/api/audius?q=${encodeURIComponent(query)}&limit=${limit || 18}`;
+    const data = await fetchWithRetry(url);
+    return data && Array.isArray(data.items) ? data.items : [];
+  }
+
+  async function fetchYoutubeNormalized(query, limit) {
+    const data = await fetchWithRetry(`/api/youtube?maxResults=${limit || 12}&q=${encodeURIComponent(query)}`);
+    if (!data || !Array.isArray(data.items)) return [];
+    return data.items
+      .filter((i) => i && i.id && i.id.videoId && i.snippet)
+      .map((i) => ({
+        id: i.id.videoId,
+        source: 'youtube',
+        title: i.snippet.title || 'Untitled',
+        artist: i.snippet.channelTitle || 'YouTube',
+        artwork: (i.snippet.thumbnails && (i.snippet.thumbnails.high?.url || i.snippet.thumbnails.medium?.url)) || fallbackArt,
+        streamUrl: ''
+      }));
+  }
+
+  window.triggerPageSearch = async function() {
+    const input = document.getElementById('searchPageInput');
+    const query = input ? input.value.trim() : '';
+    if (!query) return;
+    switchPage('search');
+    const grid = document.getElementById('searchGrid');
+    if (grid) grid.innerHTML = '<div class="bw-empty-state"><h3>Searching…</h3><p>Fetching ad-free tracks.</p></div>';
+    const tasks = [];
+    if (activeSource === 'all' || activeSource === 'audius') tasks.push(fetchAudius(query, 18, false));
+    if (activeSource === 'all' || activeSource === 'youtube') tasks.push(fetchYoutubeNormalized(query, 12));
+    const results = (await Promise.all(tasks)).flat();
+    if (!results.length && activeSource === 'youtube') {
+      renderUnifiedTracks([], 'searchGrid', 'YouTube API key not configured', 'Add YOUTUBE_API_KEYS in Vercel Environment Variables, or switch to Audius for free instant playback.');
+      return;
+    }
+    renderUnifiedTracks(results, 'searchGrid', 'No tracks found', 'Try another artist or song title.');
+  };
+
+  async function loadDiscoverTrending() {
+    const grid = document.getElementById('trendingGrid');
+    if (!grid) return;
+    if (activeSource === 'youtube') {
+      const yt = await fetchYoutubeNormalized('trending music official audio', 12);
+      renderUnifiedTracks(yt, 'trendingGrid', 'YouTube API key not configured', 'Add YOUTUBE_API_KEYS in Vercel Environment Variables, or switch to Audius / All sources for free streaming.');
+      return;
+    }
+    const audius = await fetchAudius('', 18, true);
+    renderUnifiedTracks(audius, 'trendingGrid', 'Catalog temporarily unavailable', 'Search above or try again in a moment.');
+  }
+
+  document.addEventListener('keydown', (e) => {
+    const tag = (e.target && e.target.tagName || '').toLowerCase();
+    const typing = tag === 'input' || tag === 'textarea' || e.target?.isContentEditable;
+    if (e.key === 'Escape') {
+      if (typeof toggleTheaterMode === 'function') toggleTheaterMode(false);
+      return;
+    }
+    if (typing) return;
+    if (e.code === 'Space') {
+      e.preventDefault();
+      window.toggleLocalPlay();
+    } else if (e.key === '/') {
+      e.preventDefault();
+      switchPage('search');
+      const input = document.getElementById('searchPageInput');
+      if (input) input.focus();
+    }
+  });
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => {
+      bindAudioEvents();
+      updateSourceNote();
+      loadDiscoverTrending();
+    }, { once: true });
+  } else {
+    bindAudioEvents();
+    updateSourceNote();
+    loadDiscoverTrending();
+  }
+})();
