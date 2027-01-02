@@ -1,8 +1,18 @@
 (function () {
   'use strict';
 
-  var PC_REPO = 'arshhpersonal18/beatwave-pc';
+  var DEFAULT_PC_REPO = 'vortexapps67/beatwavepc';
   var CONFIG_KEY = 'beatwave-site-config-v1';
+  var activePcRepo = '';
+
+  function extractRepoSlug(value) {
+    var raw = String(value || '').trim().replace(/\/+$/, '');
+    if (!raw) return DEFAULT_PC_REPO;
+    var match = /github\.com\/([^/\s]+\/[^/\s]+)/i.exec(raw);
+    if (match && match[1]) return match[1].replace(/\.git$/i, '');
+    if (/^[^/\s]+\/[^/\s]+$/.test(raw)) return raw.replace(/\.git$/i, '');
+    return DEFAULT_PC_REPO;
+  }
 
   function formatDate(value) {
     if (!value) return '';
@@ -23,7 +33,9 @@
 
   function readLocalConfig() {
     try {
-      return JSON.parse(localStorage.getItem(CONFIG_KEY) || '{}') || {};
+      var live = window.__bwLiveConfig && typeof window.__bwLiveConfig === 'object' ? window.__bwLiveConfig : null;
+      var saved = JSON.parse(localStorage.getItem(CONFIG_KEY) || '{}') || {};
+      return Object.assign({}, saved, live || {});
     } catch (e) {
       return {};
     }
@@ -58,8 +70,26 @@
     return (n / 1048576).toFixed(2) + ' MB';
   }
 
-  function loadPcRelease() {
-    var api = 'https://api.github.com/repos/' + PC_REPO + '/releases/latest';
+  function applyPcRepoLinks(repoSlug) {
+    var repoUrl = 'https://github.com/' + repoSlug;
+    var releasesLink = repoUrl + '/releases/latest';
+    document.querySelectorAll('[data-pc-releases]').forEach(function (a) {
+      a.href = releasesLink;
+    });
+    document.querySelectorAll('[data-pc-repo]').forEach(function (a) {
+      a.href = repoUrl;
+      a.textContent = 'github.com/' + repoSlug;
+    });
+  }
+
+  function loadPcRelease(cfg) {
+    var config = cfg && typeof cfg === 'object' ? cfg : readLocalConfig();
+    var repoSlug = extractRepoSlug(config.pcRepoUrl);
+    applyPcRepoLinks(repoSlug);
+    if (repoSlug === activePcRepo) return;
+    activePcRepo = repoSlug;
+
+    var api = 'https://api.github.com/repos/' + repoSlug + '/releases/latest';
     fetch(api, {
       headers: { Accept: 'application/vnd.github+json' },
       cache: 'no-store'
@@ -69,6 +99,7 @@
         return res.json();
       })
       .then(function (release) {
+        if (repoSlug !== activePcRepo) return;
         if (!release || typeof release !== 'object') return;
         var tag = release.tag_name ? String(release.tag_name).trim() : '';
         if (tag) setText('[data-pc-version]', tag);
@@ -79,17 +110,10 @@
           assets.filter(function (a) { return /\.exe$/i.test(a.name || ''); })[0] ||
           assets[0];
 
-        var releasesLink = 'https://github.com/' + PC_REPO + '/releases/latest';
-        document.querySelectorAll('[data-pc-releases]').forEach(function (a) {
-          a.href = releasesLink;
-        });
-        document.querySelectorAll('[data-pc-repo]').forEach(function (a) {
-          a.href = 'https://github.com/' + PC_REPO;
-          a.textContent = 'github.com/' + PC_REPO;
-        });
+        applyPcRepoLinks(repoSlug);
 
         if (!asset) return;
-        var name = asset.name || 'beatwavepc-setup.exe';
+        var name = asset.name || 'beatwave-setup.exe';
         var size = formatSize(asset.size);
         var published = formatDate(release.published_at || release.created_at);
         var sha = String(asset.digest || '').replace(/^sha256:/i, '').trim();
@@ -108,17 +132,32 @@
   }
 
   function boot() {
-    renderNextUpdates(readLocalConfig());
-    loadPcRelease();
+    var cfg = readLocalConfig();
+    renderNextUpdates(cfg);
+    loadPcRelease(cfg);
 
     window.addEventListener('bw:config-updated', function (event) {
-      renderNextUpdates(event && event.detail ? event.detail : readLocalConfig());
+      var nextCfg = event && event.detail ? event.detail : readLocalConfig();
+      renderNextUpdates(nextCfg);
+      loadPcRelease(nextCfg);
     });
     window.addEventListener('storage', function (event) {
-      if (!event || event.key === CONFIG_KEY) renderNextUpdates(readLocalConfig());
+      if (!event || event.key === CONFIG_KEY) {
+        var nextCfg = readLocalConfig();
+        renderNextUpdates(nextCfg);
+        loadPcRelease(nextCfg);
+      }
     });
-    setTimeout(function () { renderNextUpdates(readLocalConfig()); }, 800);
-    setTimeout(function () { renderNextUpdates(readLocalConfig()); }, 2200);
+    setTimeout(function () {
+      var nextCfg = readLocalConfig();
+      renderNextUpdates(nextCfg);
+      loadPcRelease(nextCfg);
+    }, 800);
+    setTimeout(function () {
+      var nextCfg = readLocalConfig();
+      renderNextUpdates(nextCfg);
+      loadPcRelease(nextCfg);
+    }, 2200);
   }
 
   if (document.readyState === 'loading') {

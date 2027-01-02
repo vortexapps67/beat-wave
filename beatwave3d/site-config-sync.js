@@ -3,13 +3,20 @@
   window.__bwSiteConfigSync = true;
 
   var CONFIG_KEY = 'beatwave-site-config-v1';
-  var PC_REPO = 'https://github.com/arshhpersonal18/beatwave-pc';
+  var DEFAULT_PC_REPO = 'https://github.com/vortexapps67/beatwavepc';
+
+  function normalizeRepoUrl(url) {
+    var raw = String(url || '').trim().replace(/\/+$/, '');
+    if (!raw) return '';
+    if (/^https?:\/\/github\.com\/[^/]+\/[^/]+/i.test(raw)) return raw;
+    if (/^[^/\s]+\/[^/\s]+$/.test(raw)) return 'https://github.com/' + raw;
+    return raw;
+  }
 
   function applyConfig(e) {
     if (!e || typeof e !== 'object') return;
-    if (e.pcRepoUrl && /vortexapps67\/beatwavepc/i.test(e.pcRepoUrl)) {
-      e.pcRepoUrl = PC_REPO;
-    }
+    var resolvedPcRepo = normalizeRepoUrl(e.pcRepoUrl || DEFAULT_PC_REPO);
+    e.pcRepoUrl = resolvedPcRepo;
     window.__bwLiveConfig = e;
     try {
       var saved = JSON.parse(localStorage.getItem(CONFIG_KEY) || '{}');
@@ -26,7 +33,7 @@
         releaseText: e.downloadText || saved.releaseText,
         releaseSubtext: e.releaseSubtext || saved.releaseSubtext,
         pcUrl: e.pcUrl || saved.pcUrl,
-        pcRepoUrl: e.pcRepoUrl || (saved.pcRepoUrl && /vortexapps67\/beatwavepc/i.test(saved.pcRepoUrl) ? PC_REPO : saved.pcRepoUrl),
+        pcRepoUrl: resolvedPcRepo || normalizeRepoUrl(saved.pcRepoUrl) || DEFAULT_PC_REPO,
         nextUpdateWeb: e.nextUpdateWeb !== undefined ? e.nextUpdateWeb : saved.nextUpdateWeb,
         nextUpdateApp: e.nextUpdateApp !== undefined ? e.nextUpdateApp : saved.nextUpdateApp,
         nextUpdatePc: e.nextUpdatePc !== undefined ? e.nextUpdatePc : saved.nextUpdatePc,
@@ -66,9 +73,22 @@
         link.setAttribute('href', e.downloadLink);
       });
     }
-    if (e.pcRepoUrl) {
-      document.querySelectorAll('a[href*="github.com/arshhpersonal18/beatwave-pc"],a[href*="github.com/vortexapps67/beatwavepc"]').forEach(function (link) {
-        link.setAttribute('href', e.pcRepoUrl);
+    if (resolvedPcRepo) {
+      var pcSlug = resolvedPcRepo.replace(/^https?:\/\/github\.com\//i, '').replace(/\/+$/, '');
+      document.querySelectorAll('a[href*="github.com/arshhpersonal18/beatwave-pc"],a[href*="github.com/vortexapps67/beatwavepc"],a[data-pc-repo]').forEach(function (link) {
+        var href = link.getAttribute('href') || '';
+        var nextHref = /\/releases\/latest/i.test(href)
+          ? resolvedPcRepo + '/releases/latest'
+          : /\/releases/i.test(href)
+            ? resolvedPcRepo + '/releases'
+            : resolvedPcRepo;
+        link.setAttribute('href', nextHref);
+        if (/github\.com\/(?:arshhpersonal18\/beatwave-pc|vortexapps67\/beatwavepc)/i.test(link.textContent || '')) {
+          link.textContent = 'github.com/' + pcSlug;
+        }
+      });
+      document.querySelectorAll('[data-pc-releases]').forEach(function (link) {
+        link.setAttribute('href', resolvedPcRepo + '/releases/latest');
       });
     }
     if (e.pcUrl) {
